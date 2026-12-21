@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palestra di statistica</title>
+<meta name="claude:search" content="App interattiva per esercitarsi con statistica e probabilità. Per 15 esperimenti su teorema del limite centrale, p-value, test t con pochi dati e intervalli di confidenza, si scrive prima una previsione, poi si vede la simulazione con grafici e una spiegazione breve. Tiene un punteggio delle previsioni centrate. Simile a un quaderno di esercizi con simulazioni Monte Carlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: colonna unica, schede a tre passi (contesto, previsione, risultato) sotto una barra di argomenti. */
+:root{
+  --page:#f3f5f8; --surface:#ffffff; --ink:#14181f; --ink2:#5a6472; --rule:#e2e6eb; --grid:#e8ebf0;
+  --s1:#257de0; --s2:#f47230; --good:#008a17; --mid:#b87400; --bad:#dc3c3d; --wash:#eef2f7;
+  --display:'Source Serif 4',Georgia,serif; --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#0b0d10; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --rule:#2c2f33; --grid:#2d3034;
+    --s1:#338ced; --s2:#e76624; --good:#0aac23; --mid:#fbb315; --bad:#eb6263; --wash:#222428; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0b0d10; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --rule:#2c2f33; --grid:#2d3034;
+  --s1:#338ced; --s2:#e76624; --good:#0aac23; --mid:#fbb315; --bad:#eb6263; --wash:#222428; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 56px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+h1{font:600 clamp(26px,4vw,34px)/1.1 var(--display);margin:0 0 4px;text-wrap:balance}
+.sub{margin:0;color:var(--ink2);max-width:46ch}
+.score{display:flex;gap:16px;align-items:center;font-size:14px;color:var(--ink2)}
+.score b{font:500 22px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.score span{display:flex;flex-direction:column;line-height:1.2}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.linkbtn{background:none;border:0;color:var(--ink2);text-decoration:underline;font-size:13px;padding:4px}
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.topic{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:2px;min-width:0}
+.topic strong{font-weight:600;font-size:15px}
+.topic small{color:var(--ink2);font:400 12px var(--mono)}
+.topic[aria-selected="true"]{border-color:var(--s1);box-shadow:inset 0 -3px 0 var(--s1)}
+.blurb{background:var(--wash);border-radius:8px;padding:12px 16px;margin:0 0 12px;font-size:15px;color:var(--ink)}
+.blurb p{margin:0 0 6px}.blurb p:last-child{margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:6px 12px 6px 10px;font-size:14px;color:var(--ink);display:flex;gap:8px;align-items:center}
+.pill[aria-current="true"]{border-color:var(--s1);background:var(--wash)}
+.dot{font:500 13px var(--mono);width:14px;text-align:center}
+.dot.ok{color:var(--good)}.dot.mid{color:var(--mid)}.dot.bad{color:var(--bad)}.dot.no{color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:22px clamp(16px,3vw,28px)}
+.card h2{font:600 clamp(21px,3vw,26px)/1.2 var(--display);margin:0 0 14px;text-wrap:balance}
+.step{display:flex;gap:12px;margin-top:18px}
+.step>i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);font:500 12px/24px var(--mono);text-align:center;font-style:normal;margin-top:1px}
+.step>div{flex:1;min-width:0}
+.step h3{margin:0 0 6px;font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.step p{margin:0 0 8px;max-width:68ch}
+.ask{font-weight:500}
+.form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.num{display:flex;align-items:center;gap:8px}
+input[type=text]{font:500 18px var(--mono);width:9em;padding:8px 10px;border:1px solid var(--ink2);border-radius:8px;background:var(--surface);color:var(--ink)}
+.unit{color:var(--ink2);font-size:14px}
+.choices{display:flex;flex-direction:column;gap:6px;width:100%}
+.choice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer}
+.choice:has(input:checked){border-color:var(--s1);background:var(--wash)}
+.primary{background:var(--s1);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--ink2);border-radius:8px;padding:9px 16px;font-weight:500}
+.hint{font-size:13px;color:var(--ink2);margin-top:6px}
+.prev{font-size:13px;color:var(--ink2);margin:8px 0 0}
+.verdict{border-left:5px solid var(--ink2);background:var(--wash);border-radius:0 8px 8px 0;padding:12px 16px;margin:6px 0 14px}
+.verdict.ok{border-color:var(--good)}.verdict.mid{border-color:var(--mid)}.verdict.bad{border-color:var(--bad)}
+.verdict strong{font-size:17px}
+.cmp{display:flex;flex-wrap:wrap;gap:8px 28px;margin:8px 0 0}
+.cmp div{display:flex;flex-direction:column}
+.cmp dt{font-size:12px;color:var(--ink2)}
+.cmp dd{margin:0;font:500 20px var(--mono);font-variant-numeric:tabular-nums}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 20px;margin:12px 0}
+.panels.one{grid-template-columns:minmax(0,560px)}
+figure{margin:0;min-width:0}
+figure h4{margin:0;font:600 14px var(--body)}
+figure .fs{margin:0 0 2px;font-size:12.5px;color:var(--ink2);font-family:var(--mono)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:11px var(--body);fill:var(--ink2)}
+svg .gl{stroke:var(--grid);stroke-width:1}
+svg .axl{stroke:var(--ink2);stroke-width:1}
+svg .bar{fill:var(--s1);stroke:var(--surface);stroke-width:1}
+svg .bar2{fill:var(--s2);stroke:var(--surface);stroke-width:1}
+svg .curve{fill:none;stroke:var(--s2);stroke-width:2;stroke-linejoin:round}
+svg .curve1{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round}
+svg .ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+svg .reftxt{fill:var(--ink);font-weight:500}
+svg .d1{fill:var(--s1);stroke:var(--surface);stroke-width:2}
+svg .d2{fill:var(--s2);stroke:var(--surface);stroke-width:2}
+svg .iv{stroke:var(--s1);stroke-width:1.4;stroke-linecap:round}
+svg .iv.miss{stroke:var(--s2);stroke-width:3}
+svg .vl{fill:var(--ink);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px}
+.legend i.sq{height:10px;width:10px;border-radius:2px}
+.reading{background:var(--wash);border-radius:8px;padding:12px 16px;max-width:72ch}
+.reading p{margin:0 0 6px}.reading p:last-child{margin:0}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--ink2)}
+table{border-collapse:collapse;margin-top:6px;font-size:13.5px}
+td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--rule)}
+td:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+code{font-family:var(--mono);font-size:.92em;background:var(--wash);padding:1px 5px;border-radius:4px}
+@media (max-width:640px){.topics{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:no-preference){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Palestra di statistica</h1>
+      <p class="sub">Per ogni esperimento scrivi prima la tua previsione, poi guardi cosa succede davvero. I dati vengono simulati al momento: puoi rilanciarli quante volte vuoi.</p>
+    </div>
+    <div class="score" aria-live="polite">
+      <span><b id="sDone">0/15</b>fatti</span>
+      <span><b id="sOk">0</b>centrati</span>
+      <button class="linkbtn" id="reset" type="button">Azzera punteggio</button>
+    </div>
+  </header>
+  <nav class="topics" id="topics" role="tablist" aria-label="Argomenti"></nav>
+  <div class="blurb" id="blurb"></div>
+  <div class="pills" id="pills" aria-label="Esperimenti"></div>
+  <main class="card" id="card"></main>
+  <footer class="fonti" style="margin:28px 0 12px;font-size:13.5px;line-height:1.5">
+    <details><summary style="cursor:pointer;font-weight:600">Fonti e avvertenze</summary>
+    <p>Gli esperimenti sono scritti da noi; i dati sono simulati al momento nel browser. Concetti e formule sono ricontrollati su questi testi aperti, consultabili gratis:</p>
+    <ul><li>Diez, Çetinkaya-Rundel, Barr, <a href="https://www.openintro.org/book/os/" rel="noopener"><i>OpenIntro Statistics</i></a>, 4ª ed. (CC BY-SA).</li><li>OpenStax, <a href="https://openstax.org/details/books/introductory-statistics-2e" rel="noopener"><i>Introductory Statistics 2e</i></a> (CC BY 4.0).</li><li>Intervallo di Wilson per una proporzione: Agresti e Coull, <i>The American Statistician</i> 52 (1998), 119–126 (<a href="https://doi.org/10.1080/00031305.1998.10480550" rel="noopener">doi:10.1080/00031305.1998.10480550</a>).</li></ul>
+    <p>Se trovi un errore, segnalacelo: lo correggiamo.</p></details>
+  </footer>
+</div>
+
+<script>
+/* ---------- numeri e statistica ---------- */
+let seedCounter=0;
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeRng(){
+  const u=mulberry((Date.now()^(++seedCounter*2654435761))>>>0);let spare=null;
+  return{u,
+    norm(){if(spare!==null){const s=spare;spare=null;return s}let a;do{a=u()}while(a===0);const b=u(),r=Math.sqrt(-2*Math.log(a));spare=r*Math.sin(2*Math.PI*b);return r*Math.cos(2*Math.PI*b)},
+    exp(){let a;do{a=u()}while(a===0);return -Math.log(a)},
+    cauchy(){return Math.tan(Math.PI*(u()-0.5))},
+    int(k){return Math.floor(u()*k)}};
+}
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];let y=x,t=x+5.5;t-=(x+0.5)*Math.log(t);let s=1.000000000190015;for(let j=0;j<6;j++){y+=1;s+=c[j]/y}return -t+Math.log(2.5066282746310005*s/x)}
+function betacf(x,a,b){const FP=1e-300;const qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;if(Math.abs(d)<FP)d=FP;d=1/d;let h=d;
+  for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<FP)d=FP;c=1+aa/c;if(Math.abs(c)<FP)c=FP;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<FP)d=FP;c=1+aa/c;if(Math.abs(c)<FP)c=FP;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}
+  return h}
+function incbeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(x,a,b)/a:1-bt*betacf(1-x,b,a)/b}
+const pTwo=(t,df)=>incbeta(df/(df+t*t),df/2,0.5);          // p-value a due code della t
+function tcrit(df,conf=0.95){const alpha=1-conf;let lo=0,hi=1e4;for(let i=0;i<80;i++){const mid=(lo+hi)/2;if(pTwo(mid,df)>alpha)lo=mid;else hi=mid}return (lo+hi)/2}
+function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x))}
+const ncdf=x=>0.5*(1+erf(x/Math.SQRT2));
+const npdf=(x,m,s)=>Math.exp(-0.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));
+const tpdf=(x,df)=>Math.exp(lgam((df+1)/2)-lgam(df/2))/Math.sqrt(df*Math.PI)*Math.pow(1+x*x/df,-(df+1)/2);
+const sd0=a=>{let m=0;for(const v of a)m+=v;m/=a.length;let s=0;for(const v of a)s+=(v-m)**2;return Math.sqrt(s/a.length)};
+const skew=a=>{const n=a.length;let m=0;for(const v of a)m+=v;m/=n;let s2=0,s3=0;for(const v of a){const d=v-m;s2+=d*d;s3+=d*d*d}return (s3/n)/Math.pow(s2/n,1.5)};
+const quant=(sorted,q)=>{const i=(sorted.length-1)*q,l=Math.floor(i),h=Math.ceil(i);return sorted[l]+(sorted[h]-sorted[l])*(i-l)};
+const iqr=a=>{const s=Float64Array.from(a).sort();return quant(s,.75)-quant(s,.25)};
+const fmt=(x,d=2)=>x.toFixed(d).replace('.',',');
+const pct=(x,d=1)=>fmt(x*100,d)+'%';
+/* p-value di reps t-test a due campioni (n per gruppo, effetto d in unità di SD) */
+function simP(rng,n,d,reps){const out=new Float64Array(reps),df=2*n-2;
+  for(let r=0;r<reps;r++){let sa=0,sa2=0,sb=0,sb2=0;
+    for(let i=0;i<n;i++){const x=rng.norm();sa+=x;sa2+=x*x}
+    for(let i=0;i<n;i++){const y=rng.norm()+d;sb+=y;sb2+=y*y}
+    const ma=sa/n,mb=sb/n,va=(sa2-n*ma*ma)/(n-1),vb=(sb2-n*mb*mb)/(n-1);
+    const t=(mb-ma)/Math.sqrt((va+vb)/n);out[r]=pTwo(t,df)}
+  return out}
+
+/* ---------- grafici SVG ---------- */
+function niceTicks(lo,hi,n=5){const span=hi-lo,s0=span/n,mag=Math.pow(10,Math.floor(Math.log10(s0))),e=s0/mag;const step=(e>7.5?10:e>3.5?5:e>1.5?2:1)*mag;const t=[];for(let v=Math.ceil(lo/step-1e-9)*step;v<=hi+1e-9;v+=step)t.push(+v.toFixed(10));t.step=step;return t}
+function tfmt(v,step){const d=Math.max(0,-Math.floor(Math.log10(step)+1e-9));return fmt(v,Math.min(d,4))}
+function chart(o){
+  const w=o.w||360,h=o.h||230,m={l:o.yl?o.yl:46,r:14,t:12,b:o.xlabel?40:26};
+  const lx=Math.log;
+  const sx=o.xlog?v=>m.l+(lx(v)-lx(o.xlim[0]))/(lx(o.xlim[1])-lx(o.xlim[0]))*(w-m.l-m.r):v=>m.l+(v-o.xlim[0])/(o.xlim[1]-o.xlim[0])*(w-m.l-m.r);
+  const sy=v=>h-m.b-(v-o.ylim[0])/(o.ylim[1]-o.ylim[0])*(h-m.t-m.b);
+  let grid='',body='';
+  const yt=o.yticks||niceTicks(o.ylim[0],o.ylim[1],4);
+  yt.forEach(v=>{grid+=`<line class="gl" x1="${m.l}" x2="${w-m.r}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}"/><text x="${m.l-6}" y="${(sy(v)+3.5).toFixed(1)}" text-anchor="end">${o.yfmt?o.yfmt(v):tfmt(v,yt.step||1)}</text>`});
+  if(o.xticks!==false){const xt0=o.xticks||niceTicks(o.xlim[0],o.xlim[1],5),xt=xt0.filter(v=>v>=o.xlim[0]-1e-9&&v<=o.xlim[1]+1e-9);xt.step=xt0.step;
+    xt.forEach(v=>{grid+=`<text x="${sx(v).toFixed(1)}" y="${h-m.b+15}" text-anchor="middle">${o.xfmt?o.xfmt(v):tfmt(v,xt.step||1)}</text>`})}
+  grid+=`<line class="axl" x1="${m.l}" x2="${w-m.r}" y1="${sy(o.ylim[0])}" y2="${sy(o.ylim[0])}"/>`;
+  if(o.xlabel)grid+=`<text x="${(m.l+w-m.r)/2}" y="${h-4}" text-anchor="middle">${o.xlabel}</text>`;
+  if(o.ylabel)grid+=`<text transform="translate(11 ${(m.t+h-m.b)/2}) rotate(-90)" text-anchor="middle">${o.ylabel}</text>`;
+  const c={sx,sy,m,w,h,add:s=>{body+=s},
+    vline(x,label){body+=`<line class="ref" x1="${sx(x)}" x2="${sx(x)}" y1="${m.t}" y2="${h-m.b}"/><text class="reftxt" x="${sx(x)+4}" y="${m.t+10}">${label}</text>`},
+    hline(y,label,side){body+=`<line class="ref" x1="${m.l}" x2="${w-m.r}" y1="${sy(y)}" y2="${sy(y)}"/><text class="reftxt" text-anchor="${side||'end'}" x="${side==='start'?m.l+4:w-m.r-2}" y="${sy(y)-4}">${label}</text>`},
+    svg:(lab)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${grid}${body}</svg>`};
+  return c}
+const LEG={bar:{c:'var(--s1)',sq:1},bar2:{c:'var(--s2)',sq:1},curve:{c:'var(--s2)'},curve1:{c:'var(--s1)'}};
+function legendHtml(items){if(!items)return'';return`<div class="legend">`+items.map(i=>`<span><i class="${LEG[i.k].sq?'sq':''}" style="background:${LEG[i.k].c}"></i>${i.t}</span>`).join('')+`</div>`}
+function panelHtml(p){return`<figure><h4>${p.title}</h4>${p.sub?`<p class="fs">${p.sub}</p>`:''}${p.svg}${legendHtml(p.legend)}</figure>`}
+function histPanel(data,o){
+  const {lo,hi,nb}=o,bw=(hi-lo)/nb,counts=new Array(nb).fill(0),N=data.length;
+  for(let i=0;i<N;i++){const v=data[i];if(v>=lo&&v<hi)counts[((v-lo)/bw)|0]++}
+  const dens=counts.map(k=>k/(N*bw));let ymax=Math.max(...dens),cv=null;
+  if(o.curve){cv=[];for(let i=0;i<=120;i++){const x=lo+(hi-lo)*i/120,y=o.curve(x);cv.push([x,y]);ymax=Math.max(ymax,y)}}
+  if(o.ymax)ymax=Math.max(ymax,o.ymax);ymax*=1.08;
+  const c=chart({xlim:[lo,hi],ylim:[0,ymax],xlabel:o.xlabel,ylabel:o.ylabel||'densità',xticks:o.xticks,yl:o.yl});
+  dens.forEach((d,i)=>{const x0=lo+i*bw;c.add(`<rect class="bar" x="${c.sx(x0).toFixed(1)}" y="${c.sy(d).toFixed(1)}" width="${Math.max(c.sx(x0+bw)-c.sx(x0),0.6).toFixed(1)}" height="${Math.max(c.sy(0)-c.sy(d),0).toFixed(1)}"><title>${fmt(x0,2)} – ${fmt(x0+bw,2)}: ${pct(counts[i]/N)} dei casi</title></rect>`)});
+  if(cv)c.add(`<path class="curve" d="${cv.map((p,i)=>(i?'L':'M')+c.sx(p[0]).toFixed(1)+' '+c.sy(p[1]).toFixed(1)).join('')}"/>`);
+  if(o.vline)c.vline(o.vline.x,o.vline.label);
+  return{title:o.title,sub:o.sub,svg:c.svg(o.title),legend:o.legend}}
+function linePanel(o){
+  const c=chart(o);
+  (o.hlines||[]).forEach(h=>c.hline(h.y,h.label,h.side));
+  o.series.forEach(s=>{
+    c.add(`<path class="${s.k==='s2'?'curve':'curve1'}" ${s.dash?'stroke-dasharray="6 4"':''} d="${s.x.map((x,i)=>(i?'L':'M')+c.sx(x).toFixed(1)+' '+c.sy(s.y[i]).toFixed(1)).join('')}"/>`);
+    if(s.dots)s.x.forEach((x,i)=>c.add(`<circle class="${s.k==='s2'?'d2':'d1'}" cx="${c.sx(x).toFixed(1)}" cy="${c.sy(s.y[i]).toFixed(1)}" r="4.5"><title>${o.tipx?o.tipx(x):fmt(x,0)}: ${o.tipy?o.tipy(s.y[i]):fmt(s.y[i],3)}</title></circle>`))});
+  (o.marks||[]).forEach(mk=>{c.add(`<circle class="d2" cx="${c.sx(mk.x).toFixed(1)}" cy="${c.sy(mk.y).toFixed(1)}" r="6"><title>${mk.label}</title></circle><text class="vl" x="${c.sx(mk.x)+9}" y="${c.sy(mk.y)+(mk.dy||-8)}">${mk.label}</text>`)});
+  return{title:o.title,sub:o.sub,svg:c.svg(o.title),legend:o.legend}}
+function dotPanel(o){
+  const k=o.items.length,c=chart({xlim:[0,k],ylim:o.ylim,xticks:false,ylabel:o.ylabel,yfmt:o.yfmt,h:o.h||230});
+  c.hline(o.ref,o.refLabel,'start');
+  o.items.forEach((it,i)=>{const x=i+0.5;
+    c.add(`<circle class="${it.k||'d1'}" cx="${c.sx(x).toFixed(1)}" cy="${c.sy(it.v).toFixed(1)}" r="8"><title>${it.label}: ${pct(it.v)}</title></circle><text class="vl" text-anchor="middle" x="${c.sx(x).toFixed(1)}" y="${(c.sy(it.v)-14).toFixed(1)}">${pct(it.v)}</text><text text-anchor="middle" x="${c.sx(x).toFixed(1)}" y="${c.h-c.m.b+16}">${it.label}</text>`)});
+  return{title:o.title,sub:o.sub,svg:c.svg(o.title),legend:o.legend}}
+
+/* ---------- esperimenti ---------- */
+const TOPICS=[
+ {id:'clt',name:'Limite centrale',blurb:`<p>La media di <i>n</i> valori indipendenti ha una distribuzione che si avvicina a una normale, con media μ e deviazione standard <code>σ/√n</code> (errore standard), qualunque sia la forma dei dati.</p><p>Servono più dati se la distribuzione di partenza è asimmetrica. Se la varianza non esiste (Cauchy), il teorema non vale.</p>`},
+ {id:'p',name:'P-value',blurb:`<p>Il p-value è la probabilità di ottenere un risultato almeno estremo come quello osservato, <b>supponendo vera l'ipotesi nulla</b>. Non è la probabilità che l'ipotesi nulla sia vera e non dice quanto è grande l'effetto.</p><p>Qui confronti due gruppi con un test t (H0: le medie sono uguali). Soglia: 0,05.</p>`},
+ {id:'t',name:'Test t, pochi dati',blurb:`<p>Con pochi dati la deviazione standard va stimata e la statistica t ha code più pesanti della normale. Il valore critico cresce quando i gradi di libertà (<code>n − 1</code>) calano.</p><p>Con pochi dati la potenza è bassa e il test è meno robusto se i dati non sono normali.</p>`},
+ {id:'ci',name:'Intervalli di confidenza',blurb:`<p>Un intervallo al 95% è costruito con una procedura che, ripetuta su molti campioni, contiene il valore vero nel 95% dei casi. Per la media: <code>media ± t · s/√n</code>.</p><p>Il 95% descrive la procedura, non il singolo intervallo già calcolato.</p>`}
+];
+const E=[];
+const ex=o=>E.push(o);
+
+ex({id:'dadi',topic:'clt',title:'La media di n dadi',kind:'number',tol:0.03,dec:3,random:true,unit:'',ph:'es. 0,5',
+ intro:`<p>Un dado ha media 3,5 e deviazione standard 1,708. Un singolo lancio è uniforme: ogni faccia ha probabilità 1/6. Simuliamo 20 000 volte il lancio di <i>n</i> dadi e calcoliamo la media.</p>`,
+ q:`Con <b>n = 30 dadi</b>, quanto vale la deviazione standard delle 20 000 medie?`,
+ hint:`Tolleranza: ±0,03 per "centrato".`,
+ run(rng){const reps=20000,panels=[],facts=[];let actual;
+  for(const n of [1,2,5,30]){const m=new Float64Array(reps);for(let r=0;r<reps;r++){let s=0;for(let i=0;i<n;i++)s+=1+rng.int(6);m[r]=s/n}
+   const sd=sd0(m),cfg=n===1?{lo:.5,hi:6.5,nb:6}:n===2?{lo:.75,hi:6.25,nb:11}:n===5?{lo:.9,hi:6.1,nb:26}:{lo:1.5,hi:5.5,nb:40};
+   panels.push(histPanel(m,{...cfg,title:`n = ${n}`,sub:`SD delle medie: ${fmt(sd,3)}`,xlabel:'media dei dadi',xticks:[1,2,3,4,5,6],curve:x=>npdf(x,3.5,1.7078/Math.sqrt(n)),ymax:1.3,legend:n===1?[{k:'bar',t:'simulazione'},{k:'curve',t:'normale teorica'}]:null}));
+   facts.push([`SD delle medie, n = ${n}`,`${fmt(sd,3)} (teoria ${fmt(1.7078/Math.sqrt(n),3)})`]);if(n===30)actual=sd}
+  return{actual,panels,facts,reading:`<p>Con n = 1 vedi i dadi: barre piatte. Già con n = 5 compare la campana e la curva arancione (normale teorica) combacia con le barre.</p><p>La deviazione standard scende come <code>σ/√n</code>: per dimezzare l'errore servono quattro volte i dati.</p>`}}});
+
+ex({id:'esp',topic:'clt',title:'Dati molto asimmetrici',kind:'number',tol:0.1,dec:2,random:true,ph:'es. 0,5',
+ intro:`<p>I tempi di attesa (ad esempio dell'autobus) seguono spesso una distribuzione <b>esponenziale</b>: molto sbilanciata a destra, con asimmetria (<i>skewness</i>) uguale a 2. La skewness vale 0 per una distribuzione simmetrica come la normale.</p>`,
+ q:`Con <b>n = 30</b> osservazioni, quanta skewness resta nella distribuzione della <b>media</b>?`,hint:`Tolleranza: ±0,1.`,
+ run(rng){const reps=20000,panels=[],facts=[];let actual;
+  for(const n of [1,5,30,200]){const m=new Float64Array(reps);for(let r=0;r<reps;r++){let s=0;for(let i=0;i<n;i++)s+=rng.exp();m[r]=s/n}
+   const sk=skew(m),hi={1:5,5:2.6,30:1.7,200:1.35}[n];
+   panels.push(histPanel(m,{lo:0,hi,nb:40,title:`n = ${n}`,sub:`skewness: ${fmt(sk,2)}`,xlabel:'media del campione',curve:x=>npdf(x,1,1/Math.sqrt(n)),legend:n===1?[{k:'bar',t:'simulazione'},{k:'curve',t:'normale teorica'}]:null}));
+   facts.push([`Skewness, n = ${n}`,`${fmt(sk,2)} (teoria ${fmt(2/Math.sqrt(n),2)})`]);if(n===30)actual=sk}
+  return{actual,panels,facts,reading:`<p>La skewness della media è circa <code>2/√n</code>. A n = 30 resta visibile (circa 0,37): "n ≥ 30" è una regola pratica, non una garanzia.</p><p>Più i dati sono asimmetrici, più dati servono perché la media sia ben approssimata da una normale.</p>`}}});
+
+ex({id:'cauchy',topic:'clt',title:'Quando il teorema non vale',kind:'choice',random:true,
+ choices:['Molto più concentrate con n = 1000','Circa ugualmente disperse','Più disperse con n = 1000'],
+ intro:`<p>Il teorema richiede una varianza finita. La distribuzione di <b>Cauchy</b> ha code così pesanti che non ha né media né varianza. Calcoliamo 3 000 medie di <i>n</i> = 10 valori e 3 000 medie di <i>n</i> = 1000 valori.</p>`,
+ q:`Quanto sono disperse le medie con n = 1000 rispetto a quelle con n = 10?`,
+ run(rng){const reps=3000,panels=[],facts=[],iq={};
+  for(const n of [10,1000]){const m=new Float64Array(reps);for(let r=0;r<reps;r++){let s=0;for(let i=0;i<n;i++)s+=rng.cauchy();m[r]=s/n}
+   iq[n]=iqr(m);panels.push(histPanel(m,{lo:-10,hi:10,nb:50,title:`Medie di n = ${n} valori`,sub:`scarto interquartile: ${fmt(iq[n],2)}`,xlabel:'media (mostrate solo quelle tra −10 e 10)',ymax:0.3}));
+   facts.push([`Scarto interquartile, n = ${n}`,fmt(iq[n],2)])}
+  const ratio=iq[1000]/iq[10],actual=ratio<0.5?1:ratio>1.5?3:2;
+  return{actual,shown:this.choices[actual-1],panels,facts,reading:`<p>La dispersione <b>non cala</b>: la media di 1000 valori di Cauchy è dispersa quanto un singolo valore. Un valore estremo qua e là domina tutta la somma.</p><p>Morale: il teorema ha ipotesi, e vanno controllate.</p>`}}});
+
+ex({id:'h0',topic:'p',title:'Nessun effetto: come si comporta il p-value',kind:'number',tol:0.015,dec:3,random:true,ph:'0 – 1',
+ intro:`<p>Simuliamo 10 000 esperimenti in cui l'ipotesi nulla è <b>vera</b>: i due gruppi (30 dati ciascuno) vengono dalla stessa distribuzione. Ogni esperimento produce un p-value.</p>`,
+ q:`Che <b>frazione</b> degli esperimenti darà p &lt; 0,05? (un numero tra 0 e 1)`,hint:`Tolleranza: ±0,015.`,
+ run(rng){const p=simP(rng,30,0,10000);let k=0;for(const v of p)if(v<0.05)k++;const actual=k/p.length;
+  return{actual,panels:[histPanel(p,{lo:0,hi:1,nb:20,title:'Distribuzione dei p-value',sub:`${pct(actual)} sotto 0,05`,xlabel:'p-value',ylabel:'densità (1 = uniforme)',vline:{x:0.05,label:'0,05'},xticks:[0,0.25,0.5,0.75,1],ymax:1.5})],
+   facts:[['Esperimenti con p < 0,05',pct(actual,2)],['Esperimenti totali','10 000']],
+   reading:`<p>Se non c'è nessun effetto, il p-value è <b>uniforme tra 0 e 1</b>: ogni valore è ugualmente probabile. Quindi il 5% degli esperimenti dà p &lt; 0,05 per puro caso.</p><p>È la definizione dell'errore di tipo I: la soglia fissa quanto spesso il caso ti inganna.</p>`}}});
+
+ex({id:'pot',topic:'p',title:'Un effetto reale con 30 dati per gruppo',kind:'number',tol:0.07,dec:3,random:true,ph:'0 – 1',
+ intro:`<p>Ora l'ipotesi nulla è <b>falsa</b>: il secondo gruppo ha media più alta di 0,5 deviazioni standard (un effetto "medio"). Ogni gruppo ha 30 dati. Simuliamo 10 000 esperimenti.</p>`,
+ q:`Che frazione degli esperimenti troverà p &lt; 0,05? (la <b>potenza</b> del test)`,hint:`Tolleranza: ±0,07.`,
+ run(rng){const p=simP(rng,30,0.5,10000);let k=0;for(const v of p)if(v<0.05)k++;const actual=k/p.length;
+  return{actual,panels:[histPanel(p,{lo:0,hi:1,nb:20,title:'Distribuzione dei p-value',sub:`${pct(actual)} sotto 0,05`,xlabel:'p-value',ylabel:'densità',vline:{x:0.05,label:'0,05'},xticks:[0,0.25,0.5,0.75,1]})],
+   facts:[['Potenza simulata',pct(actual,2)]],
+   reading:`<p>Anche con un effetto reale di dimensione media, <b>circa metà</b> degli esperimenti non raggiunge la significatività.</p><p>"Non significativo" non vuol dire "non c'è effetto": spesso vuol dire "pochi dati".</p>`}}});
+
+ex({id:'hack',topic:'p',title:'Venti confronti, nessun effetto',kind:'number',tol:0.06,dec:3,random:true,ph:'0 – 1',
+ intro:`<p>Immagina di guardare <b>20 variabili</b> diverse (ad esempio 20 sottogruppi), tutte senza alcun effetto reale, e di dichiarare "trovato qualcosa!" se almeno una ha p &lt; 0,05. Simuliamo 3 000 ricercatori che fanno questo.</p>`,
+ q:`Che frazione dei ricercatori troverà <b>almeno un</b> risultato significativo?`,hint:`Tolleranza: ±0,06.`,
+ run(rng){const reps=3000,K=20,first=new Int32Array(reps).fill(99);
+  for(let r=0;r<reps;r++){const p=simP(rng,30,0,K);for(let k=0;k<K;k++)if(p[k]<0.05){first[r]=k+1;break}}
+  const ks=[],sim=[],th=[];for(let k=1;k<=K;k++){let c=0;for(const f of first)if(f<=k)c++;ks.push(k);sim.push(c/reps);th.push(1-Math.pow(0.95,k))}
+  const actual=sim[K-1];
+  return{actual,panels:[linePanel({title:'Probabilità di almeno un falso positivo',xlim:[1,20],ylim:[0,1],xlabel:'numero di confronti',ylabel:'probabilità',xticks:[1,5,10,15,20],yfmt:v=>fmt(v,1),
+    series:[{k:'s2',x:ks,y:th,dash:true},{k:'s1',x:ks,y:sim,dots:true}],tipx:x=>x+' confronti',tipy:v=>pct(v),legend:[{k:'curve1',t:'simulazione'},{k:'curve',t:'teoria 1 − 0,95^k'}]})],
+   facts:[['Con 1 confronto',pct(sim[0])],['Con 5 confronti',pct(sim[4])],['Con 20 confronti',pct(actual)]],
+   reading:`<p>Con 20 confronti la probabilità di almeno un falso positivo è circa il 64% (<code>1 − 0,95²⁰</code>).</p><p>Se fai molti confronti, o li correggi (ad esempio Bonferroni: soglia 0,05/20) o un "p = 0,04" trovato dopo molti tentativi vale molto meno di uno pianificato in anticipo.</p>`}}});
+
+ex({id:'big',topic:'p',title:'Significativo non vuol dire importante',kind:'number',tol:0.06,dec:3,random:true,ph:'0 – 1',
+ intro:`<p>Effetto minuscolo: <b>d = 0,05</b> (il 5% di una deviazione standard, quasi niente) ma con <b>10 000 dati per gruppo</b>. Per velocità si simula direttamente la differenza tra le medie, che è equivalente.</p>`,
+ q:`Che frazione di 4 000 esperimenti darà p &lt; 0,05?`,hint:`Tolleranza: ±0,06.`,
+ run(rng){const reps=4000,n=10000,d=0.05,p=new Float64Array(reps);let k=0;
+  for(let r=0;r<reps;r++){const t=d*Math.sqrt(n/2)+rng.norm();p[r]=2*(1-ncdf(Math.abs(t)));if(p[r]<0.05)k++}
+  const actual=k/reps,ns=[],pw=[];for(let e=1.7;e<=4.4;e+=0.05){const nn=Math.pow(10,e),nc=d*Math.sqrt(nn/2);ns.push(nn);pw.push(1-ncdf(1.96-nc)+ncdf(-1.96-nc))}
+  const sorted=Float64Array.from(p).sort(),med=quant(sorted,.5);
+  return{actual,panels:[histPanel(p,{lo:0,hi:1,nb:20,title:'Distribuzione dei p-value',sub:`${pct(actual)} sotto 0,05`,xlabel:'p-value',ylabel:'densità',xticks:[0,0.25,0.5,0.75,1]}),
+    linePanel({title:'Potenza al crescere di n (d = 0,05)',xlim:[50,25000],xlog:true,ylim:[0,1],xlabel:'dati per gruppo (scala logaritmica)',ylabel:'potenza',xticks:[100,1000,10000],xfmt:v=>v>=1000?fmt(v/1000,0)+'k':v,yfmt:v=>fmt(v,1),series:[{k:'s1',x:ns,y:pw}],marks:[{x:10000,y:actualPow(d,10000),label:'n = 10 000',dy:22}]})],
+   facts:[['Esperimenti con p < 0,05',pct(actual,2)],['Mediana del p-value',med.toFixed(4).replace('.',',')]],
+   reading:`<p>Con abbastanza dati qualsiasi differenza, anche irrilevante, diventa "significativa". Il p-value dice se l'effetto si distingue dal caso, non se è grande.</p><p>Riporta sempre la dimensione dell'effetto e un intervallo di confidenza.</p>`}}});
+function actualPow(d,n){const nc=d*Math.sqrt(n/2);return 1-ncdf(1.96-nc)+ncdf(-1.96-nc)}
+
+ex({id:'crit',topic:'t',title:'Il valore critico con 5 dati',kind:'number',tol:0.1,dec:3,random:false,ph:'es. 2,3',
+ intro:`<p>Con una normale, l'intervallo di confidenza al 95% usa il valore critico <b>1,96</b>. Con una t di Student il valore critico dipende dai gradi di libertà (<code>df = n − 1</code>).</p>`,
+ q:`Qual è il valore critico a due code (95%) con <b>n = 5</b> dati, cioè df = 4?`,hint:`Tolleranza: ±0,1.`,
+ run(){const xs=[],yn=[],yt=[];for(let i=0;i<=120;i++){const x=-5+10*i/120;xs.push(x);yn.push(npdf(x,0,1));yt.push(tpdf(x,4))}
+  const dfs=[],cr=[];for(let df=2;df<=60;df++){dfs.push(df);cr.push(tcrit(df))}const actual=tcrit(4);
+  return{actual,panels:[linePanel({title:'La t con df = 4 ha code più pesanti',xlim:[-5,5],ylim:[0,0.42],xlabel:'valore della statistica',ylabel:'densità',series:[{k:'s2',x:xs,y:yn},{k:'s1',x:xs,y:yt}],legend:[{k:'curve1',t:'t, df = 4'},{k:'curve',t:'normale'}]}),
+    linePanel({title:'Il valore critico scende con i dati',xlim:[2,60],ylim:[1.8,4.5],xlabel:'gradi di libertà',ylabel:'valore critico 95%',series:[{k:'s1',x:dfs,y:cr}],hlines:[{y:1.96,label:'1,96 (normale)'}],marks:[{x:4,y:actual,label:fmt(actual,3),dy:-10}],yfmt:v=>fmt(v,1)})],
+   facts:[['Valore critico, df = 4',fmt(actual,3)],['Valore critico, df = 9',fmt(tcrit(9),3)],['Valore critico, df = 29',fmt(tcrit(29),3)],['Normale','1,960']],
+   reading:`<p>Con 5 dati il valore critico è 2,78, molto più di 1,96: il test è più severo. Già con df = 30 la differenza è piccola (2,04).</p>`}}});
+
+ex({id:'cop',topic:'t',title:'Usare 1,96 con pochi dati',kind:'number',tol:0.02,dec:3,random:true,ph:'0 – 1',
+ intro:`<p>Estraiamo 20 000 campioni di <b>n = 5</b> da una normale e per ciascuno costruiamo "media ± 1,96·s/√n", cioè l'intervallo calcolato con la normale invece che con la t. Poi vediamo quante volte contiene la vera media.</p>`,
+ q:`Un intervallo "al 95%" dovrebbe contenere la media vera il 95% delle volte. Quale <b>frazione</b> la contiene davvero?`,hint:`Tolleranza: ±0,02.`,
+ run(rng){const n=5,reps=20000,mu=10,sd=2,tc=tcrit(4);let cz=0,ct=0;
+  for(let r=0;r<reps;r++){let s=0,s2=0;for(let i=0;i<n;i++){const x=mu+sd*rng.norm();s+=x;s2+=x*x}const m=s/n,sdv=Math.sqrt((s2-n*m*m)/(n-1)),h=sdv/Math.sqrt(n);if(Math.abs(m-mu)<=1.96*h)cz++;if(Math.abs(m-mu)<=tc*h)ct++}
+  const actual=cz/reps;
+  return{actual,panels:[dotPanel({title:'Copertura reale dell\'intervallo "al 95%"',sub:'n = 5 per campione',ylim:[0.7,1],ref:0.95,refLabel:'95% nominale',ylabel:'copertura reale',yfmt:v=>fmt(v,2),items:[{label:'con 1,96',v:actual,k:'d2'},{label:'con t (2,776)',v:ct/reps,k:'d1'}]})],
+   facts:[['Copertura con 1,96',pct(actual,2)],['Copertura con t (2,776)',pct(ct/reps,2)]],
+   reading:`<p>L'intervallo "normale" sbaglia circa il 12% delle volte invece del 5%. Il valore critico della t ripristina il 95%.</p><p>Non è un dettaglio tecnico: è ciò che rende il test onesto con pochi dati.</p>`}}});
+
+ex({id:'pow',topic:'t',title:'La potenza con 5 dati per gruppo',kind:'number',tol:0.07,dec:3,random:true,ph:'0 – 1',
+ intro:`<p>Due gruppi, la differenza vera è <b>una intera deviazione standard</b> (d = 1: un effetto grande). Test t a due campioni, soglia 0,05. Variamo <i>n</i> per gruppo da 3 a 34.</p>`,
+ q:`Con <b>n = 5 per gruppo</b>, che frazione degli esperimenti troverà un risultato significativo?`,hint:`Tolleranza: ±0,07.`,
+ run(rng){const ns=[3,5,8,12,17,25,34],pw=[];
+  for(const n of ns){const tc=tcrit(2*n-2),reps=4000;let k=0;
+   for(let r=0;r<reps;r++){let sa=0,sa2=0,sb=0,sb2=0;for(let i=0;i<n;i++){const x=rng.norm();sa+=x;sa2+=x*x}for(let i=0;i<n;i++){const y=rng.norm()+1;sb+=y;sb2+=y*y}
+    const ma=sa/n,mb=sb/n,va=(sa2-n*ma*ma)/(n-1),vb=(sb2-n*mb*mb)/(n-1);if(Math.abs((mb-ma)/Math.sqrt((va+vb)/n))>tc)k++}
+   pw.push(k/reps)}
+  const actual=pw[1],need=ns.find((n,i)=>pw[i]>=0.8);
+  return{actual,panels:[linePanel({title:'Potenza al crescere di n (d = 1)',xlim:[3,34],ylim:[0,1],xlabel:'dati per gruppo',ylabel:'potenza',yfmt:v=>fmt(v,1),series:[{k:'s1',x:ns,y:pw,dots:true}],hlines:[{y:0.8,label:'80%',side:'start'}],tipx:x=>'n = '+x,tipy:v=>pct(v),marks:[{x:5,y:actual,label:'n = 5: '+pct(actual,0),dy:-12}]})],
+   facts:ns.map((n,i)=>[`n = ${n} per gruppo`,pct(pw[i])]),
+   reading:`<p>Anche con un effetto enorme, con 5 dati per gruppo lo manchi circa tre volte su quattro. Per raggiungere l'80% di potenza servono circa ${need} per gruppo.</p><p>Un risultato "non significativo" con pochi dati dice quasi nulla.</p>`}}});
+
+ex({id:'fp',topic:'t',title:'Il test t con dati non normali',kind:'number',tol:0.02,dec:3,random:true,ph:'0 – 1',
+ intro:`<p>Dati molto asimmetrici (esponenziale con media 1). Testiamo "la media è 1", che è <b>vera</b>, con un test t a due code e soglia 0,05. Se tutto funziona, il tasso di falsi positivi deve essere 5%.</p>`,
+ q:`Con <b>n = 8</b> dati, che frazione dei test darà (a torto) p &lt; 0,05?`,hint:`Tolleranza: ±0,02.`,
+ run(rng){const ns=[4,8,15,30,50,100],fp=[],reps=8000;
+  for(const n of ns){const tc=tcrit(n-1);let k=0;
+   for(let r=0;r<reps;r++){let s=0,s2=0;for(let i=0;i<n;i++){const x=rng.exp();s+=x;s2+=x*x}const m=s/n,sdv=Math.sqrt((s2-n*m*m)/(n-1));if(Math.abs((m-1)/(sdv/Math.sqrt(n)))>tc)k++}
+   fp.push(k/reps)}
+  const actual=fp[1];
+  return{actual,panels:[linePanel({title:'Falsi positivi al crescere di n',xlim:[4,100],xlog:true,ylim:[0,0.14],xlabel:'n (scala logaritmica)',ylabel:'falsi positivi',xticks:[5,10,20,50,100],yticks:[0,0.05,0.1],yfmt:v=>fmt(v,2),series:[{k:'s1',x:ns,y:fp,dots:true}],hlines:[{y:0.05,label:'atteso 5%'}],tipx:x=>'n = '+x,tipy:v=>pct(v)})],
+   facts:ns.map((n,i)=>[`n = ${n}`,pct(fp[i],2)]),
+   reading:`<p>Con dati asimmetrici e n piccolo il tasso di errore si discosta dal 5% e torna vicino solo al crescere di n. È il teorema del limite centrale all'opera: il test funziona grazie alla normalità della media.</p><p>Con pochi dati e forte asimmetria considera un test non parametrico o una trasformazione (ad esempio il logaritmo).</p>`}}});
+
+ex({id:'cent',topic:'ci',title:'Cosa vuol dire "95%"',kind:'number',tol:2,dec:0,random:true,ph:'un intero',
+ intro:`<p>Popolazione normale con media vera 50 e SD 10. Facciamo <b>100 studi</b> indipendenti da n = 20 persone e per ciascuno calcoliamo l'intervallo di confidenza al 95%.</p>`,
+ q:`Su 100 intervalli, <b>quanti</b> NON conterranno il valore vero 50?`,hint:`Centrato se sbagli al massimo di 2.`,
+ run(rng){const mu=50,sd=10,n=20,tc=tcrit(19),panelC=chart({xlim:[38,62],ylim:[-1,108],xticks:[40,45,50,55,60],yticks:[],xlabel:'stima della media (intervallo al 95%)',h:430,w:520});let miss=0;
+  for(let i=0;i<100;i++){let s=0,s2=0;for(let j=0;j<n;j++){const x=mu+sd*rng.norm();s+=x;s2+=x*x}const m=s/n,h=tc*Math.sqrt((s2-n*m*m)/(n-1))/Math.sqrt(n),bad=(m-h>mu)||(m+h<mu);if(bad)miss++;
+   panelC.add(`<line class="iv${bad?' miss':''}" x1="${panelC.sx(m-h).toFixed(1)}" x2="${panelC.sx(m+h).toFixed(1)}" y1="${panelC.sy(i).toFixed(1)}" y2="${panelC.sy(i).toFixed(1)}"><title>studio ${i+1}: ${fmt(m-h,1)} – ${fmt(m+h,1)}${bad?' (manca il valore vero)':''}</title></line>`)}
+  panelC.vline(mu,'valore vero');
+  return{actual:miss,panelsOne:true,panels:[{title:`${miss} intervalli su 100 mancano il valore vero`,svg:panelC.svg('100 intervalli di confidenza'),legend:[{k:'bar',t:'contiene il valore vero'},{k:'bar2',t:'lo manca (linea più spessa)'}]}],
+   facts:[['Intervalli che mancano μ',String(miss)],['Intervalli che lo contengono',String(100-miss)]],
+   reading:`<p>Circa 5 su 100 sbagliano, ma non sai <b>quali</b> se non conosci il valore vero. Nella pratica hai un solo intervallo e ti fidi della procedura.</p><p>Per questo è scorretto dire "c'è il 95% di probabilità che μ sia dentro questo intervallo": il 95% riguarda la procedura.</p>`}}});
+
+ex({id:'half',topic:'ci',title:'Dimezzare l\'intervallo',kind:'number',tol:6,dec:0,random:false,ph:'un intero',
+ intro:`<p>Con <b>n = 25</b> dati (SD = 10) l'intervallo di confidenza al 95% ha una certa larghezza W.</p>`,
+ q:`Quanti dati servono <b>in totale</b> per ottenere un intervallo largo W/2?`,hint:`Centrato se sbagli al massimo di 6.`,
+ run(){const w=n=>2*tcrit(n-1)*10/Math.sqrt(n),w25=w(25);let nreq=26;while(w(nreq)>w25/2)nreq++;
+  const ns=[],ws=[];for(let e=0.9;e<=2.8;e+=0.04){const n=Math.round(Math.pow(10,e));if(n>=5&&!ns.includes(n)){ns.push(n);ws.push(w(n))}}
+  return{actual:nreq,panels:[linePanel({title:'Larghezza dell\'intervallo e numero di dati',xlim:[5,600],xlog:true,ylim:[0,Math.ceil(w(5))],xlabel:'n (scala logaritmica)',ylabel:'larghezza',xticks:[5,10,25,50,100,250,500],series:[{k:'s1',x:ns,y:ws}],marks:[{x:25,y:w25,label:'n = 25',dy:-10},{x:nreq,y:w25/2,label:'n = '+nreq,dy:-10}]})],
+   facts:[['Larghezza con n = 25',fmt(w25,2)],['Larghezza con n = '+nreq,fmt(w(nreq),2)],['Dati necessari per W/2',String(nreq)]],
+   reading:`<p>Servono circa quattro volte i dati: ${nreq} invece di 100, perché con più dati anche il valore critico t scende un po'.</p><p>La larghezza scala con <code>1/√n</code>: ogni miglioramento di precisione costa sempre di più.</p>`}}});
+
+ex({id:'rat',topic:'ci',title:'Più sicurezza, più larghezza',kind:'number',tol:0.06,dec:3,random:false,ph:'es. 1,2',
+ intro:`<p>Alzare il livello di confidenza (99% invece di 95%) rende più sicuri, ma l'intervallo si allarga. Con n = 20 dati.</p>`,
+ q:`Di quante <b>volte</b> è più largo l'intervallo al 99% rispetto a quello al 95%? (1,0 = uguale, 2,0 = doppio)`,hint:`Tolleranza: ±0,06.`,
+ run(){const lv=[0.8,0.85,0.9,0.95,0.97,0.99,0.995,0.999],ws=lv.map(l=>2*tcrit(19,l)/Math.sqrt(20)*10),actual=tcrit(19,0.99)/tcrit(19,0.95);
+  return{actual,panels:[linePanel({title:'Larghezza dell\'intervallo e livello di confidenza',xlim:[0.8,1],ylim:[0,Math.ceil(ws[ws.length-1])],xlabel:'livello di confidenza',ylabel:'larghezza (SD = 10)',xticks:[0.8,0.85,0.9,0.95,1],xfmt:v=>fmt(v*100,0)+'%',series:[{k:'s1',x:lv,y:ws,dots:true}],tipx:x=>pct(x,1),tipy:v=>fmt(v,2),marks:[]})],
+   facts:lv.map((l,i)=>[`Livello ${pct(l,1)}`,`larghezza ${fmt(ws[i],2)}`]).concat([['Rapporto 99% / 95%',fmt(actual,3)]]),
+   reading:`<p>Passare dal 95% al 99% allarga l'intervallo di circa il 37%. Non esiste un intervallo gratis: o sei più preciso o sei più sicuro.</p>`}}});
+
+ex({id:'wald',topic:'ci',title:'Una proporzione piccola',kind:'number',tol:0.03,dec:3,random:true,ph:'0 – 1',
+ intro:`<p>La formula classica per una proporzione (metodo di <b>Wald</b>) è <code>p̂ ± 1,96·√(p̂(1−p̂)/n)</code>. Funziona bene per p vicino a 0,5 e n grande. Qui la proporzione vera è <b>p = 0,05</b> e hai <b>n = 30</b> persone. Confrontiamo con il metodo di <b>Wilson</b>.</p>`,
+ q:`Quale <b>frazione</b> degli intervalli di Wald "al 95%" contiene davvero p = 0,05?`,hint:`Tolleranza: ±0,03.`,
+ run(rng){const p=0.05,n=30,reps=30000,z=1.96,cnt=new Float64Array(reps);let cw=0,cl=0,zero=0;
+  for(let r=0;r<reps;r++){let k=0;for(let i=0;i<n;i++)if(rng.u()<p)k++;cnt[r]=k;if(k===0)zero++;const ph=k/n;
+   const hw=z*Math.sqrt(ph*(1-ph)/n);if(ph-hw<=p&&p<=ph+hw)cw++;
+   const c=(ph+z*z/(2*n))/(1+z*z/n),s=z*Math.sqrt(ph*(1-ph)/n+z*z/(4*n*n))/(1+z*z/n);if(c-s<=p&&p<=c+s)cl++}
+  const actual=cw/reps;
+  return{actual,panels:[dotPanel({title:'Copertura reale (p = 0,05, n = 30)',ylim:[0.7,1],ref:0.95,refLabel:'95% nominale',ylabel:'copertura reale',yfmt:v=>fmt(v,2),items:[{label:'Wald',v:actual,k:'d2'},{label:'Wilson',v:cl/reps,k:'d1'}]}),
+    histPanel(cnt,{lo:-0.5,hi:8.5,nb:9,title:'Quanti successi si osservano su 30',sub:`0 successi nel ${pct(zero/reps)} dei casi`,xlabel:'successi osservati',ylabel:'probabilità',xticks:[0,2,4,6,8]})],
+   facts:[['Copertura Wald',pct(actual,2)],['Copertura Wilson',pct(cl/reps,2)],['Casi con 0 successi',pct(zero/reps,2)]],
+   reading:`<p>Il metodo di Wald copre molto meno del 95% quando p è piccolo e n è modesto. Con 0 successi l'intervallo ha larghezza zero (come se fossi certo che p = 0).</p><p>Il metodo di Wilson è molto più affidabile. Le formule "da manuale" hanno condizioni di validità.</p>`}}});
+
+/* ---------- stato e interfaccia ---------- */
+const KEY='palestra-statistica-v1';
+let state={topic:'clt',exp:'dadi',res:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.res)state.res=s.res}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({res:state.res}))}catch(e){}if(window.claude&&claude.hot&&claude.hot.snapshot)claude.hot.snapshot(()=>({res:state.res,topic:state.topic,exp:state.exp}))}
+const $=id=>document.getElementById(id);
+const cur=()=>E.find(e=>e.id===state.exp);
+const SYM={ok:['●','ok','centrato'],mid:['≈','mid','vicino'],bad:['✕','bad','lontano'],no:['○','no','da fare']};
+function verdictOf(e,pred,actual){if(e.kind==='choice')return pred===actual?'ok':'bad';const err=Math.abs(pred-actual);return err<=e.tol?'ok':err<=3*e.tol?'mid':'bad'}
+function renderTop(){
+  const done=E.filter(e=>state.res[e.id]).length,ok=E.filter(e=>state.res[e.id]&&state.res[e.id].v==='ok').length;
+  $('sDone').textContent=done+'/'+E.length;$('sOk').textContent=ok;
+  $('topics').innerHTML=TOPICS.map(t=>{const es=E.filter(e=>e.topic===t.id),d=es.filter(e=>state.res[e.id]).length;
+    return`<button type="button" role="tab" class="topic" data-t="${t.id}" aria-selected="${t.id===state.topic}"><strong>${t.name}</strong><small>${d}/${es.length} fatti</small></button>`}).join('');
+  $('blurb').innerHTML=TOPICS.find(t=>t.id===state.topic).blurb;
+  $('pills').innerHTML=E.filter(e=>e.topic===state.topic).map(e=>{const r=state.res[e.id],s=SYM[r?r.v:'no'];
+    return`<button type="button" class="pill" data-e="${e.id}" aria-current="${e.id===state.exp}"><span class="dot ${s[1]}" aria-hidden="true">${s[0]}</span>${e.title}<span class="sr" style="position:absolute;left:-9999px">${s[2]}</span></button>`}).join('')}
+function renderCard(){
+  const e=cur(),r=state.res[e.id];
+  let input;
+  if(e.kind==='choice')input=`<div class="choices" role="radiogroup" aria-label="La tua previsione">`+e.choices.map((c,i)=>`<label class="choice"><input type="radio" name="pred" value="${i+1}"> ${c}</label>`).join('')+`</div>`;
+  else input=`<div class="num"><label for="pred" class="unit">La tua previsione</label><input id="pred" type="text" inputmode="decimal" autocomplete="off" placeholder="${e.ph||''}"></div>`;
+  $('card').innerHTML=`<h2>${e.title}</h2>
+  <div class="step"><i>1</i><div><h3>Contesto</h3>${e.intro}</div></div>
+  <div class="step"><i>2</i><div><h3>Prevedi</h3><p class="ask">${e.q}</p><div class="form">${input}<button class="primary" id="go" type="button" disabled>Mostra il risultato</button></div>${e.hint?`<p class="hint">${e.hint}</p>`:''}${r?`<p class="prev">Già fatto: la tua previsione era ${e.kind==='choice'?e.choices[r.pred-1]:fmt(r.pred,e.dec)}, risultato ${SYM[r.v][2]}. Puoi riprovare per allenarti.</p>`:''}</div></div>
+  <div id="out" aria-live="polite"></div>`;
+  const go=$('go');
+  const check=()=>{go.disabled=!getPred(e).ok};
+  $('card').querySelectorAll('input').forEach(i=>{i.addEventListener('input',check);i.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!go.disabled)reveal()})});
+  go.addEventListener('click',reveal);
+}
+function getPred(e){
+  if(e.kind==='choice'){const c=document.querySelector('input[name=pred]:checked');return c?{ok:true,v:+c.value}:{ok:false}}
+  const t=($('pred').value||'').trim().replace(',','.');const v=Number(t);return t!==''&&isFinite(v)?{ok:true,v}:{ok:false}}
+function reveal(){
+  const e=cur(),p=getPred(e);if(!p.ok)return;
+  const res=e.run(makeRng()),v=verdictOf(e,p.v,res.actual);
+  state.res[e.id]={pred:p.v,v};
+  save();renderTop();showResult(e,p.v,res,v)}
+function showResult(e,pred,res,v){
+  const s=SYM[v],isC=e.kind==='choice';
+  const predTxt=isC?e.choices[pred-1]:fmt(pred,e.dec),actTxt=isC?res.shown:fmt(res.actual,e.dec);
+  const msg={ok:'Previsione centrata.',mid:'Ci sei vicino.',bad:'Previsione lontana: guarda i grafici per capire perché.'}[v];
+  const err=isC?'':`<div><dt>Scarto</dt><dd>${fmt(Math.abs(pred-res.actual),e.dec)}</dd></div>`;
+  $('out').innerHTML=`<div class="step"><i>3</i><div><h3>Risultato</h3>
+   <div class="verdict ${v}"><strong><span aria-hidden="true">${s[0]}</span> ${msg}</strong>
+   <dl class="cmp"><div><dt>La tua previsione</dt><dd style="${isC?'font-size:15px':''}">${predTxt}</dd></div><div><dt>Valore ottenuto</dt><dd style="${isC?'font-size:15px':''}">${actTxt}</dd></div>${err}</dl></div>
+   <div class="panels ${res.panelsOne||res.panels.length===1?'one':''}">${res.panels.map(panelHtml).join('')}</div>
+   <div class="reading">${res.reading}</div>
+   <details><summary>Numeri del risultato</summary><table><tbody>${res.facts.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')}</tbody></table></details>
+   <div class="actions">${e.random?`<button class="ghost" id="again" type="button">Rilancia con nuovi dati</button>`:''}<button class="primary" id="next" type="button">Prossimo esperimento</button></div></div></div>`;
+  const a=$('again');if(a)a.addEventListener('click',()=>{const r2=e.run(makeRng());showResult(e,pred,r2,verdictOf(e,pred,r2.actual))});
+  $('next').addEventListener('click',()=>{const i=E.indexOf(e),n=E[(i+1)%E.length];state.topic=n.topic;state.exp=n.id;renderTop();renderCard();window.scrollTo({top:0})});
+  $('out').scrollIntoView({block:'nearest'});
+}
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-t]'),p=ev.target.closest('[data-e]');
+  if(t){state.topic=t.dataset.t;state.exp=E.find(e=>e.topic===state.topic).id;renderTop();renderCard()}
+  else if(p){state.exp=p.dataset.e;renderTop();renderCard()}});
+let rt=null;$('reset').addEventListener('click',()=>{if(rt){clearTimeout(rt);rt=null;state.res={};save();renderTop();renderCard();$('reset').textContent='Azzera punteggio'}else{$('reset').textContent='Conferma azzeramento';rt=setTimeout(()=>{rt=null;$('reset').textContent='Azzera punteggio'},3500)}});
+function boot(d){if(d&&d.res){state.res=d.res;if(d.topic)state.topic=d.topic;if(d.exp)state.exp=d.exp}renderTop();renderCard()}
+if(window.claude&&claude.hot&&claude.hot.ready)claude.hot.ready(boot);else boot(null);
+</script>
+</body>
+</html>

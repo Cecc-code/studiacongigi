@@ -102,6 +102,8 @@ sub,sup{font-size:.72em;line-height:0}
 .avanti,.secondo{min-height:50px;padding:12px 22px;border-radius:12px;font-weight:700;justify-self:start}
 .avanti{background:var(--carta);color:var(--notte);border:0}
 .secondo{background:transparent;border:2px solid var(--linea)}
+a.avanti{display:inline-flex;align-items:center;text-decoration:none}
+.dentro a{display:inline-flex;align-items:center;min-height:44px;color:var(--azzurro);font-weight:700;justify-self:start}
 .piano{background:none;border:0;padding:10px 2px;min-height:44px;text-decoration:underline;color:var(--tenue);justify-self:start}
 
 /* simulazione della famiglia */
@@ -291,7 +293,7 @@ const MATERIE = [
     x:"Il massimo sarebbe 2² = 4, ma la molecola è simmetrica: (2R,3S) e (2S,3R) sono la stessa forma meso, che è achirale. Restano due enantiomeri e la forma meso.",
     fonte:"OpenStax Organic Chemistry, par. 5.7"}
   ]},
- {id:"sta", nome:"Statistica", di:"di statistica", conta:"15 esercizi",
+ {id:"sta", nome:"Statistica", di:"di statistica", conta:"15 esercizi", link:"statistica.html",
   temi:"Limite centrale, p-value, test t con pochi dati, intervalli di confidenza.",
   dom:[
    {k:"Limite centrale",
@@ -408,12 +410,15 @@ function disegnaFine(m) {
   const dono = PER_ID[REGALO];
   const completa = m.id === REGALO
     ? `La palestra completa ${m.di} ha ${m.conta} ed è in regalo.`
+    : m.link
+    ? `La palestra completa ${m.di} ha ${m.conta} ed è gratis, la apri subito qui sotto.`
     : `La palestra completa ${m.di} ha ${m.conta} e arriva più avanti. Intanto puoi ricevere quella ${dono.di}.`;
   const tutte = prossima ? "" : `<p>Hai finito la demo: ${MATERIE.reduce((t, x) => t + giuste(x.id), 0)} risposte giuste su ${TOT}.</p>`;
   $("carta").innerHTML =
     `<div class="testa"><div><p class="occhiello">${m.nome} · finita</p><div class="punti">${S.r[m.id].map(r => `<i class="${r ? "si" : "no"}"></i>`).join("")}</div></div>${gigi(s * 2 >= n ? "felice" : "calmo")}</div>` +
     `<div class="fine"><h2>${s} su ${n}</h2><p>${voto} ${completa}</p>${tutte}<div class="riga">` +
-    (prossima ? `<button type="button" class="avanti" data-m="${prossima.id}">Prova ${prossima.nome.toLowerCase()}</button>` : "") +
+    (m.link ? `<a class="avanti" href="${m.link}">Apri la palestra completa</a>` : "") +
+    (prossima ? `<button type="button" class="${m.link ? "secondo" : "avanti"}" data-m="${prossima.id}">Prova ${prossima.nome.toLowerCase()}</button>` : "") +
     `<button type="button" class="secondo" data-vai="regalo">Come ricevere la palestra</button></div>` +
     `<button type="button" class="piano" data-rifai="${m.id}">Rifai queste domande</button></div>`;
 }
@@ -422,8 +427,9 @@ function disegnaDentro() {
   const dono = PER_ID[REGALO];
   for (const e of document.querySelectorAll("[data-regalo]")) e.textContent = dono[e.dataset.regalo];
   $("dentro").innerHTML = MATERIE.map(m =>
-    `<li><div class="su"><span class="nome">${m.nome}</span><span class="etich${m.id === REGALO ? " dono" : ""}">${m.id === REGALO ? "In regalo" : "In arrivo"}</span></div>` +
-    `<span class="conta">${m.conta}</span><span class="tenue">${m.temi}</span></li>`).join("");
+    `<li><div class="su"><span class="nome">${m.nome}</span><span class="etich${m.id === REGALO || m.link ? " dono" : ""}">${m.id === REGALO ? "In regalo" : m.link ? "Gratis" : "In arrivo"}</span></div>` +
+    `<span class="conta">${m.conta}</span><span class="tenue">${m.temi}</span>` +
+    (m.link ? `<a href="${m.link}">Apri la palestra di ${m.nome.toLowerCase()}</a>` : "") + `</li>`).join("");
 }
 
 function disegna() { disegnaMaterie(); disegnaCarta(); }
