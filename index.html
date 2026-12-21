@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova le palestre di Gigi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Il blu notte dei video: una colonna da telefono, la carta del quiz al centro, Gigi che reagisce a ogni risposta */
+  --notte:#132A5E;      /* sfondo */
+  --sup:#1B3872;        /* superficie delle carte */
+  --linea:#3F5999;      /* bordi */
+  --carta:#FFFFFF;      /* testo e tratto di Gigi */
+  --tenue:#C2CDE8;      /* testo secondario */
+  --azzurro:#6DB6F2;    /* risposta giusta, azioni */
+  --rosa:#FF9EC0;       /* risposta sbagliata, parola chiave */
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --testo:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mc:var(--carta);--mo:var(--rosa);--mn:var(--azzurro);   /* atomi nelle strutture: carbonio, ossigeno, azoto */
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--notte);color:var(--carta);font:17px/1.5 var(--testo);overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+sub,sup{font-size:.72em;line-height:0}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.pagina{max-width:640px;margin:0 auto;padding:16px max(16px,4vw) 40px;display:grid;gap:28px}
+.tenue{color:var(--tenue)}
+
+/* testata */
+.cima{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;font:700 20px/1 var(--display)}
+.marca svg{width:42px;height:42px;flex:none}
+.faccia{fill:none;stroke:var(--carta);stroke-linecap:round}
+.cima a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--linea);border-radius:99px;font-weight:600;font-size:16px;text-decoration:none}
+.intro{display:grid;gap:10px}
+.intro h1{font-size:clamp(36px,9vw,48px)}
+.intro p{max-width:46ch}
+
+/* materie */
+.materie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mat{display:grid;gap:2px;text-align:left;min-height:58px;padding:9px 14px;border:2px solid var(--linea);border-radius:14px;background:transparent}
+.mat .nm{font-weight:700;line-height:1.2}
+.mat .pr{font-size:14px;color:var(--tenue)}
+.mat[aria-pressed=true]{background:var(--carta);border-color:var(--carta);color:var(--notte)}
+.mat[aria-pressed=true] .pr{color:#41507C}
+
+/* carta del quiz */
+.prova{display:grid;gap:12px}
+.carta{background:var(--sup);border-radius:22px;padding:18px clamp(16px,4vw,24px) 22px}
+.testa{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px}
+.occhiello{font-size:15px;color:var(--tenue);margin-bottom:8px}
+.punti{display:flex;gap:5px;width:132px}
+.punti i{flex:1;height:6px;border-radius:9px;background:var(--linea)}
+.punti i.si{background:var(--azzurro)}
+.punti i.no{background:var(--rosa)}
+.punti i.qui{background:var(--carta)}
+.gigi{width:76px;height:86px;flex:none;fill:none;stroke:var(--carta);stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.gigi .gambe,.gigi .cerchio{stroke-width:7}
+.gigi .cerchio{fill:var(--sup)}
+.gigi .capelli{stroke-width:6}
+.gigi .occhi circle{fill:var(--carta);stroke:none;transform-box:fill-box;transform-origin:center}
+.gigi .bocca{stroke-width:5}
+.gigi .stelle path{stroke:var(--rosa);stroke-width:4}
+.gigi .dubbio path{stroke:var(--rosa);stroke-width:6}
+.gigi .dubbio circle{fill:var(--rosa);stroke:none}
+.gigi .stelle,.gigi .dubbio,.gigi .storta{display:none}
+.gigi[data-emo=felice] .stelle{display:block}
+.gigi[data-emo=confuso] .dubbio,.gigi[data-emo=confuso] .storta{display:block}
+.gigi[data-emo=confuso] .sorriso{display:none}
+.gigi[data-emo=confuso] .occhi circle:first-child{transform:scale(.7)}
+.gigi[data-emo=confuso] .occhi circle:last-child{transform:scale(1.5)}
+.q{font-size:clamp(22px,5.8vw,27px);font-weight:600;line-height:1.2;margin-bottom:16px}
+.fig{background:#ffffff12;border-radius:14px;padding:8px 10px 10px;margin-bottom:14px;max-width:330px}
+.mol{display:block;width:100%;height:auto}
+.mol path{fill:none;stroke-width:2;stroke-linecap:round}
+.mol text{font-family:var(--testo)}
+.leg{font-size:14px;color:var(--tenue);margin-top:6px}
+.opzs{display:grid;gap:8px}
+.opzs.griglia{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opz{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:54px;padding:10px 14px;border:2px solid var(--linea);border-radius:14px;background:transparent}
+.opz .k{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#ffffff1c;font-weight:700;font-size:15px}
+.opz.figura{flex-direction:column;align-items:stretch;gap:2px;padding:8px}
+.opz.figura .nome{min-height:1.5em;font-weight:600;text-align:center}
+.opz:hover:not(:disabled){border-color:var(--azzurro)}
+.opz:disabled{cursor:default;color:inherit}
+.opz.giusta{border-color:var(--azzurro);background:#6db6f229}
+.opz.giusta .k{background:var(--azzurro);color:var(--notte)}
+.opz.sbagliata{border-color:var(--rosa);background:#ff9ec024}
+.opz.sbagliata .k{background:var(--rosa);color:var(--notte)}
+.esito{margin-top:14px;padding:14px 16px 16px;border-radius:14px;background:#ffffff12;display:grid;gap:10px}
+.esito h3{font-size:23px}
+.esito h3.si{color:var(--azzurro)}
+.esito h3.no{color:var(--rosa)}
+.fonte{font-size:14px;color:var(--tenue)}
+.avanti,.secondo{min-height:50px;padding:12px 22px;border-radius:12px;font-weight:700;justify-self:start}
+.avanti{background:var(--carta);color:var(--notte);border:0}
+.secondo{background:transparent;border:2px solid var(--linea)}
+.piano{background:none;border:0;padding:10px 2px;min-height:44px;text-decoration:underline;color:var(--tenue);justify-self:start}
+
+/* simulazione della famiglia */
+.sim{display:grid;gap:10px}
+.barra{display:grid;grid-template-columns:92px minmax(0,1fr) 30px;align-items:center;gap:10px;font-size:15px}
+.barra .tr{position:relative;height:16px;border-radius:9px;background:#ffffff1c}
+.barra .tr i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--azzurro)}
+.barra .tr b{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--carta)}
+.barra .nu{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+
+/* fine materia */
+.fine h2{font-size:44px;margin-bottom:6px}
+.fine p{margin-bottom:10px;max-width:46ch}
+.riga{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* il regalo */
+.regalo{background:var(--azzurro);color:var(--notte);border-radius:22px;padding:22px clamp(16px,4vw,24px) 24px;display:grid;gap:14px}
+.regalo h2{font-size:clamp(26px,6.6vw,32px)}
+.regalo ol{list-style:none;padding:0;display:grid;gap:10px;counter-reset:passo}
+.regalo li{counter-increment:passo;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;font-weight:600}
+.regalo li::before{content:counter(passo);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--notte);color:var(--carta);font:700 17px/1 var(--display)}
+.parola{background:var(--notte);color:var(--rosa);padding:2px 10px;border-radius:8px;letter-spacing:.06em}
+.bottone{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:14px;background:var(--notte);color:var(--carta);font-weight:700;font-size:18px;text-decoration:none;justify-self:start}
+.regalo .nota{font-size:15px}
+
+/* cosa c'è dentro */
+.dentro{display:grid;gap:14px}
+.dentro h2{font-size:26px}
+.dentro ul{list-style:none;padding:0;display:grid}
+.dentro li{display:grid;gap:2px;padding:14px 0;border-top:2px solid var(--linea)}
+.dentro li:last-child{border-bottom:2px solid var(--linea)}
+.dentro .su{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dentro .nome{font:700 21px/1.2 var(--display)}
+.dentro .conta{font-weight:700;color:var(--azzurro);font-variant-numeric:tabular-nums}
+.etich{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;border:2px solid var(--linea);color:var(--tenue);white-space:nowrap}
+.etich.dono{border-color:var(--rosa);color:var(--rosa)}
+footer{font-size:14.5px;color:var(--tenue);display:grid;gap:8px}
+
+@media(max-width:340px){.materie{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){
+  .opz{transition:border-color .15s,background .15s}
+  .gigi[data-emo=felice] .corpo{animation:salto .45s ease-out 2}
+  .gigi[data-emo=felice] .stelle{animation:brilla .6s ease-in-out 3}
+  .gigi[data-emo=confuso] .corpo{animation:dondola 1.1s ease-in-out 2}
+}
+@keyframes salto{0%,100%{transform:translateY(0)}45%{transform:translateY(-14px)}}
+@keyframes dondola{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes brilla{50%{opacity:.3}}
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<header class="cima">
+  <div class="marca">
+    <svg viewBox="0 0 100 100" aria-hidden="true" class="faccia">
+      <path stroke-width="3.2" d="M29.9 28.2L23.4 18.6M39.5 23.6L36.1 12.6M50 22V10.5M60.5 23.6L63.9 12.6M70.1 28.2L76.6 18.6"/>
+      <circle cx="50" cy="58" r="36" stroke-width="4"/>
+      <circle cx="38.8" cy="50.8" r="2.6" fill="#fff" stroke="none"/><circle cx="61.2" cy="50.8" r="2.6" fill="#fff" stroke="none"/>
+      <path stroke-width="2.8" d="M74.7 65.4A25.6 13.3 0 0 1 25.3 65.4"/>
+    </svg>
+    <span>Studia con Gigi</span>
+  </div>
+  <a href="https://www.instagram.com/studia_con_gigi/" rel="noopener">Instagram</a>
+</header>
+
+<section class="intro">
+  <h1>Prova le palestre</h1>
+  <p class="tenue">Sedici domande in quattro materie. Rispondi, leggi subito la spiegazione e guarda come la prende Gigi. Non serve registrarsi.</p>
+</section>
+
+<section class="prova" aria-label="Demo delle palestre">
+  <div class="materie" id="materie"></div>
+  <div class="carta" id="carta" aria-live="polite"></div>
+</section>
+
+<section class="regalo" id="regalo">
+  <h2>La palestra completa <span data-regalo="di">di genetica</span> è un regalo</h2>
+  <p><span data-regalo="conta">30 esercizi</span>: fai una previsione, la pagina simula l'esperimento e un grafico ti mostra com'è andata. Per riceverla:</p>
+  <ol>
+    <li><span>Segui @studia_con_gigi su Instagram.</span></li>
+    <li><span>Scrivici <b class="parola">GIGI</b> in un messaggio privato.</span></li>
+    <li><span>Ricevi subito in chat un messaggio automatico con il link.</span></li>
+  </ol>
+  <a class="bottone" href="https://www.instagram.com/studia_con_gigi/" rel="noopener">Apri il profilo Instagram</a>
+  <p class="nota">Hai meno di 18 anni? Instagram ti consegna il messaggio solo se segui il profilo: parti dal primo passo.</p>
+</section>
+
+<section class="dentro">
+  <h2>Cosa c'è nelle palestre complete</h2>
+  <ul id="dentro"></ul>
+</section>
+
+<footer>
+  <p>Le domande sono scritte da noi e ricontrollate su manuali ad accesso aperto:
+    <a href="https://openstax.org/details/books/biology-2e" rel="noopener">OpenStax Biology 2e</a>,
+    <a href="https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter" rel="noopener">OpenStax Organic Chemistry</a>,
+    <a href="https://openstax.org/details/books/introductory-statistics-2e" rel="noopener">OpenStax Introductory Statistics 2e</a>,
+    <a href="https://opengenetics.pressbooks.tru.ca/" rel="noopener">Online Open Genetics</a>.
+    Le strutture sono confrontate con PubChem.</p>
+  <p>Non è materiale ufficiale di una scuola o di un'università e non sostituisce libro e lezioni. Progetto indipendente di uno studente universitario, realizzato con l'aiuto dell'intelligenza artificiale. Trovi un errore? Scrivici su Instagram.</p>
+</footer>
+
+</div>
+
+<script>
+{
+// La palestra completa mandata in chat a chi scrive GIGI in un messaggio privato. Per cambiarla basta questo id: gen, bio, org o sta.
+const REGALO = "gen";
+
+// Strutture prese dalla palestra di biochimica (verificate su PubChem), ritagliate attorno alla molecola.
+const FIG = {"ala": "<svg class=\"mol\" viewBox=\"115.6 88.4 188.4 125.6\" role=\"img\" aria-label=\"ETICHETTA\"><path d=\"M205.3 136.4L202.8 102.4L207.9 102.4 Z\" style=\"fill:var(--mc);stroke:var(--mc);stroke-width:0.5;stroke-miterlimit:10\"/><path d=\"M205.3 136.4L234.7 153.4\" style=\"stroke:var(--mc)\"/><path d=\"M234.7 156.4L246.5 149.6\" style=\"stroke:var(--mc)\"/><path d=\"M246.5 149.6L258.2 142.8\" style=\"stroke:var(--mo)\"/><path d=\"M232.2 151.9L243.9 145.2\" style=\"stroke:var(--mc)\"/><path d=\"M243.9 145.2L255.7 138.4\" style=\"stroke:var(--mo)\"/><path d=\"M234.7 153.4L234.7 166.8\" style=\"stroke:var(--mc)\"/><path d=\"M234.7 166.8L234.7 180.2\" style=\"stroke:var(--mo)\"/><path d=\"M205.3 136.4L194.2 142.8\" style=\"stroke:var(--mc)\"/><path d=\"M194.2 142.8L183.1 149.2\" style=\"stroke:var(--mn)\"/><path d=\"M206.8 137.2L205.3 136.4L204.7 136.7\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><path d=\"M233.2 152.6L234.7 153.4L234.7 154.1\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><text x=\"258.1\" y=\"146.6\" style=\"font-size:20px;fill:var(--mo)\">O<\/text><text x=\"228.6\" y=\"197.6\" style=\"font-size:20px;fill:var(--mo)\">O<\/text><text x=\"242.6\" y=\"197.6\" style=\"font-size:20px;fill:var(--mo)\">H<\/text><text x=\"149.1\" y=\"163.6\" style=\"font-size:20px;fill:var(--mn)\">H<\/text><text x=\"163.2\" y=\"171.7\" style=\"font-size:13px;fill:var(--mn)\">2<\/text><text x=\"169.7\" y=\"163.6\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><\/svg>", "ade": "<svg class=\"mol\" viewBox=\"65.6 43.1 288.8 216.6\" role=\"img\" aria-label=\"ETICHETTA\"><path d=\"M173.8 79.3L173.8 98.9\" style=\"stroke:var(--mn)\"/><path d=\"M173.8 98.9L173.8 118.6\" style=\"stroke:var(--mc)\"/><path d=\"M173.8 118.6L155.5 129.1\" style=\"stroke:var(--mc)\"/><path d=\"M155.5 129.1L137.3 139.6\" style=\"stroke:var(--mn)\"/><path d=\"M173.8 127.4L157.4 136.8\" style=\"stroke:var(--mc)\"/><path d=\"M157.4 136.8L141.1 146.3\" style=\"stroke:var(--mn)\"/><path d=\"M129.6 155.8L129.6 175.4\" style=\"stroke:var(--mn)\"/><path d=\"M129.6 175.4L129.6 195.1\" style=\"stroke:var(--mc)\"/><path d=\"M129.6 195.1L147.8 205.6\" style=\"stroke:var(--mc)\"/><path d=\"M147.8 205.6L166.1 216.1\" style=\"stroke:var(--mn)\"/><path d=\"M137.2 190.7L153.6 200.1\" style=\"stroke:var(--mc)\"/><path d=\"M153.6 200.1L169.9 209.5\" style=\"stroke:var(--mn)\"/><path d=\"M181.4 216.1L199.7 205.6\" style=\"stroke:var(--mn)\"/><path d=\"M199.7 205.6L217.9 195.1\" style=\"stroke:var(--mc)\"/><path d=\"M217.9 195.1L217.9 144.1\" style=\"stroke:var(--mc)\"/><path d=\"M225.6 189.5L225.6 149.6\" style=\"stroke:var(--mc)\"/><path d=\"M217.9 144.1L238.3 137.4\" style=\"stroke:var(--mc)\"/><path d=\"M238.3 137.4L258.7 130.8\" style=\"stroke:var(--mn)\"/><path d=\"M274.1 138.9L285.3 154.2\" style=\"stroke:var(--mn)\"/><path d=\"M285.3 154.2L296.4 169.6\" style=\"stroke:var(--mc)\"/><path d=\"M267.9 143.4L277.4 156.5\" style=\"stroke:var(--mn)\"/><path d=\"M277.4 156.5L287.0 169.6\" style=\"stroke:var(--mc)\"/><path d=\"M296.4 169.6L284.2 186.4\" style=\"stroke:var(--mc)\"/><path d=\"M284.2 186.4L272.0 203.1\" style=\"stroke:var(--mn)\"/><path d=\"M217.9 144.1L173.8 118.6\" style=\"stroke:var(--mc)\"/><path d=\"M258.7 208.3L238.3 201.7\" style=\"stroke:var(--mn)\"/><path d=\"M238.3 201.7L217.9 195.1\" style=\"stroke:var(--mc)\"/><path d=\"M129.6 194.1L129.6 195.1L130.5 195.6\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><path d=\"M295.9 168.8L296.4 169.6L295.8 170.4\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><text x=\"167.8\" y=\"77.6\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><text x=\"181.6\" y=\"77.6\" style=\"font-size:20px;fill:var(--mn)\">H<\/text><text x=\"195.4\" y=\"85.6\" style=\"font-size:13px;fill:var(--mn)\">2<\/text><text x=\"123.6\" y=\"154.1\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><text x=\"167.8\" y=\"230.6\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><text x=\"260.4\" y=\"138.3\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><text x=\"260.4\" y=\"220.8\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><text x=\"260.4\" y=\"238.4\" style=\"font-size:20px;fill:var(--mn)\">H<\/text><\/svg>", "cyt": "<svg class=\"mol\" viewBox=\"65.6 43.1 288.8 216.6\" role=\"img\" aria-label=\"ETICHETTA\"><path d=\"M235.1 74.4L235.1 94.0\" style=\"stroke:var(--mn)\"/><path d=\"M235.1 94.0L235.1 113.7\" style=\"stroke:var(--mc)\"/><path d=\"M235.1 113.7L216.8 124.2\" style=\"stroke:var(--mc)\"/><path d=\"M216.8 124.2L198.6 134.8\" style=\"stroke:var(--mn)\"/><path d=\"M235.1 122.5L218.8 132.0\" style=\"stroke:var(--mc)\"/><path d=\"M218.8 132.0L202.4 141.4\" style=\"stroke:var(--mn)\"/><path d=\"M190.9 150.9L190.9 170.5\" style=\"stroke:var(--mn)\"/><path d=\"M190.9 170.5L190.9 190.2\" style=\"stroke:var(--mc)\"/><path d=\"M190.9 185.8L171.7 196.9\" style=\"stroke:var(--mc)\"/><path d=\"M171.7 196.9L152.5 208.0\" style=\"stroke:var(--mo)\"/><path d=\"M194.7 192.4L175.5 203.5\" style=\"stroke:var(--mc)\"/><path d=\"M175.5 203.5L156.3 214.6\" style=\"stroke:var(--mo)\"/><path d=\"M190.9 190.2L209.2 200.7\" style=\"stroke:var(--mc)\"/><path d=\"M209.2 200.7L227.4 211.3\" style=\"stroke:var(--mn)\"/><path d=\"M242.8 211.3L261.0 200.7\" style=\"stroke:var(--mn)\"/><path d=\"M261.0 200.7L279.3 190.2\" style=\"stroke:var(--mc)\"/><path d=\"M279.3 190.2L279.3 139.2\" style=\"stroke:var(--mc)\"/><path d=\"M271.6 185.8L271.6 143.6\" style=\"stroke:var(--mc)\"/><path d=\"M279.3 139.2L235.1 113.7\" style=\"stroke:var(--mc)\"/><path d=\"M190.9 189.2L190.9 190.2L191.8 190.7\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><path d=\"M278.3 190.7L279.3 190.2L279.3 187.7\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><path d=\"M279.3 141.8L279.3 139.2L277.0 137.9\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><text x=\"229.1\" y=\"72.7\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><text x=\"242.9\" y=\"72.7\" style=\"font-size:20px;fill:var(--mn)\">H<\/text><text x=\"256.7\" y=\"80.7\" style=\"font-size:13px;fill:var(--mn)\">2<\/text><text x=\"184.9\" y=\"149.2\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><text x=\"140.7\" y=\"225.7\" style=\"font-size:20px;fill:var(--mo)\">O<\/text><text x=\"229.1\" y=\"225.7\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><text x=\"229.1\" y=\"243.3\" style=\"font-size:20px;fill:var(--mn)\">H<\/text><\/svg>", "thy": "<svg class=\"mol\" viewBox=\"65.6 43.1 288.8 216.6\" role=\"img\" aria-label=\"ETICHETTA\"><path d=\"M216.8 74.4L216.8 95.1\" style=\"stroke:var(--mo)\"/><path d=\"M216.8 95.1L216.8 115.9\" style=\"stroke:var(--mc)\"/><path d=\"M209.2 74.4L209.2 95.1\" style=\"stroke:var(--mo)\"/><path d=\"M209.2 95.1L209.2 115.9\" style=\"stroke:var(--mc)\"/><path d=\"M213.0 113.7L257.2 139.2\" style=\"stroke:var(--mc)\"/><path d=\"M257.2 139.2L301.3 113.7\" style=\"stroke:var(--mc)\"/><path d=\"M257.2 139.2L257.2 190.2\" style=\"stroke:var(--mc)\"/><path d=\"M249.5 143.6L249.5 185.8\" style=\"stroke:var(--mc)\"/><path d=\"M257.2 190.2L238.9 200.7\" style=\"stroke:var(--mc)\"/><path d=\"M238.9 200.7L220.7 211.3\" style=\"stroke:var(--mn)\"/><path d=\"M205.3 211.3L187.1 200.7\" style=\"stroke:var(--mn)\"/><path d=\"M187.1 200.7L168.8 190.2\" style=\"stroke:var(--mc)\"/><path d=\"M168.8 185.8L149.6 196.9\" style=\"stroke:var(--mc)\"/><path d=\"M149.6 196.9L130.4 208.0\" style=\"stroke:var(--mo)\"/><path d=\"M172.7 192.4L153.5 203.5\" style=\"stroke:var(--mc)\"/><path d=\"M153.5 203.5L134.3 214.6\" style=\"stroke:var(--mo)\"/><path d=\"M168.8 190.2L168.8 170.5\" style=\"stroke:var(--mc)\"/><path d=\"M168.8 170.5L168.8 150.9\" style=\"stroke:var(--mn)\"/><path d=\"M176.5 134.8L194.8 124.2\" style=\"stroke:var(--mn)\"/><path d=\"M194.8 124.2L213.0 113.7\" style=\"stroke:var(--mc)\"/><path d=\"M215.2 115.0L213.0 113.7L212.1 114.2\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><path d=\"M257.2 187.7L257.2 190.2L256.3 190.7\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><path d=\"M169.7 190.7L168.8 190.2L168.8 189.2\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><text x=\"207.0\" y=\"72.7\" style=\"font-size:20px;fill:var(--mo)\">O<\/text><text x=\"207.0\" y=\"225.7\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><text x=\"207.0\" y=\"243.3\" style=\"font-size:20px;fill:var(--mn)\">H<\/text><text x=\"118.7\" y=\"225.7\" style=\"font-size:20px;fill:var(--mo)\">O<\/text><text x=\"149.0\" y=\"149.2\" style=\"font-size:20px;fill:var(--mn)\">H<\/text><text x=\"162.8\" y=\"149.2\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><\/svg>", "ura": "<svg class=\"mol\" viewBox=\"65.6 43.1 288.8 216.6\" role=\"img\" aria-label=\"ETICHETTA\"><path d=\"M238.9 74.4L238.9 95.1\" style=\"stroke:var(--mo)\"/><path d=\"M238.9 95.1L238.9 115.9\" style=\"stroke:var(--mc)\"/><path d=\"M231.3 74.4L231.3 95.1\" style=\"stroke:var(--mo)\"/><path d=\"M231.3 95.1L231.3 115.9\" style=\"stroke:var(--mc)\"/><path d=\"M235.1 113.7L279.3 139.2\" style=\"stroke:var(--mc)\"/><path d=\"M279.3 139.2L279.3 190.2\" style=\"stroke:var(--mc)\"/><path d=\"M271.6 143.6L271.6 185.8\" style=\"stroke:var(--mc)\"/><path d=\"M279.3 190.2L261.0 200.7\" style=\"stroke:var(--mc)\"/><path d=\"M261.0 200.7L242.8 211.3\" style=\"stroke:var(--mn)\"/><path d=\"M227.4 211.3L209.2 200.7\" style=\"stroke:var(--mn)\"/><path d=\"M209.2 200.7L190.9 190.2\" style=\"stroke:var(--mc)\"/><path d=\"M190.9 185.8L171.7 196.9\" style=\"stroke:var(--mc)\"/><path d=\"M171.7 196.9L152.5 208.0\" style=\"stroke:var(--mo)\"/><path d=\"M194.7 192.4L175.5 203.5\" style=\"stroke:var(--mc)\"/><path d=\"M175.5 203.5L156.3 214.6\" style=\"stroke:var(--mo)\"/><path d=\"M190.9 190.2L190.9 170.5\" style=\"stroke:var(--mc)\"/><path d=\"M190.9 170.5L190.9 150.9\" style=\"stroke:var(--mn)\"/><path d=\"M198.6 134.8L216.8 124.2\" style=\"stroke:var(--mn)\"/><path d=\"M216.8 124.2L235.1 113.7\" style=\"stroke:var(--mc)\"/><path d=\"M237.3 115.0L235.1 113.7L234.2 114.2\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><path d=\"M277.0 137.9L279.3 139.2L279.3 141.8\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><path d=\"M279.3 187.7L279.3 190.2L278.3 190.7\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><path d=\"M191.8 190.7L190.9 190.2L190.9 189.2\" style=\"stroke:var(--mc);stroke-width:2;stroke-miterlimit:10\"/><text x=\"229.1\" y=\"72.7\" style=\"font-size:20px;fill:var(--mo)\">O<\/text><text x=\"229.1\" y=\"225.7\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><text x=\"229.1\" y=\"243.3\" style=\"font-size:20px;fill:var(--mn)\">H<\/text><text x=\"140.7\" y=\"225.7\" style=\"font-size:20px;fill:var(--mo)\">O<\/text><text x=\"171.1\" y=\"149.2\" style=\"font-size:20px;fill:var(--mn)\">H<\/text><text x=\"184.9\" y=\"149.2\" style=\"font-size:20px;fill:var(--mn)\">N<\/text><\/svg>"};
+
+// a = risposta giusta, w = distrattori (mescolati), ordine = opzioni in ordine fisso, x = spiegazione.
+const MATERIE = [
+ {id:"gen", nome:"Genetica", di:"di genetica", conta:"30 esercizi",
+  temi:"Mendel, pedigree e rischio, linkage, genetica di popolazione, marcatori, caratteri quantitativi.",
+  dom:[
+   {k:"Mendel · prevedi e simula",
+    q:"Due genitori eterozigoti, Aa\u00a0×\u00a0Aa, con A dominante. Su 40 figli, quanti ne aspetti con il carattere dominante?",
+    a:"30", ordine:["10","20","30","40"], sim:true,
+    x:"Ogni figlio ha probabilità 3/4 di ricevere almeno una A, e 3/4 di 40 fa 30. È un valore atteso, non una promessa: prova a simulare.",
+    fonte:"OpenStax Biology 2e, cap. 12"},
+   {k:"Mendel · gruppi sanguigni",
+    q:"Padre di gruppo A (genotipo I<sup>A</sup>i) e madre di gruppo B (I<sup>B</sup>i). Quali gruppi possono avere i figli?",
+    a:"Tutti e quattro: A, B, AB e 0", w:["Solo A oppure B","A, B oppure AB, ma non 0","Solo AB"],
+    x:"Ogni genitore passa a caso uno dei suoi due alleli. Le combinazioni I<sup>A</sup>i (A), I<sup>B</sup>i (B), I<sup>A</sup>I<sup>B</sup> (AB) e ii (0) hanno ciascuna probabilità 1/4. Il gruppo 0 è possibile perché entrambi portano l'allele recessivo i.",
+    fonte:"OpenStax Concepts of Biology, par. 8.3"},
+   {k:"Eredità legata all'X",
+    q:"Una malattia recessiva legata al cromosoma X. La madre è portatrice sana, il padre è sano. Che parte dei figli maschi sarà malata?",
+    a:"In media la metà", ordine:["Nessuno","In media un quarto","In media la metà","Tutti"],
+    x:"Un maschio ha un solo cromosoma X e lo riceve dalla madre: una volta su due è quello con l'allele della malattia. Nessuna figlia è malata, perché dal padre riceve un X sano, ma metà delle figlie è portatrice.",
+    fonte:"OpenStax Biology 2e, cap. 12"},
+   {k:"Pedigree e rischio",
+    q:"Due genitori sono portatori sani di una malattia recessiva (Aa\u00a0×\u00a0Aa). Il loro figlio è sano. Con che probabilità è portatore?",
+    a:"2/3", ordine:["1/4","1/2","2/3","3/4"],
+    x:"Sapere che è sano esclude aa. Restano tre combinazioni ugualmente probabili, AA, Aa e aA, e due sono da portatore: 2/3. È una probabilità condizionata: (1/2) diviso (3/4).",
+    fonte:"Online Open Genetics, par. 4.5"}
+  ]},
+ {id:"bio", nome:"Biochimica", di:"di biochimica", conta:"98 strutture e 139 domande",
+  temi:"Amminoacidi, basi azotate, zuccheri, lipidi, farmaci, enzimi, DNA e RNA.",
+  dom:[
+   {k:"Riconosci la struttura",
+    q:"Quale amminoacido è questo?", fig:"ala", figAlt:"Formula di struttura di un amminoacido",
+    a:"Alanina", w:["Glicina","Serina","Valina"],
+    x:"La catena laterale è un solo metile, –CH<sub>3</sub>: nel disegno è la punta in alto del legame a cuneo. La glicina ha un H, la serina un –CH<sub>2</sub>OH, la valina un isopropile.",
+    fonte:"struttura confrontata con PubChem"},
+   {k:"Trova la struttura",
+    q:"Quale di queste basi azotate è una purina?",
+    figure:[{f:"ade",n:"Adenina"},{f:"cyt",n:"Citosina"},{f:"thy",n:"Timina"},{f:"ura",n:"Uracile"}],
+    x:"Le purine, adenina e guanina, hanno due anelli fusi. Le pirimidine, citosina, timina e uracile, ne hanno uno solo.",
+    fonte:"OpenStax Biology 2e, par. 3.5"},
+   {k:"DNA e RNA",
+    q:"Perché un ddNTP, cioè un didesossinucleotide, blocca la sintesi del DNA?",
+    a:"Gli manca il gruppo 3′-OH a cui si lega il nucleotide successivo",
+    w:["Non riesce ad appaiarsi con il filamento stampo","Non ha i gruppi fosfato","Blocca la DNA polimerasi senza entrare nel filamento"],
+    x:"La DNA polimerasi allunga il filamento legando ogni nuovo nucleotide al 3′-OH di quello precedente. Senza quel gruppo la catena si ferma. È il principio del sequenziamento di Sanger.",
+    fonte:"OpenStax Biology 2e, par. 14.2"},
+   {k:"Zuccheri",
+    q:"Amido e cellulosa sono entrambi polimeri del glucosio. Che cosa li distingue?",
+    a:"Il legame tra i glucosi: α(1→4) nell'amido, β(1→4) nella cellulosa",
+    w:["Il legame tra i glucosi: β(1→4) nell'amido, α(1→4) nella cellulosa","L'amido è lineare, la cellulosa è ramificata","La cellulosa contiene azoto, l'amido no"],
+    x:"I legami α(1→4) dell'amido, con ramificazioni α(1→6) nell'amilopectina, vengono tagliati dai nostri enzimi digestivi. I legami β(1→4) della cellulosa no: per questo per noi la cellulosa è fibra.",
+    fonte:"OpenStax Biology 2e, par. 3.2"}
+  ]},
+ {id:"org", nome:"Chimica organica", di:"di chimica organica", conta:"71 esercizi",
+  temi:"Acidi e basi, isomeria e stereochimica, sostituzioni, aromaticità, spettroscopia.",
+  dom:[
+   {k:"Isomeria",
+    q:"Quanti isomeri di struttura ha il pentano, C<sub>5</sub>H<sub>12</sub>?",
+    a:"3", ordine:["2","3","4","5"],
+    x:"Pentano, 2-metilbutano e 2,2-dimetilpropano. Il numero cresce in fretta con i carboni: l'eptano ha 9 isomeri, il decano 75.",
+    fonte:"OpenStax Organic Chemistry, par. 3.2"},
+   {k:"Acidi e basi",
+    q:"L'acido acetico ha pK<sub>a</sub> 4,76. In una soluzione a pH 6,76, quanta parte è in forma ionizzata (acetato)?",
+    a:"Circa il 99%", ordine:["Circa il 9%","Circa il 50%","Circa il 91%","Circa il 99%"],
+    x:"pH − pK<sub>a</sub> = 2, quindi [A⁻]/[HA] = 10² = 100: su 101 molecole, 100 sono acetato. Ogni unità di pH sposta il rapporto di dieci volte: a pH 5,76 sarebbe il 91%.",
+    fonte:"OpenStax Organic Chemistry, par. 20.3"},
+   {k:"Sostituzione nucleofila",
+    q:"In una reazione S<sub>N</sub>1 raddoppi la concentrazione del nucleofilo. Come cambia la velocità?",
+    a:"Resta uguale", w:["Raddoppia","Si dimezza","Quadruplica"],
+    x:"Lo stadio lento è la formazione del carbocatione dal solo substrato, quindi velocità = k·[substrato]: il nucleofilo non compare. In una S<sub>N</sub>2 la velocità raddoppierebbe.",
+    fonte:"OpenStax Organic Chemistry, par. 11.4"},
+   {k:"Stereochimica",
+    q:"L'acido tartarico ha due centri chirali. Quanti stereoisomeri esistono?",
+    a:"3", ordine:["2","3","4","8"],
+    x:"Il massimo sarebbe 2² = 4, ma la molecola è simmetrica: (2R,3S) e (2S,3R) sono la stessa forma meso, che è achirale. Restano due enantiomeri e la forma meso.",
+    fonte:"OpenStax Organic Chemistry, par. 5.7"}
+  ]},
+ {id:"sta", nome:"Statistica", di:"di statistica", conta:"15 esercizi",
+  temi:"Limite centrale, p-value, test t con pochi dati, intervalli di confidenza.",
+  dom:[
+   {k:"Limite centrale",
+    q:"Un dado ha deviazione standard 1,71. Lanci 30 dadi e fai la media. Quanto vale la deviazione standard di questa media?",
+    a:"Circa 0,31", ordine:["Circa 0,06","Circa 0,31","1,71: non cambia","Circa 9,4"],
+    x:"La media di n valori indipendenti ha deviazione standard σ/√n: 1,71/√30 ≈ 0,31. Per dimezzare l'errore servono quattro volte i dati.",
+    fonte:"OpenStax Introductory Statistics 2e, par. 7.1"},
+   {k:"P-value",
+    q:"Fai 10 000 esperimenti in cui non c'è nessun effetto reale. In quanti ti aspetti comunque p &lt; 0,05?",
+    a:"Circa 500, cioè il 5%", ordine:["Nessuno","Circa 50, cioè lo 0,5%","Circa 500, cioè il 5%","Circa 5 000, cioè la metà"],
+    x:"La soglia 0,05 è proprio la probabilità di un falso allarme quando l'ipotesi nulla è vera: è l'errore di primo tipo. Su 10 000 esperimenti senza effetto, circa 500 risultano significativi per puro caso.",
+    fonte:"OpenStax Introductory Statistics 2e, cap. 9"},
+   {k:"P-value · confronti multipli",
+    q:"Controlli 20 variabili diverse e nessuna ha un effetto reale. Che probabilità hai di trovare almeno un p &lt; 0,05?",
+    a:"Circa il 64%", ordine:["Il 5%","Circa il 20%","Circa il 64%","Il 100%"],
+    x:"La probabilità di nessun falso allarme è 0,95<sup>20</sup> ≈ 0,36, quindi almeno uno compare nel 64% dei casi, se i confronti sono indipendenti. Per questo i confronti multipli vanno corretti.",
+    fonte:"calcolo diretto, 1 − 0,95²⁰"},
+   {k:"Intervalli di confidenza",
+    q:"Cento studi indipendenti calcolano ciascuno un intervallo di confidenza al 95% per la stessa media. Quanti intervalli, in media, non contengono il valore vero?",
+    a:"Circa 5", ordine:["Nessuno","Circa 5","Circa 50","Circa 95"],
+    x:"Il 95% descrive la procedura: ripetuta molte volte, cattura il valore vero 95 volte su 100. Con un solo intervallo in mano non puoi sapere se è uno dei 5 che sbagliano.",
+    fonte:"OpenStax Introductory Statistics 2e, par. 8.1"}
+  ]}
+];
+
+const $ = id => document.getElementById(id);
+const PER_ID = {};
+for (const m of MATERIE) PER_ID[m.id] = m;
+const TOT = MATERIE.reduce((s, m) => s + m.dom.length, 0);
+const LETTERE = "ABCD";
+const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mescola = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const giuste = id => S.r[id].filter(Boolean).length;
+
+// Stato: m = materia aperta, i = domanda corrente per materia, r = esiti per materia,
+// o = ordine delle opzioni della domanda aperta, c = opzione scelta (null finché non rispondi).
+function nuovoStato() {
+  const s = {v: 1, m: MATERIE[0].id, i: {}, r: {}, o: null, c: null};
+  for (const m of MATERIE) { s.i[m.id] = 0; s.r[m.id] = []; }
+  return s;
+}
+let S = nuovoStato();
+
+function valido(d) {
+  if (!d || d.v !== 1 || !PER_ID[d.m] || !d.i || !d.r) return false;
+  if (d.o !== null && !(Array.isArray(d.o) && d.o.slice().sort().join() === "0,1,2,3")) return false;
+  if (d.c !== null && !(d.o && Number.isInteger(d.c) && d.c >= 0 && d.c < 4)) return false;
+  for (const m of MATERIE) {
+    const i = d.i[m.id], r = d.r[m.id], n = m.dom.length;
+    if (!Number.isInteger(i) || i < 0 || i > n || !Array.isArray(r)) return false;
+    if (r.length !== i + (m.id === d.m && d.c !== null && i < n ? 1 : 0)) return false;
+  }
+  return true;
+}
+
+function opzioniBase(d) {
+  if (d.figure) return d.figure.map((x, k) => ({f: x.f, n: x.n, ok: k === 0}));
+  if (d.ordine) return d.ordine.map(t => ({t, ok: t === d.a}));
+  return [d.a, ...d.w].map((t, k) => ({t, ok: k === 0}));
+}
+
+function gigi(emo) {
+  return `<svg class="gigi" data-emo="${emo}" viewBox="0 0 220 250" aria-hidden="true">
+<g class="corpo"><path class="gambe" d="M88 205V239M132 205V239"/><circle class="cerchio" cx="110" cy="140" r="70"/>
+<path class="capelli" d="M70.9 82L58.6 63.7M89.5 73.1L83.1 52M110 70V48M130.5 73.1L136.9 52M149.1 82L161.4 63.7"/>
+<g class="occhi"><circle cx="88" cy="126" r="5"/><circle cx="132" cy="126" r="5"/></g>
+<path class="bocca sorriso" d="M158.3 154.7A50 26 0 0 1 61.7 154.7"/><path class="bocca storta" d="M70 156L105 170L150 162"/></g>
+<g class="stelle"><path d="M26.5 77h20M36.5 67v20M177 87.5h20M187 77.5v20"/></g>
+<g class="dubbio"><path d="M159 30a14 14 0 1 1 14 14v10"/><circle cx="173" cy="64" r="4"/></g></svg>`;
+}
+
+function disegnaMaterie() {
+  $("materie").innerHTML = MATERIE.map(m => {
+    const n = m.dom.length, finita = S.i[m.id] >= n;
+    const stato = finita ? `${giuste(m.id)} su ${n} giuste` : `${Math.min(S.r[m.id].length, n)} di ${n}`;
+    return `<button type="button" class="mat" data-m="${m.id}" aria-pressed="${m.id === S.m}"><span class="nm">${m.nome}</span><span class="pr">${stato}</span></button>`;
+  }).join("");
+}
+
+function disegnaCarta() {
+  const m = PER_ID[S.m], n = m.dom.length, k = S.i[m.id];
+  if (k >= n) { disegnaFine(m); return; }
+  const d = m.dom[k];
+  if (!S.o) { S.o = d.ordine ? [0, 1, 2, 3] : mescola([0, 1, 2, 3]); S.c = null; }
+  const base = opzioniBase(d), opz = S.o.map(j => base[j]);
+  const risposto = S.c !== null, ok = risposto && opz[S.c].ok;
+  const punti = m.dom.map((_, j) => {
+    const r = S.r[m.id][j];
+    return `<i class="${r === true ? "si" : r === false ? "no" : j === k ? "qui" : ""}"></i>`;
+  }).join("");
+  const legenda = `<p class="leg">Azzurro: azoto. Rosa: ossigeno. I carboni sono i vertici.</p>`;
+  const figura = d.fig ? `<div class="fig">${FIG[d.fig].replace("ETICHETTA", d.figAlt)}${legenda}</div>` : "";
+  const bottoni = opz.map((o, j) => {
+    const cls = ["opz"];
+    if (o.f) cls.push("figura");
+    if (risposto) { if (o.ok) cls.push("giusta"); else if (j === S.c) cls.push("sbagliata"); }
+    const dentro = o.f
+      ? `<span class="k">${LETTERE[j]}</span>${FIG[o.f].replace("ETICHETTA", "Struttura " + LETTERE[j])}<span class="nome">${risposto ? o.n : ""}</span>`
+      : `<span class="k">${LETTERE[j]}</span><span>${o.t}</span>`;
+    return `<button type="button" class="${cls.join(" ")}" data-o="${j}"${risposto ? " disabled" : ""}>${dentro}</button>`;
+  }).join("");
+  const simulazione = d.sim ? `<div class="sim"><button type="button" class="secondo" id="simula">Simula una famiglia di 40 figli</button><div class="sim" id="simout"></div></div>` : "";
+  const esito = !risposto ? "" : `<div class="esito" role="status"><h3 class="${ok ? "si" : "no"}">${ok ? "Giusto" : "Non proprio"}</h3><p>${d.x}</p>${simulazione}<p class="fonte">Fonte: ${d.fonte}</p><button type="button" class="avanti" id="avanti">${k + 1 >= n ? "Vedi il risultato" : "Prossima domanda"}</button></div>`;
+  $("carta").innerHTML =
+    `<div class="testa"><div><p class="occhiello">${m.nome} · domanda ${k + 1} di ${n}</p><div class="punti">${punti}</div></div>${gigi(!risposto ? "calmo" : ok ? "felice" : "confuso")}</div>` +
+    `<p class="occhiello">${d.k}</p><h2 class="q">${d.q}</h2>${figura}` +
+    `<div class="opzs${d.figure ? " griglia" : ""}">${bottoni}</div>${d.figure ? legenda : ""}${esito}`;
+}
+
+function disegnaFine(m) {
+  const n = m.dom.length, s = giuste(m.id);
+  const prossima = MATERIE.find(x => S.i[x.id] < x.dom.length);
+  const voto = s === n ? "Tutte giuste." : s * 2 >= n ? "Buon allenamento." : "Qui c'è da allenarsi, e adesso sai dove.";
+  const dono = PER_ID[REGALO];
+  const completa = m.id === REGALO
+    ? `La palestra completa ${m.di} ha ${m.conta} ed è in regalo.`
+    : `La palestra completa ${m.di} ha ${m.conta} e arriva più avanti. Intanto puoi ricevere quella ${dono.di}.`;
+  const tutte = prossima ? "" : `<p>Hai finito la demo: ${MATERIE.reduce((t, x) => t + giuste(x.id), 0)} risposte giuste su ${TOT}.</p>`;
+  $("carta").innerHTML =
+    `<div class="testa"><div><p class="occhiello">${m.nome} · finita</p><div class="punti">${S.r[m.id].map(r => `<i class="${r ? "si" : "no"}"></i>`).join("")}</div></div>${gigi(s * 2 >= n ? "felice" : "calmo")}</div>` +
+    `<div class="fine"><h2>${s} su ${n}</h2><p>${voto} ${completa}</p>${tutte}<div class="riga">` +
+    (prossima ? `<button type="button" class="avanti" data-m="${prossima.id}">Prova ${prossima.nome.toLowerCase()}</button>` : "") +
+    `<button type="button" class="secondo" data-vai="regalo">Come ricevere la palestra</button></div>` +
+    `<button type="button" class="piano" data-rifai="${m.id}">Rifai queste domande</button></div>`;
+}
+
+function disegnaDentro() {
+  const dono = PER_ID[REGALO];
+  for (const e of document.querySelectorAll("[data-regalo]")) e.textContent = dono[e.dataset.regalo];
+  $("dentro").innerHTML = MATERIE.map(m =>
+    `<li><div class="su"><span class="nome">${m.nome}</span><span class="etich${m.id === REGALO ? " dono" : ""}">${m.id === REGALO ? "In regalo" : "In arrivo"}</span></div>` +
+    `<span class="conta">${m.conta}</span><span class="tenue">${m.temi}</span></li>`).join("");
+}
+
+function disegna() { disegnaMaterie(); disegnaCarta(); }
+function mostra(el, dove) { el.scrollIntoView({behavior: fermo ? "auto" : "smooth", block: dove}); }
+
+function rispondi(j) {
+  if (S.c !== null || !S.o) return;
+  const m = PER_ID[S.m], d = m.dom[S.i[m.id]];
+  S.c = j;
+  S.r[m.id].push(opzioniBase(d)[S.o[j]].ok);
+  disegna();
+  mostra($("avanti"), "nearest");
+}
+function avanti() {
+  S.i[S.m]++; S.o = null; S.c = null;
+  disegna();
+  mostra($("carta"), "nearest");
+}
+function vai(id) {
+  if (!PER_ID[id]) return;
+  if (S.c !== null) S.i[S.m]++;        // la domanda aperta aveva già la risposta: è fatta
+  S.m = id; S.o = null; S.c = null;
+  disegna();
+  mostra($("carta"), "nearest");
+}
+function rifai(id) {
+  S.i[id] = 0; S.r[id] = []; S.m = id; S.o = null; S.c = null;
+  disegna();
+}
+function simula() {
+  let dom = 0;
+  for (let j = 0; j < 40; j++) if (Math.random() < 0.75) dom++;
+  const riga = (nome, v, atteso) => `<div class="barra"><span>${nome}</span><span class="tr"><i style="width:${v / 40 * 100}%"></i><b style="left:${atteso / 40 * 100}%"></b></span><span class="nu">${v}</span></div>`;
+  $("simout").innerHTML = riga("Dominante", dom, 30) + riga("Recessivo", 40 - dom, 10) +
+    `<p class="leg">La tacca bianca segna il valore atteso: 30 e 10. Solo il 14% circa delle famiglie da 40 figli ne ha esattamente 30 con il carattere dominante.</p>`;
+  $("simula").textContent = "Simula un'altra famiglia";
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("#simula,#avanti,[data-o],[data-m],[data-vai],[data-rifai]");
+  if (!t) return;
+  if (t.id === "simula") simula();
+  else if (t.id === "avanti") avanti();
+  else if (t.dataset.o !== undefined) rispondi(+t.dataset.o);
+  else if (t.dataset.m) vai(t.dataset.m);
+  else if (t.dataset.vai) mostra($(t.dataset.vai), "start");
+  else if (t.dataset.rifai) rifai(t.dataset.rifai);
+});
+
+// Se la pagina viene ripubblicata mentre qualcuno la usa, riparte dal punto in cui era.
+function avvia(d) { if (valido(d)) S = d; disegnaDentro(); disegna(); }
+window.claude?.hot?.snapshot?.(() => S);
+if (window.claude?.hot?.ready) window.claude.hot.ready(avvia); else avvia(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
