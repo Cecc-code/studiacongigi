@@ -451,7 +451,8 @@ function disegnaDentro() {
   $("dentro").innerHTML = MATERIE.map(m =>
     `<li><div class="su"><span class="nome">${m.nome}</span><span class="etich${m.id === REGALO || m.link ? " dono" : ""}">${m.id === REGALO ? "In regalo" : m.link ? "Gratis" : "In arrivo"}</span></div>` +
     `<span class="conta">${m.conta}</span><span class="tenue">${m.temi}</span>` +
-    (m.link ? `<a href="${m.link}">Apri la palestra di ${m.nome.toLowerCase()}</a>` : "") + `</li>`).join("");
+    (m.link ? `<a href="${m.link}">Apri la palestra di ${m.nome.toLowerCase()}</a>` : "") + `</li>`).join("") +
+    `<li><div class="su"><span class="nome">Statistica di base</span><span class="etich dono">Gratis</span></div><span class="conta">24 esercizi, con numeri sempre nuovi</span><span class="tenue">Media, mediana, moda, deviazione standard, probabilità. Per le superiori e per ripassare.</span><a href="statistica-base.html">Apri la palestra di statistica di base</a></li>`;
 }
 
 function disegna() { disegnaMaterie(); disegnaCarta(); }
