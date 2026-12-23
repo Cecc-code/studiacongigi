@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistica di base: media, mediana, deviazione standard</title>
+<meta name="description" content="Media, mediana, moda, deviazione standard e probabilità: 24 esercizi gratis con la spiegazione degli errori e numeri sempre nuovi. Senza registrarti.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studia con Gigi">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Statistica di base: 24 esercizi gratis">
+<meta property="og:description" content="Media, mediana, moda, deviazione standard e probabilità: 24 esercizi gratis con la spiegazione degli errori e numeri sempre nuovi. Senza registrarti.">
+<meta property="og:url" content="https://cecc-code.github.io/studiacongigi/statistica-base.html">
+<meta property="og:image" content="https://cecc-code.github.io/studiacongigi/anteprime/statistica-base.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gigi e il titolo: Statistica di base: 24 esercizi gratis">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: colonna unica, schede a tre passi (dati, risposta, soluzione) sotto una barra di argomenti. */
+:root{
+  --page:#f3f5f8; --surface:#ffffff; --ink:#14181f; --ink2:#5a6472; --rule:#e2e6eb; --grid:#e8ebf0;
+  --s1:#257de0; --s2:#f47230; --good:#008a17; --mid:#b87400; --bad:#dc3c3d; --wash:#eef2f7;
+  --display:'Source Serif 4',Georgia,serif; --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#0b0d10; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --rule:#2c2f33; --grid:#2d3034;
+    --s1:#338ced; --s2:#e76624; --good:#0aac23; --mid:#fbb315; --bad:#eb6263; --wash:#222428; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0b0d10; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --rule:#2c2f33; --grid:#2d3034;
+  --s1:#338ced; --s2:#e76624; --good:#0aac23; --mid:#fbb315; --bad:#eb6263; --wash:#222428; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 56px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+h1{font:600 clamp(26px,4vw,34px)/1.1 var(--display);margin:0 0 4px;text-wrap:balance}
+.sub{margin:0;color:var(--ink2);max-width:46ch}
+.score{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:14px;color:var(--ink2)}
+.score b{font:500 22px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.score span{display:flex;flex-direction:column;line-height:1.2}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.linkbtn{background:none;border:0;color:var(--ink2);text-decoration:underline;font-size:13px;padding:4px}
+#manda .linkbtn{padding:10px 4px;color:var(--ink);font-weight:600}
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.topic{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:2px;min-width:0}
+.topic strong{font-weight:600;font-size:15px}
+.topic small{color:var(--ink2);font:400 12px var(--mono)}
+.topic[aria-selected="true"]{border-color:var(--s1);box-shadow:inset 0 -3px 0 var(--s1)}
+.blurb{background:var(--wash);border-radius:8px;padding:12px 16px;margin:0 0 12px;font-size:15px;color:var(--ink)}
+.blurb p{margin:0 0 6px}.blurb p:last-child{margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:6px 12px 6px 10px;font-size:14px;color:var(--ink);display:flex;gap:8px;align-items:center}
+.pill[aria-current="true"]{border-color:var(--s1);background:var(--wash)}
+.dot{font:500 13px var(--mono);width:14px;text-align:center}
+.dot.ok{color:var(--good)}.dot.mid{color:var(--mid)}.dot.bad{color:var(--bad)}.dot.no{color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:22px clamp(16px,3vw,28px)}
+.card h2{font:600 clamp(21px,3vw,26px)/1.2 var(--display);margin:0 0 14px;text-wrap:balance}
+.step{display:flex;gap:12px;margin-top:18px}
+.step>i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);font:500 12px/24px var(--mono);text-align:center;font-style:normal;margin-top:1px}
+.step>div{flex:1;min-width:0}
+.step h3{margin:0 0 6px;font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.step p{margin:0 0 8px;max-width:68ch}
+.ask{font-weight:500}
+.form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.num{display:flex;align-items:center;gap:8px}
+input[type=text]{font:500 18px var(--mono);width:9em;padding:8px 10px;border:1px solid var(--ink2);border-radius:8px;background:var(--surface);color:var(--ink)}
+.unit{color:var(--ink2);font-size:14px}
+.choices{display:flex;flex-direction:column;gap:6px;width:100%}
+.choice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer}
+.choice:has(input:checked){border-color:var(--s1);background:var(--wash)}
+.primary{background:var(--s1);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--ink2);border-radius:8px;padding:9px 16px;font-weight:500}
+.hint{font-size:13px;color:var(--ink2);margin-top:6px}
+.prev{font-size:13px;color:var(--ink2);margin:8px 0 0}
+.verdict{border-left:5px solid var(--ink2);background:var(--wash);border-radius:0 8px 8px 0;padding:12px 16px;margin:6px 0 14px}
+.verdict.ok{border-color:var(--good)}.verdict.mid{border-color:var(--mid)}.verdict.bad{border-color:var(--bad)}
+.verdict strong{font-size:17px}
+.cmp{display:flex;flex-wrap:wrap;gap:8px 28px;margin:8px 0 0}
+.cmp div{display:flex;flex-direction:column}
+.cmp dt{font-size:12px;color:var(--ink2)}
+.cmp dd{margin:0;font:500 20px var(--mono);font-variant-numeric:tabular-nums}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 20px;margin:12px 0}
+.panels.one{grid-template-columns:minmax(0,560px)}
+figure{margin:0;min-width:0}
+figure h4{margin:0;font:600 14px var(--body)}
+figure .fs{margin:0 0 2px;font-size:12.5px;color:var(--ink2);font-family:var(--mono)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:11px var(--body);fill:var(--ink2)}
+svg .gl{stroke:var(--grid);stroke-width:1}
+svg .axl{stroke:var(--ink2);stroke-width:1}
+svg .bar{fill:var(--s1);stroke:var(--surface);stroke-width:1}
+svg .bar2{fill:var(--s2);stroke:var(--surface);stroke-width:1}
+svg .curve{fill:none;stroke:var(--s2);stroke-width:2;stroke-linejoin:round}
+svg .curve1{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round}
+svg .ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+svg .reftxt{fill:var(--ink);font-weight:500}
+svg .d1{fill:var(--s1);stroke:var(--surface);stroke-width:2}
+svg .d2{fill:var(--s2);stroke:var(--surface);stroke-width:2}
+svg .iv{stroke:var(--s1);stroke-width:1.4;stroke-linecap:round}
+svg .iv.miss{stroke:var(--s2);stroke-width:3}
+svg .vl{fill:var(--ink);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px}
+.legend i.sq{height:10px;width:10px;border-radius:2px}
+.reading{background:var(--wash);border-radius:8px;padding:12px 16px;max-width:72ch}
+.reading p{margin:0 0 6px}.reading p:last-child{margin:0}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--ink2)}
+table{border-collapse:collapse;margin-top:6px;font-size:13.5px}
+td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--rule)}
+td:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+code{font-family:var(--mono);font-size:.92em;background:var(--wash);padding:1px 5px;border-radius:4px}
+.num{flex-wrap:wrap}
+.scorri{overflow-x:auto}
+.dati td,.dati th{padding:6px 12px;border:1px solid var(--rule);text-align:center;font-size:15px}
+.dati td{font-family:var(--mono)}
+.caselle{display:grid;gap:4px;margin:6px 0}
+.caselle div{display:flex;gap:4px}
+.caselle span{flex:0 1 44px;min-width:0;padding:6px 0;text-align:center;font:500 14px var(--mono);border-radius:5px;background:var(--wash);color:var(--ink2)}
+.caselle .si{background:var(--s1);color:#fff}
+figure{max-width:420px}
+.reading{margin-top:4px}
+a{color:var(--s1)}
+@media (max-width:640px){.topics{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:no-preference){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Statistica di base</h1>
+      <p class="sub">Media, mediana, moda, deviazione standard e probabilità. Rispondi, leggi il perché, poi rifai lo stesso esercizio con altri numeri.</p>
+    </div>
+    <div class="score" aria-live="polite">
+      <span><b id="sDone">0/24</b>fatti</span>
+      <span><b id="sOk">0</b>giusti</span>
+      <button class="linkbtn" id="reset" type="button">Azzera punteggio</button>
+      <span id="manda"></span>
+    </div>
+  </header>
+  <nav class="topics" id="topics" role="tablist" aria-label="Argomenti"></nav>
+  <div class="blurb" id="blurb"></div>
+  <div class="pills" id="pills" aria-label="Esercizi"></div>
+  <main class="card" id="card"></main>
+  <p style="margin:20px 0 0;font-size:15px">Ti sembra facile? Passa alla <a href="statistica.html">palestra di statistica con le simulazioni</a>: limite centrale, p-value, test t e intervalli di confidenza. Oppure torna alla <a href="index.html">pagina iniziale</a>.</p>
+  <footer class="fonti" style="margin:20px 0 12px;font-size:13.5px;line-height:1.5">
+    <details><summary style="cursor:pointer;font-weight:600">Fonti e avvertenze</summary>
+    <p>Gli esercizi e i dati sono inventati da noi. Definizioni e formule sono ricontrollate su questi testi, consultabili gratis:</p>
+    <ul><li>OpenStax, <i>Introductory Statistics 2e</i> (CC BY 4.0): <a href="https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data" rel="noopener">media, mediana e moda</a>, <a href="https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data" rel="noopener">deviazione standard</a>, <a href="https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology" rel="noopener">probabilità</a>, <a href="https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability" rel="noopener">regola del prodotto</a>.</li><li>Istat, <a href="https://www.istat.it/it/files//2020/04/deviazione-standard-1.pdf" rel="noopener">scheda sulla deviazione standard</a>.</li></ul>
+    <p>Qui la deviazione standard divide per <i>n</i>, cioè tratta i dati come tutta la popolazione. Quando i dati sono un campione e vuoi stimare la popolazione si divide per <i>n</i> − 1.</p>
+    <p>Se trovi un errore, segnalacelo: lo correggiamo.</p></details>
+  </footer>
+</div>
+
+<script src="condividi.js"></script>
+<script>
+/* ---------- numeri ---------- */
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeRng(seme){const u=mulberry(seme);return{int:(a,b)=>a+Math.floor(u()*(b-a+1)),pick:v=>v[Math.floor(u()*v.length)],mix:v=>{v=v.slice();for(let i=v.length-1;i>0;i--){const j=Math.floor(u()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v}}}
+const somma=a=>a.reduce((s,v)=>s+v,0);
+const media=a=>somma(a)/a.length;
+const ordina=a=>a.slice().sort((x,y)=>x-y);
+const mediana=a=>{const s=ordina(a),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const varianza=a=>{const m=media(a);return somma(a.map(v=>(v-m)**2))/a.length};
+const mcd=(a,b)=>b?mcd(b,a%b):a;
+// numero in italiano, al massimo d decimali e senza zeri inutili
+const num=(x,d=2)=>String(+x.toFixed(d)).replace('.',',').replace('-','−').replace(/^(−?\d+)(\d{3})(?!\d)/,'$1\u00a0$2');
+const circa=x=>Math.abs(x*100-Math.round(x*100))<1e-7?'=':'≈';
+const fraz=(a,b)=>{const k=mcd(a,b);return`${a/k}/${b/k}`};
+const semplifica=(a,b)=>mcd(a,b)>1?` = ${fraz(a,b)}`:'';
+const lista=a=>a.map(v=>num(v)).join(', ');
+const segno=v=>(v>0?'+':'')+num(v);
+
+/* ---------- figure ---------- */
+function punti(dati,titolo,{med=false}={}){
+  const m=media(dati),md=mediana(dati),lo=Math.min(...dati),hi=Math.max(...dati),W=300,L=20,R=20,x=v=>L+(v-lo)/((hi-lo)||1)*(W-L-R);
+  const conta={};let alto=0;for(const v of dati){conta[v]=(conta[v]||0)+1;alto=Math.max(alto,conta[v])}
+  const base=26+alto*17,vis={};let s='';
+  for(const v of dati){vis[v]=(vis[v]||0)+1;s+=`<circle class="d1" cx="${x(v).toFixed(1)}" cy="${base-10-(vis[v]-1)*17}" r="7"/>`}
+  let ultima=-99;for(const v of Object.keys(conta).map(Number).sort((a,b)=>a-b)){const X=x(v),t=num(v);if(X-ultima<t.length*7+4)continue;ultima=X;s+=`<text x="${X.toFixed(1)}" y="${base+16}" text-anchor="middle">${t}</text>`}
+  s+=`<line class="axl" x1="${L-12}" x2="${W-R+12}" y1="${base}" y2="${base}"/>`;
+  s+=`<line x1="${x(m).toFixed(1)}" x2="${x(m).toFixed(1)}" y1="6" y2="${base}" stroke="var(--s2)" stroke-width="2.5"/>`;
+  if(med)s+=`<line x1="${x(md).toFixed(1)}" x2="${x(md).toFixed(1)}" y1="6" y2="${base}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  return`<figure><h4>${titolo}</h4><svg viewBox="0 0 ${W} ${base+22}" role="img" aria-label="Dati: ${lista(dati)}. Media ${num(m)}${med?', mediana '+num(md):''}.">${s}</svg><div class="legend"><span><i class="sq" style="background:var(--s1);border-radius:50%"></i>un dato</span><span><i style="background:var(--s2)"></i>media ${num(m)}</span>${med?`<span><i style="background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 8px)"></i>mediana ${num(md)}</span>`:''}</div></figure>`}
+function barre(nomi,valori,scelta,titolo){
+  const W=300,H=140,g=Math.max(...valori),l=(W-20)/nomi.length;
+  const s=nomi.map((n,i)=>{const h=valori[i]/g*(H-46),X=10+i*l+l*.17;return`<rect x="${X.toFixed(1)}" y="${(H-22-h).toFixed(1)}" width="${(l*.66).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="var(${i===scelta?'--s2':'--s1'})"/><text class="vl" x="${(X+l*.33).toFixed(1)}" y="${(H-27-h).toFixed(1)}" text-anchor="middle">${valori[i]}</text><text x="${(X+l*.33).toFixed(1)}" y="${H-6}" text-anchor="middle">${n}</text>`}).join('');
+  return`<figure><h4>${titolo}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${nomi.map((n,i)=>n+': '+valori[i]).join(', ')}">${s}<line class="axl" x1="6" x2="${W-6}" y1="${H-22}" y2="${H-22}"/></svg></figure>`}
+function caselle(righe,titolo,nota){ // righe di {t: testo, si: casella contata}
+  return`<figure><h4>${titolo}</h4><div class="caselle">${righe.map(r=>`<div>${r.map(c=>`<span class="${c.si?'si':''}">${c.t}</span>`).join('')}</div>`).join('')}</div>${nota?`<p class="fs">${nota}</p>`:''}</figure>`}
+const tabella=(a,b,x,y)=>`<div class="scorri"><table class="dati"><tbody><tr><th scope="row">${a}</th>${x.map(v=>`<td>${v}</td>`).join('')}</tr><tr><th scope="row">${b}</th>${y.map(v=>`<td>${v}</td>`).join('')}</tr></tbody></table></div>`;
+
+/* ---------- argomenti ---------- */
+const TOPICS=[
+ {id:'media',name:'Media',blurb:`<p>La media aritmetica è la <b>somma dei valori divisa per quanti sono</b>. È il punto di equilibrio dei dati: le differenze sopra e sotto la media si compensano sempre.</p><p>Se un valore compare più volte, o vale di più, va contato più volte: è la media ponderata.</p>`},
+ {id:'mediana',name:'Mediana e moda',blurb:`<p>La <b>mediana</b> è il valore centrale dei dati <b>messi in ordine</b>. Se i dati sono in numero pari, è la media dei due centrali. La <b>moda</b> è il valore che compare più spesso.</p><p>Un valore estremo sposta la media, ma di solito tocca poco o niente la mediana.</p>`},
+ {id:'ds',name:'Deviazione standard',blurb:`<p>La <b>varianza</b> è la media dei quadrati delle distanze dalla media. La <b>deviazione standard</b> è la sua radice quadrata: dice quanto i dati stanno lontani dalla media, nella stessa unità dei dati.</p><p>Qui dividiamo per <code>n</code> (popolazione). Per stimarla da un campione si divide per <code>n − 1</code>.</p>`},
+ {id:'prob',name:'Probabilità',blurb:`<p>Se i casi sono tutti ugualmente possibili, la probabilità è <b>casi favorevoli diviso casi possibili</b>: un numero tra 0 e 1.</p><p>La probabilità che un evento <b>non</b> accada è <code>1 − P</code>. Per avere due eventi indipendenti insieme si moltiplica.</p>`}
+];
+const E=[];
+const ex=o=>E.push(o);
+const DUE='Se serve, arrotonda a due decimali.';
+const PROB='Scrivi una frazione (1/4), un decimale (0,25) o una percentuale (25%).';
+// Ogni esercizio crea i dati con gen(rng). err: [risposta sbagliata tipica, perché]. dati: serve solo ai controlli.
+
+ex({id:'m-voti',topic:'media',title:'Cinque voti',gen(r){let v;do v=Array.from({length:5},()=>r.int(4,9));while(Math.abs(media(v)-mediana(v))<.1||new Set(v).size<3);
+  const S=somma(v),m=S/5;
+  return{dati:{v},intro:`<p>Gigi ha preso questi voti: <b>${lista(v)}</b>.</p>`,q:'Qual è la media?',hint:DUE,actual:m,
+   err:[[mediana(v),`${num(mediana(v))} è la mediana, cioè il valore centrale dei voti in ordine.`],[S,`${S} è la somma: manca la divisione per 5.`],[(Math.min(...v)+Math.max(...v))/2,'Hai fatto la media tra il voto più basso e il più alto: servono tutti e cinque.']],
+   panels:[punti(v,'I voti e la loro media')],reading:`<p>Somma: ${v.join(' + ')} = ${S}. I voti sono 5, quindi ${S} : 5 = <b>${num(m)}</b>.</p><p>La media può anche essere un voto che nessuno ha preso.</p>`}}});
+
+ex({id:'m-manca',topic:'media',title:'Il voto che manca',gen(r){let v,t,x;do{v=Array.from({length:4},()=>r.int(4,8));t=r.pick([6,7]);x=5*t-somma(v)}while(x<5||x>10||x===t||Math.abs(media([...v,t])-t)<.01);
+  const S=somma(v);
+  return{dati:{v,t},intro:`<p>Voti di Gigi finora: <b>${lista(v)}</b>. Manca l'ultima verifica.</p>`,q:`Quanto deve prendere per avere <b>esattamente ${t}</b> di media?`,actual:x,
+   err:[[t,`Con ${t} la media diventerebbe ${num((S+t)/5)}: l'ultimo voto deve anche compensare i precedenti.`],[2*t-media(v),'Hai fatto la media tra la media vecchia e il voto nuovo. Ma la media vecchia vale 4 voti, il nuovo ne vale uno solo.']],
+   panels:[punti([...v,x],`I cinque voti, con il ${x}`)],reading:`<p>Una media di ${t} su 5 voti vuol dire una somma di ${t} × 5 = ${5*t}. Finora la somma è ${S}, quindi mancano ${5*t} − ${S} = <b>${x}</b>.</p><p>Il trucco è passare dalla media alla somma: somma = media × quanti sono.</p>`}}});
+
+ex({id:'m-tabella',topic:'media',title:'Media da una tabella',gen(r){let f,m;const x=[5,6,7,8];do{f=[r.int(1,9),r.int(1,9),r.int(1,9)];f.push(20-somma(f));m=somma(x.map((v,i)=>v*f[i]))/20}while(f[3]<1||f[3]>9||Math.abs(m-6.5)<.1);
+  const S=20*m;
+  return{dati:{x,f},intro:`<p>I voti di una classe di 20 persone:</p>${tabella('Voto','Studenti',x,f)}`,q:'Qual è la media della classe?',hint:DUE,actual:m,
+   err:[[6.5,'6,5 è la media dei quattro voti diversi: così un voto preso da una persona conta come uno preso da tante.'],[5,'Hai diviso il numero di studenti per il numero di righe.'],[S/4,`Hai diviso per 4, i voti diversi. Gli studenti però sono 20.`]],
+   panels:[barre(x.map(v=>'voto '+v),f,-1,'Quanti studenti per ogni voto')],reading:`<p>Ogni voto va contato tante volte quanti sono gli studenti che l'hanno preso: ${x.map((v,i)=>`${v} × ${f[i]}`).join(' + ')} = ${num(S)}.</p><p>Poi dividi per tutti gli studenti: ${num(S)} : 20 = <b>${num(m)}</b>. È una media ponderata.</p>`}}});
+
+ex({id:'m-gruppi',topic:'media',title:'Due classi insieme',gen(r){const [a,b]=r.pick([[10,30],[20,30],[30,20],[15,25],[25,15],[30,10]]);let p,q;do{p=r.int(5,8);q=r.int(5,8)}while(p===q);
+  const S=a*p+b*q,m=S/(a+b);
+  return{dati:{a,b,p,q},intro:`<p>Stessa verifica in due classi. Nella prima, <b>${a} studenti</b> hanno media <b>${p}</b>. Nella seconda, <b>${b} studenti</b> hanno media <b>${q}</b>.</p>`,q:'Qual è la media di tutti gli studenti insieme?',hint:DUE,actual:m,
+   err:[[(p+q)/2,`${num((p+q)/2)} sarebbe giusto solo con due classi ugualmente numerose.`],[(a*q+b*p)/(a+b),'Hai scambiato le medie delle due classi.']],
+   panels:[barre([`media ${p}`,`media ${q}`],[a,b],-1,'Quanti studenti in ogni classe')],reading:`<p>Ricostruisci le somme: ${a} × ${p} = ${a*p} e ${b} × ${q} = ${b*q}. In tutto ${S} punti per ${a+b} studenti: ${S} : ${a+b} ${circa(m)} <b>${num(m)}</b>.</p><p>La media finale sta più vicina a quella della classe più grande.</p>`}}});
+
+ex({id:'m-vero',topic:'media',title:'Cosa dice davvero la media',gen(){const v=[4,4,4,8,10];
+  return{dati:{v},intro:'<p>In una verifica la media della classe è <b>6</b>. Non sai altro.</p>',q:'Quale frase è vera di sicuro?',right:3,
+   choices:['Almeno una persona ha preso 6','Metà classe ha preso più di 6','Le differenze dei voti dal 6, sommate con il segno, fanno zero','Il voto più frequente è 6'],
+   why:['La media può essere un valore che nessuno ha ottenuto.','A metà divide la mediana, non la media.','','Il valore più frequente è la moda.'],
+   panels:[punti(v,'Un esempio con media 6: 4, 4, 4, 8, 10')],reading:`<p>Guarda l'esempio: media 6, ma nessuno ha preso 6, solo 2 persone su 5 sono sopra il 6 e il voto più frequente è 4.</p><p>Le differenze dal 6 sono ${v.map(x=>segno(x-6)).join(', ')}: la somma è <b>0</b>. Vale per qualsiasi insieme di dati, ed è il motivo per cui la media è il punto di equilibrio.</p>`}}});
+
+ex({id:'m-velocita',topic:'media',title:'Andata e ritorno',gen(r){const [a,b]=r.pick([[20,30],[10,15],[12,24],[10,40],[15,30],[20,5]]);const m=2*a*b/(a+b),D=a*b/mcd(a,b),ta=D/a,tb=D/b,ore=n=>n===1?'1 ora':n+' ore';
+  return{dati:{a,b},intro:`<p>In bici Gigi fa la strada di andata a <b>${a} km/h</b> e la stessa strada al ritorno a <b>${b} km/h</b>.</p>`,q:'Qual è la velocità media di tutto il viaggio, in km/h?',unit:'km/h',hint:DUE,actual:m,
+   err:[[(a+b)/2,`${num((a+b)/2)} è la media delle due velocità. Ma alla velocità più bassa Gigi passa più tempo, quindi quella pesa di più.`]],
+   panels:[barre([`a ${a} km/h`,`a ${b} km/h`],[ta,tb],-1,`Ore di viaggio, se la strada è di ${D} km`)],reading:`<p>Velocità media = strada totale : tempo totale. Prova con una strada di ${D} km: andata ${D} : ${a} = ${ore(ta)}, ritorno ${D} : ${b} = ${ore(tb)}. In tutto ${2*D} km in ${ta+tb} ore: ${2*D} : ${ta+tb} = <b>${num(m)} km/h</b>.</p><p>Con una strada più lunga o più corta il risultato non cambia.</p>`}}});
+
+ex({id:'d-dispari',topic:'mediana',title:'Il valore al centro',gen(r){let v;do v=Array.from({length:7},()=>r.int(2,20));while(new Set(v).size<7||v[3]===mediana(v)||Math.abs(media(v)-mediana(v))<.3);
+  const s=ordina(v),m=s[3];
+  return{dati:{v},intro:`<p>Minuti di ritardo di un autobus in sette giorni: <b>${lista(v)}</b>.</p>`,q:'Qual è la mediana?',actual:m,
+   err:[[v[3],`${v[3]} è al centro della lista così com'è scritta. Prima bisogna mettere i dati in ordine.`],[media(v),`${num(media(v))} è la media, non la mediana.`]],
+   panels:[punti(v,'I ritardi, in ordine',{med:true})],reading:`<p>In ordine: ${s.map((x,i)=>i===3?`<b>${x}</b>`:x).join(', ')}. Con 7 dati quello centrale è il quarto: tre prima e tre dopo. La mediana è <b>${m}</b>.</p>`}}});
+
+ex({id:'d-pari',topic:'mediana',title:'Quando i dati sono pari',gen(r){let v,s;do{v=Array.from({length:6},()=>r.int(1,15));s=ordina(v)}while(new Set(v).size<6||s[3]-s[2]<2||Math.abs(media(v)-mediana(v))<.3||(v[2]+v[3])/2===mediana(v));
+  const m=(s[2]+s[3])/2;
+  return{dati:{v},intro:`<p>Gol segnati da sei giocatori in una stagione: <b>${lista(v)}</b>.</p>`,q:'Qual è la mediana?',actual:m,
+   err:[[s[2],`${s[2]} è solo uno dei due valori centrali.`],[s[3],`${s[3]} è solo uno dei due valori centrali.`],[(v[2]+v[3])/2,'Hai preso i due al centro della lista così com\'è scritta: prima va ordinata.'],[media(v),`${num(media(v))} è la media, non la mediana.`]],
+   panels:[punti(v,'I gol, in ordine',{med:true})],reading:`<p>In ordine: ${s.map((x,i)=>i===2||i===3?`<b>${x}</b>`:x).join(', ')}. Con 6 dati i centrali sono due, il terzo e il quarto. La mediana è la loro media: (${s[2]} + ${s[3]}) : 2 = <b>${num(m)}</b>.</p>`}}});
+
+ex({id:'d-moda',topic:'mediana',title:'Il più frequente',gen(r){const x=r.mix([36,37,38,39,40,41,42]).slice(0,4),v=r.mix([x[0],x[0],x[0],x[0],x[1],x[1],x[1],x[2],x[2],x[3]]),s=ordina(x);
+  return{dati:{v},intro:`<p>Un negozio vende dieci paia di scarpe. Le taglie: <b>${lista(v)}</b>.</p>`,q:'Qual è la moda?',actual:x[0],
+   err:[[4,`4 è quante volte compare: la moda è il valore, cioè la taglia ${x[0]}.`],[media(v),'Questa è la media. La moda è il valore che compare più volte.'],[mediana(v),'Questa è la mediana. La moda è il valore che compare più volte.']],
+   panels:[barre(s.map(t=>'taglia '+t),s.map(t=>v.filter(y=>y===t).length),s.indexOf(x[0]),'Quante volte compare ogni taglia')],reading:`<p>La taglia <b>${x[0]}</b> compare 4 volte, più di tutte le altre: è la moda.</p><p>Per il negozio è più utile della media (${num(media(v))}), che può anche essere una taglia che non esiste.</p>`}}});
+
+ex({id:'d-tabella',topic:'mediana',title:'Mediana da una tabella',gen(r){const f=r.pick([[7,4,5,3,2],[3,5,4,9],[8,2,6,5],[2,3,4,5,7],[9,1,2,6,3]]),x=f.map((_,i)=>i),v=x.flatMap(i=>Array(f[i]).fill(i)),m=v[10],moda=f.indexOf(Math.max(...f)),cum=x.map(i=>somma(f.slice(0,i+1)));
+  return{dati:{x,f},intro:`<p>Gol di una squadra in 21 partite:</p>${tabella('Gol','Partite',x,f)}`,q:'Qual è la mediana dei gol per partita?',actual:m,
+   err:[[moda,`${moda} è la moda, il numero di gol più frequente.`],[mediana(x),`Hai preso il centro della riga dei gol, senza contare quante partite ci sono per ogni valore.`],[mediana(f),'Hai fatto la mediana delle partite, non dei gol.'],[11,'11 è la posizione della partita centrale. Ora serve sapere quanti gol ha.'],[media(v),`${num(media(v))} è la media.`]],
+   panels:[barre(x.map(i=>i+' gol'),f,m,'Partite per numero di gol')],reading:`<p>Con 21 partite in ordine, quella centrale è l'undicesima. Conta sommando le partite: ${x.slice(0,m+1).map(i=>i?`fino a ${i} gol sono ${cum[i]}`:`con 0 gol sono ${cum[0]}`).join(', ')}.</p><p>L'undicesima ha quindi <b>${m} gol</b>.</p>`}}});
+
+ex({id:'d-estremo',topic:'mediana',title:'Un numero sbagliato',gen(){const a=[1200,1300,1400,1500,1600,12000],b=[1200,1300,1400,1500,1600,1700];
+  return{dati:{a,b},intro:`<p>Sei stipendi mensili, in euro: <b>${lista(a)}</b>. Poi si scopre che l'ultimo era scritto male: era <b>1 700</b>.</p>`,q:'Correggendolo, cosa cambia?',right:2,
+   choices:['Cambiano la media e la mediana','Cambia solo la media','Cambia solo la mediana','Non cambia nessuna delle due'],
+   why:['La mediana guarda solo i due valori centrali, 1 400 e 1 500, che sono rimasti gli stessi.','','È il contrario: i due valori centrali sono rimasti gli stessi.','La somma è cambiata, quindi è cambiata anche la media.'],
+   panels:[punti(a,'Con l\'errore',{med:true}),punti(b,'Dopo la correzione',{med:true})],reading:`<p>La media passa da ${num(media(a),0)} a ${num(media(b),0)} euro. La mediana resta (1 400 + 1 500) : 2 = <b>1 450</b>.</p><p>Per questo, quando ci sono valori estremi, la mediana descrive meglio il caso tipico: con l'errore, nessuno dei primi cinque arrivava nemmeno vicino alla media.</p>`}}});
+
+ex({id:'d-sopra',topic:'mediana',title:'Quasi tutti sopra la media?',gen(){const v=[8,8,8,8,3];
+  return{dati:{v},intro:'<p>Qualcuno dice: «In questo gruppo 4 persone su 5 hanno un voto sopra la media del gruppo».</p>',q:'È possibile?',right:2,
+   choices:['No, sopra la media può stare al massimo metà del gruppo','Sì, se la quinta persona ha un voto molto più basso','Sì, ma solo se i cinque voti sono tutti uguali'],
+   why:['Questo vale per la mediana: sopra la mediana non può stare più di metà dei dati. Per la media no.','','Se sono tutti uguali, tutti sono esattamente nella media e nessuno è sopra.'],
+   panels:[punti(v,'Un esempio: 8, 8, 8, 8, 3',{med:true})],reading:'<p>Con i voti 8, 8, 8, 8 e 3 la somma è 35 e la media è 35 : 5 = 7. Quattro persone su cinque sono <b>sopra la media</b>.</p><p>Un solo valore molto basso tira giù la media. La mediana invece resta 8.</p>'}}});
+
+ex({id:'s-campo',topic:'ds',title:'Dal più piccolo al più grande',gen(r){let v;do v=Array.from({length:6},()=>r.int(-6,18));while(new Set(v).size<6||Math.min(...v)>=0||Math.max(...v)<5||Math.abs(v[5]-v[0])===Math.max(...v)-Math.min(...v));
+  const a=Math.min(...v),b=Math.max(...v);
+  return{dati:{v},intro:`<p>Temperature in sei città, in gradi: <b>${lista(v)}</b>.</p>`,q:'Quanto vale il campo di variazione?',hint:'È la differenza tra il valore più grande e il più piccolo.',unit:'°C',actual:b-a,
+   err:[[b+a,`Attenzione al segno: togliere ${num(a)} vuol dire aggiungere ${-a}.`],[b,'Hai preso solo il valore più grande: va tolto il più piccolo.'],[Math.abs(v[5]-v[0]),'Hai usato il primo e l\'ultimo della lista, non il più piccolo e il più grande.']],
+   panels:[punti(v,'Le temperature')],reading:`<p>Il più grande è ${b}, il più piccolo è ${num(a)}: ${b} − (${num(a)}) = <b>${b-a}</b>.</p><p>È la misura più semplice di quanto i dati sono sparsi, ma guarda solo i due estremi: per questo si usa di più la deviazione standard.</p>`}}});
+
+const FORME=[[-3,-1,0,1,3],[-4,1,1,1,1],[4,-1,-1,-1,-1]]; // scarti con varianza 4
+function datiDs(r){const k=r.int(1,2),d=r.mix(r.pick(FORME)).map(x=>x*k),m=r.int(9,20);return d.map(x=>x+m)}
+const quadrati=v=>v.map(x=>(x-media(v))**2);
+const scarti=v=>v.map(x=>segno(x-media(v))).join(', ');
+ex({id:'s-varianza',topic:'ds',title:'La varianza passo per passo',gen(r){const v=datiDs(r),m=media(v),q=quadrati(v),Q=somma(q),V=Q/5;
+  return{dati:{v},intro:`<p>Pagine lette in cinque giorni: <b>${lista(v)}</b>. La media è ${m}.</p>`,q:'Quanto vale la varianza (dividendo per n)?',actual:V,
+   err:[[Math.sqrt(V),`${num(Math.sqrt(V))} è la deviazione standard. La varianza è prima della radice.`],[Q/4,'Hai diviso per n − 1 = 4: è la varianza campionaria. Qui si divide per n = 5.'],[Q,`${Q} è la somma dei quadrati: manca la divisione per 5.`],[0,'Hai sommato le distanze con il segno: fanno sempre zero. Per questo si elevano al quadrato.'],[somma(v.map(x=>Math.abs(x-m)))/5,'Hai fatto la media delle distanze senza elevarle al quadrato.']],
+   panels:[punti(v,'Quanto distano dalla media')],reading:`<p>Distanze dalla media: ${scarti(v)}. Al quadrato: ${q.join(', ')}. La somma è ${Q}, e ${Q} : 5 = <b>${V}</b>.</p><p>La varianza è in «pagine al quadrato»: per tornare alle pagine si fa la radice, e si ottiene la deviazione standard, ${Math.sqrt(V)}.</p>`}}});
+
+ex({id:'s-ds',topic:'ds',title:'La deviazione standard',gen(r){const v=datiDs(r),m=media(v),q=quadrati(v),Q=somma(q),V=Q/5,s=Math.sqrt(V);
+  return{dati:{v},intro:`<p>Punti segnati da Gigi in cinque partite: <b>${lista(v)}</b>.</p>`,q:'Quanto vale la deviazione standard (dividendo per n)?',hint:DUE,actual:s,
+   err:[[V,`${V} è la varianza: manca la radice quadrata.`],[Math.sqrt(Q/4),`Hai diviso per n − 1: ${num(Math.sqrt(Q/4))} è la deviazione standard campionaria. Qui si divide per n.`],[m,`${m} è la media: la deviazione standard misura quanto i dati ne sono lontani.`],[somma(v.map(x=>Math.abs(x-m)))/5,'Hai fatto la media delle distanze: le distanze vanno prima elevate al quadrato.'],[Math.sqrt(Q),'Manca la divisione per 5 prima della radice.']],
+   panels:[punti(v,'I punti e la media')],reading:`<p>1. Media: ${somma(v)} : 5 = ${m}.<br>2. Distanze dalla media: ${scarti(v)}.<br>3. Al quadrato: ${q.join(', ')}.<br>4. Media dei quadrati: ${Q} : 5 = ${V}.<br>5. Radice: √${V} = <b>${s}</b>.</p><p>Con la calcolatrice cerca il tasto σ o σ<sub>x</sub>; il tasto s o s<sub>x</sub> di solito divide per n − 1.</p>`}}});
+
+ex({id:'s-occhio',topic:'ds',title:'A occhio, senza conti',gen(r){const g=r.mix([[6,6,6,6],[5,6,6,7],[4,5,7,8],[2,4,8,10]]),i=g.findIndex(v=>v[0]===2);
+  return{dati:{g},intro:'<p>Quattro gruppi di voti, tutti con media 6.</p>',q:'Quale ha la deviazione standard più grande?',right:i+1,choices:g.map(v=>lista(v)),
+   why:g.map(v=>v[0]===2?'':v[0]===6?'Qui i voti sono tutti uguali: la deviazione standard è zero, la più piccola possibile.':'Qui i voti stanno più vicini a 6 che in un altro gruppo.'),
+   panels:[punti(g[i],'Il gruppo più sparso'),punti([5,6,6,7],'Un gruppo più raccolto')],reading:`<p>La deviazione standard cresce quando i dati si allontanano dalla media. Il gruppo <b>2, 4, 8, 10</b> è il più lontano da 6: la sua vale √10 ≈ 3,16.</p><p>Gli altri: 4, 5, 7, 8 ha √2,5 ≈ 1,58; 5, 6, 6, 7 ha √0,5 ≈ 0,71; 6, 6, 6, 6 ha 0.</p>`}}});
+
+ex({id:'s-sposta',topic:'ds',title:'Un punto in più a tutti',gen(){const a=[4,5,6,7,8],b=[5,6,7,8,9];
+  return{dati:{a,b},intro:'<p>Il prof aggiunge <b>1 punto</b> al voto di ogni studente.</p>',q:'Cosa succede a media e deviazione standard?',right:1,
+   choices:['La media sale di 1, la deviazione standard resta uguale','Salgono tutte e due di 1','Restano uguali tutte e due','La media resta uguale, la deviazione standard sale di 1'],
+   why:['','La deviazione standard misura le distanze dalla media, e quelle non cambiano se si spostano tutti insieme.','Se ogni voto sale di 1, sale di 1 anche la media.','È il contrario.'],
+   panels:[punti(a,'Prima'),punti(b,'Dopo')],reading:`<p>I punti si spostano tutti insieme: la media passa da 6 a 7, ma le distanze dalla media sono le stesse di prima (−2, −1, 0, +1, +2). La deviazione standard resta √2 ≈ 1,41.</p>`}}});
+
+ex({id:'s-scala',topic:'ds',title:'Tutto moltiplicato',gen(r){const s=r.int(3,9),k=r.pick([2,3,4]);const nome={2:'raddoppiano',3:'triplicano',4:'diventano quattro volte tanto'}[k];
+  return{dati:{s,k},intro:`<p>I prezzi di un negozio hanno deviazione standard <b>${s} €</b>. Poi tutti i prezzi <b>${nome}</b>.</p>`,q:'Quanto vale la nuova deviazione standard?',unit:'€',actual:s*k,
+   err:[[s,`Resterebbe ${s} se a tutti i prezzi si aggiungesse la stessa cifra. Qui si moltiplica, e le distanze si allargano.`],[s*k*k,`Hai moltiplicato per ${k*k}: è quello che succede alla varianza, che usa i quadrati.`],[s+k,'Hai sommato invece di moltiplicare.']],
+   panels:[punti([10,12,14],'Un esempio, prima'),punti([10*k,12*k,14*k],`Lo stesso, moltiplicato per ${k}`)],reading:`<p>Se ogni prezzo è moltiplicato per ${k}, anche ogni distanza dalla media è moltiplicata per ${k}: ${s} × ${k} = <b>${s*k} €</b>.</p><p>La varianza invece è moltiplicata per ${k}² = ${k*k}.</p>`}}});
+
+const mostraP=(a,b)=>{const f=fraz(a,b),p=a/b;return`${f} ${circa(p)} ${num(p)}`};
+ex({id:'p-dado',topic:'prob',title:'Un lancio di dado',prob:true,gen(r){const k=r.int(1,4),fav=6-k;
+  return{dati:{k},intro:'<p>Lanci un dado a sei facce non truccato.</p>',q:`Qual è la probabilità che esca un numero <b>maggiore di ${k}</b>?`,hint:PROB,actual:fav/6,shown:mostraP(fav,6),
+   err:[[(fav+1)/6,`«Maggiore di ${k}» non comprende il ${k}.`],[k/6,`Hai contato i numeri fino a ${k}, cioè l'evento contrario.`],[1/6,'1/6 è la probabilità di una faccia sola.']],
+   panels:[caselle([[1,2,3,4,5,6].map(t=>({t,si:t>k}))],'Le sei facce',`Colorate: le ${fav} favorevoli.`)],reading:`<p>I casi possibili sono 6. Quelli favorevoli sono ${[1,2,3,4,5,6].filter(t=>t>k).join(', ')}: ${fav}. La probabilità è ${fav}/6${semplifica(fav,6)} ${circa(fav/6)} <b>${num(fav/6)}</b>.</p>`}}});
+
+ex({id:'p-urna',topic:'prob',title:'Non rossa',prob:true,gen(r){let a,b,c;do{a=r.int(2,7);b=r.int(2,7);c=r.int(1,6)}while(![10,12,15,20].includes(a+b+c)||a===b+c);
+  const T=a+b+c,N=T-a;
+  return{dati:{a,b,c},intro:`<p>In un sacchetto ci sono <b>${a} palline rosse</b>, <b>${b} blu</b> e <b>${c} ${c===1?'bianca':'bianche'}</b>. Ne peschi una senza guardare.</p>`,q:'Qual è la probabilità che <b>non</b> sia rossa?',hint:PROB,actual:N/T,shown:mostraP(N,T),
+   err:[[a/T,'Questa è la probabilità che sia rossa.'],[b/T,'Hai contato solo le blu: anche le bianche non sono rosse.'],[2/3,'I colori sono tre, ma non hanno lo stesso numero di palline: vanno contate le palline.'],[N/a,'Hai diviso per le rosse. Sotto vanno tutte le palline.']],
+   panels:[barre(['rosse','blu','bianche'],[a,b,c],0,'Le palline nel sacchetto')],reading:`<p>Le palline sono ${T}, le rosse ${a}. Con l'evento contrario: 1 − ${a}/${T} = ${N}/${T}${semplifica(N,T)} ${circa(N/T)} <b>${num(N/T)}</b>.</p><p>Contando direttamente viene lo stesso: ${b} blu + ${c} ${c===1?'bianca':'bianche'} = ${N}.</p>`}}});
+
+ex({id:'p-somma',topic:'prob',title:'La somma di due dadi',prob:true,gen(r){const s=r.pick([4,5,6,7,8,9,10]),fav=6-Math.abs(7-s);
+  return{dati:{s},intro:'<p>Lanci due dadi a sei facce e sommi i risultati.</p>',q:`Qual è la probabilità di fare <b>${s}</b>?`,hint:PROB,actual:fav/36,shown:mostraP(fav,36),
+   err:[[1/11,'Le somme possibili sono 11, da 2 a 12, ma non sono tutte ugualmente probabili.'],[Math.ceil(fav/2)/36,'Hai contato le coppie una volta sola: 1 e 3 è diverso da 3 e 1, perché i dadi sono due.'],[1/36,'1/36 è la probabilità di una sola combinazione.'],[fav/12,'Le combinazioni di due dadi sono 6 × 6 = 36, non 12.']],
+   panels:[caselle([1,2,3,4,5,6].map(i=>[1,2,3,4,5,6].map(j=>({t:i+j,si:i+j===s}))),'Le 36 somme possibili','Una riga per ogni faccia del primo dado, una colonna per il secondo.')],reading:`<p>Le combinazioni sono 6 × 6 = 36, tutte ugualmente probabili. Quelle che fanno ${s} sono ${fav}: ${fav}/36${semplifica(fav,36)} ${circa(fav/36)} <b>${num(fav/36)}</b>.</p><p>La somma più probabile è 7, con 6 combinazioni.</p>`}}});
+
+ex({id:'p-testa',topic:'prob',title:'Almeno una testa',prob:true,gen(r){const n=r.int(2,4),T=2**n,righe=[];for(let i=0;i<T;i++)righe.push({t:Array.from({length:n},(_,j)=>i>>(n-1-j)&1?'C':'T').join(''),si:i!==T-1});
+  const tab=[];for(let i=0;i<T;i+=4)tab.push(righe.slice(i,i+4));
+  return{dati:{n},intro:`<p>Lanci una moneta non truccata <b>${n} volte</b>.</p>`,q:'Qual è la probabilità che esca <b>almeno una testa</b>?',hint:PROB,actual:1-1/T,shown:mostraP(T-1,T),
+   err:[[1/2,'1/2 è la probabilità con un lancio solo.'],[1,`Hai sommato 1/2 per ogni lancio. Ma può capitare che escano ${n} croci di fila, quindi non è certo.`],[n/2,'Una probabilità non può superare 1: sommare 1/2 a ogni lancio non funziona.'],[1/T,`1/${T} è la probabilità che siano tutte croci (o tutte teste).`],[n/T,'Hai contato solo i casi con esattamente una testa.']],
+   panels:[caselle(tab,`I ${T} risultati possibili`,'T = testa, C = croce. Colorati: quelli con almeno una testa.')],reading:`<p>Conviene il contrario: «nessuna testa» vuol dire tutte croci, con probabilità ${Array(n).fill('1/2').join(' × ')} = 1/${T}. Quindi 1 − 1/${T} = <b>${T-1}/${T}</b> ${circa(1-1/T)} ${num(1-1/T)}.</p><p>Quando leggi «almeno uno», prova sempre a passare dall'evento contrario.</p>`}}});
+
+ex({id:'p-memoria',topic:'prob',title:'Dopo cinque teste',gen(){
+  return{dati:{},intro:'<p>Una moneta <b>non truccata</b> ha dato testa <b>5 volte di fila</b>.</p>',q:'Al sesto lancio, cosa è più probabile?',right:3,
+   choices:['Croce, perché deve pareggiare','Testa, perché è in serie','Testa e croce hanno la stessa probabilità, 1/2'],
+   why:['La moneta non ricorda i lanci passati, quindi non «deve» niente.','Una serie già uscita non cambia la moneta.',''],
+   panels:[barre(['testa','croce'],[50,50],-1,'Probabilità al sesto lancio, in %')],reading:`<p>I lanci sono indipendenti: quello che è già successo non cambia il prossimo. La probabilità resta <b>1/2</b>.</p><p>È vero che sei teste di fila sono rare, 1/64. Ma cinque sono già uscite: ne manca una sola, e vale 1/2.</p>`}}});
+
+ex({id:'p-senza',topic:'prob',title:'Due pescate di fila',prob:true,gen(r){const T=r.pick([5,6,10]),a=r.int(2,T-2),A=a*(a-1),B=T*(T-1);
+  return{dati:{a,T},intro:`<p>In un sacchetto ci sono <b>${T} caramelle</b>: ${a} alla fragola e ${T-a} al limone. Ne prendi due, una dopo l'altra, <b>senza rimettere</b> la prima.</p>`,q:'Qual è la probabilità che siano tutte e due alla fragola?',hint:PROB,actual:A/B,shown:mostraP(A,B),
+   err:[[a*a/(T*T),'Hai calcolato come se la prima caramella tornasse nel sacchetto. Alla seconda pescata ce n\'è una in meno.'],[a/T,'Questa è la probabilità della prima pescata: manca la seconda.'],[a/T+(a-1)/(T-1),'Per avere un evento e poi l\'altro si moltiplica, non si somma.'],[2/T,'Hai diviso le caramelle pescate per il totale, senza guardare i gusti.']],
+   panels:[caselle([Array.from({length:T},(_,i)=>({t:i<a?'F':'L',si:i<a})),Array.from({length:T-1},(_,i)=>({t:i<a-1?'F':'L',si:i<a-1}))],'Il sacchetto prima e dopo la prima fragola','F = fragola, L = limone.')],reading:`<p>Prima pescata: ${a} fragole su ${T}. Se è andata bene, ${a-1===1?'resta 1 fragola':`restano ${a-1} fragole`} su ${T-1} caramelle.</p><p>Si moltiplica: ${a}/${T} × ${a-1}/${T-1} = ${A}/${B}${semplifica(A,B)} ${circa(A/B)} <b>${num(A/B)}</b>.</p>`}}});
+
+/* ---------- stato e interfaccia ---------- */
+const KEY='palestra-statistica-base-v1';
+const FISSI=['m-vero','d-estremo','d-sopra','s-sposta','p-memoria','s-occhio']; // esercizi senza «altri numeri»
+let state={topic:'media',exp:'m-voti',res:{}},G=null;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.res)state.res=s.res}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({res:state.res}))}catch(e){}}
+const $=id=>document.getElementById(id);
+const cur=()=>E.find(e=>e.id===state.exp);
+const SYM={ok:['●','ok','giusto'],bad:['✕','bad','sbagliato'],no:['○','no','da fare']};
+// La prima volta i dati sono uguali per tutti, poi cambiano con «altri numeri».
+const seme=id=>{let h=7;for(const c of id)h=Math.imul(h,31)+c.charCodeAt(0)|0;return h};
+const crea=(e,nuovo)=>e.gen(makeRng(nuovo?Math.random()*2**32|0:seme(e.id)));
+
+// Legge "0,25", "1/4", "25%" e "1 450". Restituisce NaN se non è un numero.
+function leggi(t,prob){
+  t=t.trim().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–]/g,'-');
+  let perc=false;if(prob&&t.endsWith('%')){perc=true;t=t.slice(0,-1)}
+  const p=t.split('/');if(p.length>2||p.some(x=>!/^-?(\d+\.?\d*|\.\d+)$/.test(x)))return NaN;
+  const v=p.length===2?+p[0]/+p[1]:+p[0];return isFinite(v)?(perc?v/100:v):NaN}
+// Vale l'arrotondamento a due decimali e anche il troncamento (0,66 per 2/3).
+const uguale=(v,a)=>Math.abs(v-a)<=0.005+1e-9||Math.abs(v-Math.trunc(a*100+Math.sign(a)*1e-7)/100)<1e-9;
+function giudica(g,v){
+  if(g.choices)return{ok:v===g.right,perche:v===g.right?'':g.why[v-1]};
+  if(uguale(v,g.actual))return{ok:true,perche:''};
+  const e=g.err.find(([x])=>uguale(v,x));return{ok:false,perche:e?e[1]:''}}
+
+function renderTop(){
+  const done=E.filter(e=>state.res[e.id]).length,ok=E.filter(e=>state.res[e.id]==='ok').length;
+  $('sDone').textContent=done+'/'+E.length;$('sOk').textContent=ok;
+  $('manda').innerHTML=done&&window.bottoneManda?bottoneManda(`Esercizi giusti nella palestra di statistica di base di Studia con Gigi: ${ok} su ${done}. Tu quanti ne fai?`,'statistica-base.html','linkbtn'):'';
+  $('topics').innerHTML=TOPICS.map(t=>{const es=E.filter(e=>e.topic===t.id),d=es.filter(e=>state.res[e.id]).length;
+    return`<button type="button" role="tab" class="topic" data-t="${t.id}" aria-selected="${t.id===state.topic}"><strong>${t.name}</strong><small>${d}/${es.length} fatti</small></button>`}).join('');
+  $('blurb').innerHTML=TOPICS.find(t=>t.id===state.topic).blurb;
+  $('pills').innerHTML=E.filter(e=>e.topic===state.topic).map(e=>{const s=SYM[state.res[e.id]||'no'];
+    return`<button type="button" class="pill" data-e="${e.id}" aria-current="${e.id===state.exp}"><span class="dot ${s[1]}" aria-hidden="true">${s[0]}</span>${e.title}<span style="position:absolute;left:-9999px">${s[2]}</span></button>`}).join('')}
+function renderCard(nuovo){
+  const e=cur();G=crea(e,nuovo);
+  const input=G.choices?`<div class="choices" role="radiogroup" aria-label="La tua risposta">`+G.choices.map((c,i)=>`<label class="choice"><input type="radio" name="pred" value="${i+1}"> ${c}</label>`).join('')+`</div>`
+    :`<div class="num"><label for="pred" class="unit">La tua risposta</label><input id="pred" type="text" ${e.prob||e.id==='s-campo'?'':'inputmode="decimal" '}autocomplete="off">${G.unit?`<span class="unit">${G.unit}</span>`:''}</div>`;
+  $('card').innerHTML=`<h2>${e.title}</h2>
+  <div class="step"><i>1</i><div><h3>Dati</h3>${G.intro}</div></div>
+  <div class="step"><i>2</i><div><h3>Rispondi</h3><p class="ask">${G.q}</p><div class="form">${input}<button class="primary" id="go" type="button" disabled>Controlla</button></div>${G.hint?`<p class="hint">${G.hint}</p>`:''}</div></div>
+  <div id="out" aria-live="polite"></div>`;
+  const go=$('go');
+  $('card').querySelectorAll('input').forEach(i=>{i.addEventListener('input',()=>{go.disabled=risposta()===null});i.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!go.disabled)controlla()})});
+  go.addEventListener('click',controlla)}
+function risposta(){
+  if(G.choices){const c=document.querySelector('input[name=pred]:checked');return c?+c.value:null}
+  const v=leggi($('pred').value,cur().prob);return isNaN(v)?null:v}
+function controlla(){
+  const e=cur(),v=risposta();if(v===null)return;
+  const r=giudica(G,v),s=SYM[r.ok?'ok':'bad'];
+  state.res[e.id]=r.ok?'ok':'bad';save();renderTop();
+  const tua=G.choices?G.choices[v-1]:$('pred').value.trim().replace(/[<>&]/g,''),giusta=G.choices?G.choices[G.right-1]:G.shown||num(G.actual)+(G.unit?' '+G.unit:'');
+  const stile=G.choices?' style="font-size:15px"':'';
+  const fuori=e.prob&&!r.ok&&(v>1||v<0)&&!r.perche?'Una probabilità sta sempre tra 0 e 1 (cioè tra 0% e 100%).':'';
+  $('out').innerHTML=`<div class="step"><i>3</i><div><h3>Soluzione</h3>
+   <div class="verdict ${s[1]}"><strong><span aria-hidden="true">${s[0]}</span> ${r.ok?'Giusto.':'Non è questo.'}</strong>${r.perche||fuori?`<p style="margin:6px 0 0">${r.perche||fuori}</p>`:''}
+   <dl class="cmp"><div><dt>La tua risposta</dt><dd${stile}>${tua}</dd></div>${r.ok&&G.choices?'':`<div><dt>Risposta giusta</dt><dd${stile}>${giusta}</dd></div>`}</dl></div>
+   <div class="reading">${G.reading}</div>
+   <div class="panels ${G.panels.length===1?'one':''}">${G.panels.join('')}</div>
+   <div class="actions">${FISSI.includes(e.id)?'':`<button class="ghost" id="again" type="button">Rifallo con altri numeri</button>`}<button class="primary" id="next" type="button">Prossimo esercizio</button></div></div></div>`;
+  const a=$('again');if(a)a.addEventListener('click',()=>{renderCard(true);$('card').scrollIntoView({block:'start'})});
+  $('next').addEventListener('click',()=>{const n=E[(E.indexOf(e)+1)%E.length];state.topic=n.topic;state.exp=n.id;renderTop();renderCard();window.scrollTo({top:0})});
+  $('out').scrollIntoView({block:'nearest'})}
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-t]'),p=ev.target.closest('[data-e]');
+  if(t){state.topic=t.dataset.t;state.exp=E.find(e=>e.topic===state.topic).id;renderTop();renderCard()}
+  else if(p){state.exp=p.dataset.e;renderTop();renderCard()}});
+let rt=null;$('reset').addEventListener('click',()=>{if(rt){clearTimeout(rt);rt=null;state.res={};save();renderTop();renderCard();$('reset').textContent='Azzera punteggio'}else{$('reset').textContent='Conferma azzeramento';rt=setTimeout(()=>{rt=null;$('reset').textContent='Azzera punteggio'},3500)}});
+renderTop();renderCard();
+</script>
+</body>
+</html>
