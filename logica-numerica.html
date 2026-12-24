@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logica numerica: serie, percentuali e problemi per i TOLC</title>
+<meta name="description" content="Serie di numeri, problemi, percentuali, tabelle e grafici: 24 esercizi gratis di logica numerica con la spiegazione degli errori. Senza registrarti.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studia con Gigi">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Logica numerica: 24 esercizi gratis">
+<meta property="og:description" content="Serie di numeri, problemi, percentuali, tabelle e grafici: 24 esercizi gratis di logica numerica con la spiegazione degli errori. Senza registrarti.">
+<meta property="og:url" content="https://cecc-code.github.io/studiacongigi/logica-numerica.html">
+<meta property="og:image" content="https://cecc-code.github.io/studiacongigi/anteprime/logica-numerica.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gigi e il titolo: Logica numerica: 24 esercizi gratis">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: colonna unica, schede a tre passi (dati, risposta, soluzione) sotto una barra di argomenti. */
+:root{
+  --page:#f3f5f8; --surface:#ffffff; --ink:#14181f; --ink2:#5a6472; --rule:#e2e6eb; --grid:#e8ebf0;
+  --s1:#257de0; --s2:#f47230; --good:#008a17; --mid:#b87400; --bad:#dc3c3d; --wash:#eef2f7;
+  --display:'Source Serif 4',Georgia,serif; --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#0b0d10; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --rule:#2c2f33; --grid:#2d3034;
+    --s1:#338ced; --s2:#e76624; --good:#0aac23; --mid:#fbb315; --bad:#eb6263; --wash:#222428; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0b0d10; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --rule:#2c2f33; --grid:#2d3034;
+  --s1:#338ced; --s2:#e76624; --good:#0aac23; --mid:#fbb315; --bad:#eb6263; --wash:#222428; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 56px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+h1{font:600 clamp(26px,4vw,34px)/1.1 var(--display);margin:0 0 4px;text-wrap:balance}
+.sub{margin:0;color:var(--ink2);max-width:46ch}
+.score{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:14px;color:var(--ink2)}
+.score b{font:500 22px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.score span{display:flex;flex-direction:column;line-height:1.2}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.linkbtn{background:none;border:0;color:var(--ink2);text-decoration:underline;font-size:13px;padding:4px}
+#manda .linkbtn{padding:10px 4px;color:var(--ink);font-weight:600}
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.topic{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:2px;min-width:0}
+.topic strong{font-weight:600;font-size:15px}
+.topic small{color:var(--ink2);font:400 12px var(--mono)}
+.topic[aria-selected="true"]{border-color:var(--s1);box-shadow:inset 0 -3px 0 var(--s1)}
+.blurb{background:var(--wash);border-radius:8px;padding:12px 16px;margin:0 0 12px;font-size:15px;color:var(--ink)}
+.blurb p{margin:0 0 6px}.blurb p:last-child{margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:6px 12px 6px 10px;font-size:14px;color:var(--ink);display:flex;gap:8px;align-items:center}
+.pill[aria-current="true"]{border-color:var(--s1);background:var(--wash)}
+.dot{font:500 13px var(--mono);width:14px;text-align:center}
+.dot.ok{color:var(--good)}.dot.mid{color:var(--mid)}.dot.bad{color:var(--bad)}.dot.no{color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:22px clamp(16px,3vw,28px)}
+.card h2{font:600 clamp(21px,3vw,26px)/1.2 var(--display);margin:0 0 14px;text-wrap:balance}
+.step{display:flex;gap:12px;margin-top:18px}
+.step>i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);font:500 12px/24px var(--mono);text-align:center;font-style:normal;margin-top:1px}
+.step>div{flex:1;min-width:0}
+.step h3{margin:0 0 6px;font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.step p{margin:0 0 8px;max-width:68ch}
+.ask{font-weight:500}
+.form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.num{display:flex;align-items:center;gap:8px}
+input[type=text]{font:500 18px var(--mono);width:9em;padding:8px 10px;border:1px solid var(--ink2);border-radius:8px;background:var(--surface);color:var(--ink)}
+.unit{color:var(--ink2);font-size:14px}
+.choices{display:flex;flex-direction:column;gap:6px;width:100%}
+.choice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer}
+.choice:has(input:checked){border-color:var(--s1);background:var(--wash)}
+.primary{background:var(--s1);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--ink2);border-radius:8px;padding:9px 16px;font-weight:500}
+.hint{font-size:13px;color:var(--ink2);margin-top:6px}
+.prev{font-size:13px;color:var(--ink2);margin:8px 0 0}
+.verdict{border-left:5px solid var(--ink2);background:var(--wash);border-radius:0 8px 8px 0;padding:12px 16px;margin:6px 0 14px}
+.verdict.ok{border-color:var(--good)}.verdict.mid{border-color:var(--mid)}.verdict.bad{border-color:var(--bad)}
+.verdict strong{font-size:17px}
+.cmp{display:flex;flex-wrap:wrap;gap:8px 28px;margin:8px 0 0}
+.cmp div{display:flex;flex-direction:column}
+.cmp dt{font-size:12px;color:var(--ink2)}
+.cmp dd{margin:0;font:500 20px var(--mono);font-variant-numeric:tabular-nums}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 20px;margin:12px 0}
+.panels.one{grid-template-columns:minmax(0,560px)}
+figure{margin:0;min-width:0}
+figure h4{margin:0;font:600 14px var(--body)}
+figure .fs{margin:0 0 2px;font-size:12.5px;color:var(--ink2);font-family:var(--mono)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:11px var(--body);fill:var(--ink2)}
+svg .gl{stroke:var(--grid);stroke-width:1}
+svg .axl{stroke:var(--ink2);stroke-width:1}
+svg .bar{fill:var(--s1);stroke:var(--surface);stroke-width:1}
+svg .bar2{fill:var(--s2);stroke:var(--surface);stroke-width:1}
+svg .curve{fill:none;stroke:var(--s2);stroke-width:2;stroke-linejoin:round}
+svg .curve1{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round}
+svg .ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+svg .reftxt{fill:var(--ink);font-weight:500}
+svg .d1{fill:var(--s1);stroke:var(--surface);stroke-width:2}
+svg .d2{fill:var(--s2);stroke:var(--surface);stroke-width:2}
+svg .iv{stroke:var(--s1);stroke-width:1.4;stroke-linecap:round}
+svg .iv.miss{stroke:var(--s2);stroke-width:3}
+svg .vl{fill:var(--ink);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px}
+.legend i.sq{height:10px;width:10px;border-radius:2px}
+.reading{background:var(--wash);border-radius:8px;padding:12px 16px;max-width:72ch}
+.reading p{margin:0 0 6px}.reading p:last-child{margin:0}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--ink2)}
+table{border-collapse:collapse;margin-top:6px;font-size:13.5px}
+td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--rule)}
+td:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+code{font-family:var(--mono);font-size:.92em;background:var(--wash);padding:1px 5px;border-radius:4px}
+.num{flex-wrap:wrap}
+.scorri{overflow-x:auto}
+.dati td,.dati th{padding:6px 12px;border:1px solid var(--rule);text-align:center;font-size:15px}
+.dati td{font-family:var(--mono)}
+@media(max-width:360px){.dati th,.dati td{padding:6px 4px;font-size:12px}}
+.caselle{display:grid;gap:4px;margin:6px 0}
+.caselle div{display:flex;gap:4px}
+.caselle span{flex:0 1 44px;min-width:0;padding:6px 0;text-align:center;font:500 14px var(--mono);border-radius:5px;background:var(--wash);color:var(--ink2)}
+.caselle .si{background:var(--s1);color:#fff}
+figure{max-width:420px}
+.reading{margin-top:4px}
+a{color:var(--s1)}
+.serie{font:500 20px var(--mono);line-height:1.6}
+.caselle.parole div{flex-wrap:wrap}
+.caselle.parole span{flex:0 1 auto;padding:6px 10px}
+.dati.testo td{font-family:var(--body);text-align:left}
+.tolc{margin-top:16px;font-size:15px}.tolc summary{font-weight:600;color:var(--ink)}
+@media (max-width:640px){.topics{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:no-preference){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Logica numerica</h1>
+      <p class="sub">Serie di numeri, problemi, percentuali, tabelle e grafici. Rispondi senza calcolatrice, leggi il perché, poi rifai lo stesso esercizio con altri numeri.</p>
+    </div>
+    <div class="score" aria-live="polite">
+      <span><b id="sDone">0/24</b>fatti</span>
+      <span><b id="sOk">0</b>giusti</span>
+      <button class="linkbtn" id="reset" type="button">Azzera punteggio</button>
+      <span id="manda"></span>
+    </div>
+  </header>
+  <nav class="topics" id="topics" role="tablist" aria-label="Argomenti"></nav>
+  <div class="blurb" id="blurb"></div>
+  <div class="pills" id="pills" aria-label="Esercizi"></div>
+  <main class="card" id="card"></main>
+  <p style="margin:20px 0 0;font-size:15px">C'è anche la <a href="logica-verbale.html">palestra di logica verbale</a>. Per provare una simulazione con il timer apri il <a href="tolc-f.html">TOLC-F</a>, oppure torna alla <a href="index.html">pagina iniziale</a>.</p>
+  <details class="tolc"><summary>In quali TOLC serve?</summary><p><b>TOLC con una sezione di logica o ragionamento:</b> TOLC-F (6 quesiti in 8 minuti), TOLC-I (10 in 20), TOLC-E (13 in 30), TOLC-LP (10 in 30), TOLC-AV (8 in 16), TOLC-SU (10 in 20), TOLC-PSI (10 di ragionamento verbale in 25 minuti e 10 di ragionamento numerico in 20). TOLC-S e TOLC-SPS hanno 15 quesiti in 30 minuti che uniscono il ragionamento ad altro.</p><p><b>Il TOLC-B non ha una sezione di logica.</b></p><p>Pagina non ufficiale, non collegata al CISIA. Numeri e tempi sono quelli del 2026, letti sulle pagine CISIA di ogni TOLC: prima di iscriverti ricontrollali su <a href="https://www.cisiaonline.it" rel="noopener">cisiaonline.it</a>. Nel test le opzioni sono cinque; qui a volte scrivi tu il numero, a volte scegli tra meno risposte.</p></details>
+  <footer class="fonti" style="margin:20px 0 12px;font-size:13.5px;line-height:1.5">
+    <details><summary style="cursor:pointer;font-weight:600">Fonti e avvertenze</summary>
+    <p>Gli esercizi sono inventati da noi, non vengono da prove ufficiali. Argomenti e regole sono controllati su questi testi, consultabili gratis:</p>
+    <ul><li>CISIA, <a href="https://www.cisiaonline.it/sites/default/files/Sillabi/2026/Sillabo-TOLC-PSI-2026.pdf" rel="noopener">sillabo del TOLC-PSI 2026</a>, ragionamento numerico: progressioni di numeri, relazioni tra numeri, tabelle e grafici.</li><li>OpenStax, <a href="https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent" rel="noopener"><i>Prealgebra 2e</i>, percentuali</a> (CC BY 4.0).</li></ul><p>Nelle serie di numeri si può sempre inventare una regola complicata che dà un altro risultato: qui vale la più semplice.</p>
+    <p>Se trovi un errore, segnalacelo: lo correggiamo.</p></details>
+  </footer>
+</div>
+
+<script src="condividi.js"></script>
+<script>
+/* ---------- numeri ---------- */
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeRng(seme){const u=mulberry(seme);return{int:(a,b)=>a+Math.floor(u()*(b-a+1)),pick:v=>v[Math.floor(u()*v.length)],mix:v=>{v=v.slice();for(let i=v.length-1;i>0;i--){const j=Math.floor(u()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v}}}
+const somma=a=>a.reduce((s,v)=>s+v,0);
+const media=a=>somma(a)/a.length;
+const ordina=a=>a.slice().sort((x,y)=>x-y);
+const mediana=a=>{const s=ordina(a),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const varianza=a=>{const m=media(a);return somma(a.map(v=>(v-m)**2))/a.length};
+const mcd=(a,b)=>b?mcd(b,a%b):a;
+// numero in italiano, al massimo d decimali e senza zeri inutili
+const num=(x,d=2)=>String(+x.toFixed(d)).replace('.',',').replace('-','−').replace(/^(−?\d+)(\d{3})(?!\d)/,'$1\u00a0$2');
+const circa=x=>Math.abs(x*100-Math.round(x*100))<1e-7?'=':'≈';
+const fraz=(a,b)=>{const k=mcd(a,b);return`${a/k}/${b/k}`};
+const semplifica=(a,b)=>mcd(a,b)>1?` = ${fraz(a,b)}`:'';
+const lista=a=>a.map(v=>num(v)).join(', ');
+const segno=v=>(v>0?'+':'')+num(v);
+
+/* ---------- figure ---------- */
+function punti(dati,titolo,{med=false}={}){
+  const m=media(dati),md=mediana(dati),lo=Math.min(...dati),hi=Math.max(...dati),W=300,L=20,R=20,x=v=>L+(v-lo)/((hi-lo)||1)*(W-L-R);
+  const conta={};let alto=0;for(const v of dati){conta[v]=(conta[v]||0)+1;alto=Math.max(alto,conta[v])}
+  const base=26+alto*17,vis={};let s='';
+  for(const v of dati){vis[v]=(vis[v]||0)+1;s+=`<circle class="d1" cx="${x(v).toFixed(1)}" cy="${base-10-(vis[v]-1)*17}" r="7"/>`}
+  let ultima=-99;for(const v of Object.keys(conta).map(Number).sort((a,b)=>a-b)){const X=x(v),t=num(v);if(X-ultima<t.length*7+4)continue;ultima=X;s+=`<text x="${X.toFixed(1)}" y="${base+16}" text-anchor="middle">${t}</text>`}
+  s+=`<line class="axl" x1="${L-12}" x2="${W-R+12}" y1="${base}" y2="${base}"/>`;
+  s+=`<line x1="${x(m).toFixed(1)}" x2="${x(m).toFixed(1)}" y1="6" y2="${base}" stroke="var(--s2)" stroke-width="2.5"/>`;
+  if(med)s+=`<line x1="${x(md).toFixed(1)}" x2="${x(md).toFixed(1)}" y1="6" y2="${base}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  return`<figure><h4>${titolo}</h4><svg viewBox="0 0 ${W} ${base+22}" role="img" aria-label="Dati: ${lista(dati)}. Media ${num(m)}${med?', mediana '+num(md):''}.">${s}</svg><div class="legend"><span><i class="sq" style="background:var(--s1);border-radius:50%"></i>un dato</span><span><i style="background:var(--s2)"></i>media ${num(m)}</span>${med?`<span><i style="background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 8px)"></i>mediana ${num(md)}</span>`:''}</div></figure>`}
+function barre(nomi,valori,scelta,titolo){
+  const W=300,H=140,g=Math.max(...valori),l=(W-20)/nomi.length;
+  const s=nomi.map((n,i)=>{const h=valori[i]/g*(H-46),X=10+i*l+l*.17;return`<rect x="${X.toFixed(1)}" y="${(H-22-h).toFixed(1)}" width="${(l*.66).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="var(${i===scelta?'--s2':'--s1'})"/><text class="vl" x="${(X+l*.33).toFixed(1)}" y="${(H-27-h).toFixed(1)}" text-anchor="middle">${valori[i]}</text><text x="${(X+l*.33).toFixed(1)}" y="${H-6}" text-anchor="middle">${n}</text>`}).join('');
+  return`<figure><h4>${titolo}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${nomi.map((n,i)=>n+': '+valori[i]).join(', ')}">${s}<line class="axl" x1="6" x2="${W-6}" y1="${H-22}" y2="${H-22}"/></svg></figure>`}
+function caselle(righe,titolo,nota){ // righe di {t: testo, si: casella contata}
+  return`<figure><h4>${titolo}</h4><div class="caselle">${righe.map(r=>`<div>${r.map(c=>`<span class="${c.si?'si':''}">${c.t}</span>`).join('')}</div>`).join('')}</div>${nota?`<p class="fs">${nota}</p>`:''}</figure>`}
+const tabella=(a,b,x,y)=>`<div class="scorri"><table class="dati"><tbody><tr><th scope="row">${a}</th>${x.map(v=>`<td>${v}</td>`).join('')}</tr><tr><th scope="row">${b}</th>${y.map(v=>`<td>${v}</td>`).join('')}</tr></tbody></table></div>`;
+
+/* ---------- argomenti ---------- */
+const TOPICS=[
+ {id:'serie',name:'Serie di numeri',blurb:`<p>Cerca la <b>regola più semplice</b> che spiega tutti i numeri. Parti dalle differenze tra un numero e il successivo, poi prova i rapporti.</p><p>Se le differenze sembrano a caso, guarda un numero sì e uno no: potrebbero essere due serie intrecciate.</p>`},
+ {id:'problemi',name:'Problemi',blurb:`<p>Prima di fare conti, chiediti cosa succede a un numero quando l'altro cresce. Più persone fanno lo stesso lavoro in <b>meno</b> tempo; più persone mangiano <b>più</b> pasta.</p><p>Poi controlla la risposta rimettendola nel testo.</p>`},
+ {id:'perc',name:'Percentuali',blurb:`<p>Una percentuale è sempre la percentuale <b>di qualcosa</b>. La domanda da farsi è: di che cosa?</p><p>Togliere il 20% vuol dire tenere l'80%, cioè moltiplicare per 0,8. Aggiungere il 20% vuol dire moltiplicare per 1,2.</p>`},
+ {id:'tab',name:'Tabelle e grafici',blurb:`<p>Leggi prima i titoli e le unità, poi la domanda, e solo alla fine i numeri che servono davvero.</p><p>Attenzione alla differenza tra «il numero più grande» e «la percentuale più grande».</p>`}
+];
+const E=[];
+const ex=o=>E.push(o);
+const il=x=>(x===8||x===11||(x>=80&&x<90)?'l\'':'il ')+num(x)+'%'; // «il 70%» ma «l'80%»
+const serie=v=>`<p class="serie">${v.join(', ')}, <b>?</b></p>`;
+const DOPO='Quale numero viene dopo?';
+const passi=(v,f)=>v.slice(1).map((x,i)=>f(v[i],x)).join(', ');
+
+ex({id:'n-arit',topic:'serie',title:'Passo costante',gen(r){const d=r.int(3,9),a=r.int(2,15),v=[0,1,2,3,4].map(i=>a+d*i),x=a+5*d;
+  return{dati:{v},intro:serie(v),q:DOPO,actual:x,err:[[v[4]+1,'Non è solo il numero successivo: guarda di quanto cresce la serie ogni volta.'],[2*v[4]-v[2],'Hai fatto due passi invece di uno.']],
+   panels:[barre([1,2,3,4,5,6].map(i=>i+'°'),[...v,x],5,'La serie sale sempre della stessa quantità')],reading:`<p>Differenze: ${passi(v,(p,q)=>'+'+(q-p))}. Il passo è sempre +${d}, quindi ${v[4]} + ${d} = <b>${x}</b>.</p>`}}});
+ex({id:'n-geom',topic:'serie',title:'Cresce sempre più in fretta',gen(r){const k=r.pick([2,3]),a=k===3?r.int(2,4):r.int(3,7),v=[0,1,2,3].concat(k===2?[4]:[]).map(i=>a*k**i),n=v.length,x=v[n-1]*k;
+  return{dati:{v},intro:serie(v),q:DOPO,actual:x,err:[[2*v[n-1]-v[n-2],'Hai ripetuto l\'ultima differenza, ma le differenze non sono costanti: crescono anche loro.']],
+   panels:[barre([...v,x].map((_,i)=>i+1+'°'),[...v,x],n,`Ogni barra è ${k===2?'il doppio':'il triplo'} della precedente`)],reading:`<p>Le differenze (${passi(v,(p,q)=>'+'+(q-p))}) non sono costanti, i rapporti sì: ogni numero è il precedente × ${k}.</p><p>${v[n-1]} × ${k} = <b>${x}</b>.</p>`}}});
+ex({id:'n-diff',topic:'serie',title:'Anche il passo cambia',gen(r){const s=r.int(1,4),p=r.int(1,3),v=[r.int(1,9)];for(let i=0;i<4;i++)v.push(v[i]+s+p*i);const u=s+3*p,x=v[4]+u+p;
+  return{dati:{v},intro:serie(v),q:DOPO,actual:x,err:[[v[4]+u,`Hai ripetuto l'ultima differenza, +${u}. Ma anche le differenze crescono, di ${p} ogni volta.`]],
+   panels:[caselle([v.slice(1).map((q,i)=>({t:'+'+(q-v[i]),si:false})).concat({t:'+'+(u+p),si:true})],'Le differenze tra un numero e il successivo')],reading:`<p>Differenze: ${passi(v,(a,b)=>'+'+(b-a))}. Aumentano di ${p} ogni volta, quindi la prossima è +${u+p}.</p><p>${v[4]} + ${u+p} = <b>${x}</b>.</p>`}}});
+ex({id:'n-due',topic:'serie',title:'Due serie intrecciate',gen(r){let a,b,p,q;do{a=r.int(1,9);b=r.int(20,40);p=r.int(2,6);q=r.int(1,5)}while(p===q);
+  const v=[a,b,a+p,b-q,a+2*p,b-2*q,a+3*p],x=b-3*q;
+  return{dati:{v},intro:serie(v),q:DOPO,actual:x,err:[[a+4*p,'Questo è il prossimo numero dell\'altra serie. Ora tocca a quella che scende.'],[v[5],'Hai ripetuto l\'ultimo numero della serie che scende: deve scendere ancora.']],
+   panels:[caselle([v.concat(x).map((t,i)=>({t,si:i%2===1}))],'Una casella sì e una no','Colorata: la serie che scende. Grigia: quella che sale.')],reading:`<p>Prendi un numero sì e uno no. Posti dispari: ${v.filter((_,i)=>i%2===0).join(', ')} (+${p}). Posti pari: ${v.filter((_,i)=>i%2).join(', ')} (−${q}).</p><p>L'ottavo posto è pari: ${v[5]} − ${q} = <b>${x}</b>.</p>`}}});
+ex({id:'n-somma',topic:'serie',title:'Guarda i due prima',gen(r){let a,b;do{a=r.int(1,5);b=r.int(2,7)}while(a>=b||b===2*a);const v=[a,b];while(v.length<6)v.push(v[v.length-1]+v[v.length-2]);const x=v[5]+v[4];
+  return{dati:{v},intro:serie(v),q:DOPO,actual:x,err:[[2*v[5],'Non raddoppia: controlla con i primi numeri della serie.'],[2*v[5]-v[4],'Hai ripetuto l\'ultima differenza.']],
+   panels:[barre([...v,x].map((_,i)=>i+1+'°'),[...v,x],6,'Ogni barra è la somma delle due precedenti')],reading:`<p>Dal terzo in poi, ogni numero è la somma dei due precedenti: ${v[0]} + ${v[1]} = ${v[2]}, ${v[1]} + ${v[2]} = ${v[3]}, e così via.</p><p>${v[4]} + ${v[5]} = <b>${x}</b>.</p>`}}});
+ex({id:'n-altern',topic:'serie',title:'Due operazioni a turno',gen(r){let a,c;do{a=r.int(2,6);c=r.int(1,5)}while(a===c);const v=[a];for(let i=0;i<5;i++)v.push(i%2?v[i]+c:v[i]*2);const x=v[5]+c;
+  return{dati:{v},intro:serie(v),q:DOPO,actual:x,err:[[v[5]*2,'Il raddoppio era il passo appena fatto: ora tocca all\'altra operazione.']],
+   panels:[caselle([['×2','+'+c,'×2','+'+c,'×2'].map(t=>({t,si:false})).concat({t:'+'+c,si:true})],'I passi')],reading:`<p>I passi si alternano: × 2, + ${c}, × 2, + ${c}, × 2. Ora tocca a + ${c}.</p><p>${v[5]} + ${c} = <b>${x}</b>.</p>`}}});
+
+ex({id:'n-eta',topic:'problemi',title:'Il doppio degli anni',gen(r){let a,k,b;do{a=r.int(16,34);k=r.int(2,7);b=(a+k)/2-k}while(b!==Math.floor(b)||b<3||a%2);
+  return{dati:{a,k},intro:`<p>Oggi Ada ha <b>${a} anni</b>. Tra <b>${k} anni</b> avrà il doppio degli anni di Bruno.</p>`,q:'Quanti anni ha oggi Bruno?',unit:'anni',actual:b,
+   err:[[a/2,'Hai fatto la metà di oggi. Ma il doppio vale nel futuro, non adesso.'],[(a+k)/2,`Questa è l'età di Bruno tra ${k} anni: per tornare a oggi togli ${k}.`],[a/2-k,'Hai dimezzato prima di aggiungere gli anni: prima si va nel futuro, poi si dimezza.']],
+   panels:[],reading:`<p>Tra ${k} anni Ada ne avrà ${a} + ${k} = ${a+k}, e Bruno la metà: ${(a+k)/2}. Oggi Bruno ne ha ${(a+k)/2} − ${k} = <b>${b}</b>.</p><p>Controllo: tra ${k} anni ${b+k} × 2 = ${a+k}. Torna.</p>`}}});
+ex({id:'n-operai',topic:'problemi',title:'Più mani, meno tempo',gen(r){const [n,d,m]=r.pick([[6,10,4],[4,9,6],[3,8,4],[5,12,10],[8,6,12],[10,6,4],[6,8,16]]),x=n*d/m;
+  return{dati:{n,d,m},intro:`<p><b>${n} persone</b> imbiancano una scuola in <b>${d} giorni</b>. Lavorano tutte allo stesso ritmo.</p>`,q:`Quanti giorni servono a <b>${m} persone</b>?`,unit:'giorni',actual:x,
+   err:[[d*m/n,`Hai trattato giorni e persone come se crescessero insieme. Qui è il contrario: con ${m>n?'più':'meno'} persone serve ${m>n?'meno':'più'} tempo.`],[d-(m-n),'Hai aggiunto o tolto un giorno per ogni persona: il legame è di moltiplicazione, non di somma.']],
+   panels:[barre([`${n} persone`,`${m} persone`],[d,x],1,'Giorni di lavoro')],reading:`<p>Il lavoro totale è ${n} × ${d} = ${n*d} giornate di una persona. Divise tra ${m} persone: ${n*d} : ${m} = <b>${x} giorni</b>.</p>`}}});
+ex({id:'n-rubinetti',topic:'problemi',title:'Due rubinetti insieme',gen(r){const [a,b]=r.pick([[3,6],[4,12],[6,12],[10,15],[5,20],[12,24],[20,30]]),x=a*b/(a+b);
+  return{dati:{a,b},intro:`<p>Un rubinetto riempie una vasca in <b>${a} minuti</b>, un altro in <b>${b} minuti</b>.</p>`,q:'Aperti insieme, in quanti minuti la riempiono?',unit:'min',actual:x,
+   err:[[(a+b)/2,`La media non può andare: già da solo il primo ci mette ${a} minuti, insieme devono metterci meno.`],[a+b,'Insieme ci mettono meno tempo, non di più.'],[b-a,'La differenza dei tempi non ha un significato qui: vanno sommate le parti riempite in un minuto.']],
+   panels:[],reading:`<p>In un minuto il primo riempie 1/${a} di vasca, il secondo 1/${b}. Insieme 1/${a} + 1/${b} = ${a+b}/${a*b} = 1/${x}.</p><p>Quindi servono <b>${x} minuti</b>. Controllo rapido: è meno di ${a}, come deve essere.</p>`}}});
+ex({id:'n-strette',topic:'problemi',title:'Strette di mano',gen(r){const n=r.int(5,10),x=n*(n-1)/2;
+  return{dati:{n},intro:`<p>A una riunione ci sono <b>${n} persone</b>. Ognuna stringe la mano una volta a tutte le altre.</p>`,q:'Quante strette di mano ci sono in tutto?',actual:x,
+   err:[[n*(n-1),'Hai contato ogni stretta due volte: quella tra Ada e Bruno è la stessa di Bruno e Ada.'],[n*n,'Nessuno stringe la mano a sé stesso, e ogni stretta coinvolge due persone.'],[n-1,'Queste sono le strette di una persona sola.'],[n*n/2,'Hai contato anche chi stringe la mano a sé stesso.']],
+   panels:[],reading:`<p>Ognuna delle ${n} persone ne stringe ${n-1}: ${n} × ${n-1} = ${n*(n-1)}. Ma così ogni stretta è contata due volte, una per persona.</p><p>${n*(n-1)} : 2 = <b>${x}</b>.</p>`}}});
+ex({id:'n-alberi',topic:'problemi',title:'Alberi lungo il viale',gen(r){const p=r.pick([5,10,20]),k=r.int(5,12),L=p*k;
+  return{dati:{p,L},intro:`<p>Un viale dritto è lungo <b>${L} metri</b>. Su un lato si pianta un albero ogni <b>${p} metri</b>, compresi l'inizio e la fine.</p>`,q:'Quanti alberi servono?',actual:k+1,
+   err:[[k,`${k} sono gli spazi tra un albero e l'altro. Gli alberi sono uno in più.`],[k-1,'Così mancano gli alberi all\'inizio e alla fine.'],[2*(k+1),'Gli alberi vanno su un lato solo.']],
+   panels:[caselle([[...Array(4)].flatMap((_,i)=>i<3?[{t:'A',si:true},{t:p+' m',si:false}]:[{t:'A',si:true}])],'Un pezzo di viale','3 spazi, ma 4 alberi (A).')],reading:`<p>Gli spazi sono ${L} : ${p} = ${k}. Per chiudere ${k} spazi servono ${k} + 1 = <b>${k+1} alberi</b>.</p><p>Quando non sei sicuro, prova con numeri piccoli: 10 metri, uno ogni 10, sono 2 alberi.</p>`}}});
+ex({id:'n-ruote',topic:'problemi',title:'Biciclette e tricicli',gen(r){let b,t;do{b=r.int(3,12);t=r.int(2,9)}while(b===t);const T=b+t,R=2*b+3*t;
+  return{dati:{T,R},intro:`<p>In un cortile ci sono <b>${T} mezzi</b>, tra biciclette (2 ruote) e tricicli (3 ruote). In tutto le ruote sono <b>${R}</b>.</p>`,q:'Quanti sono i <b>tricicli</b>?',actual:t,
+   err:[[b,'Queste sono le biciclette.'],[R/3,'Così tutte le ruote sarebbero di tricicli.'],[T/2,'Il testo non dice che sono metà e metà.']],
+   panels:[barre(['biciclette','tricicli'],[b,t],1,'Come si dividono i mezzi')],reading:`<p>Fingi che siano tutte biciclette: ${T} × 2 = ${2*T} ruote. Ne mancano ${R} − ${2*T} = ${t}.</p><p>Ogni triciclo ha una ruota in più, quindi i tricicli sono <b>${t}</b>. Controllo: ${b} × 2 + ${t} × 3 = ${R}.</p>`}}});
+
+ex({id:'n-sconto',topic:'perc',title:'Lo sconto',gen(r){const p=r.pick([40,60,80,120,160]),q=r.pick([10,20,25,30]),s=p*q/100,x=p-s;
+  return{dati:{p,q},intro:`<p>Una giacca costa <b>${p} €</b> ed è scontata del <b>${q}%</b>.</p>`,q:'Quanto si paga?',unit:'€',actual:x,
+   err:[[s,`${num(s)} € è lo sconto: va tolto dal prezzo.`],[p-q,`Hai tolto ${q} euro invece del ${q} per cento.`],[p+s,'Hai aggiunto lo sconto invece di toglierlo.']],
+   panels:[barre(['sconto','si paga'],[s,x],1,`I ${p} € divisi in due parti`)],reading:`<p>Il ${q}% di ${p} è ${p} × ${q} : 100 = ${num(s)}. Si paga ${p} − ${num(s)} = <b>${num(x)} €</b>.</p><p>Più veloce: si paga ${il(100-q)}, cioè ${p} × ${num((100-q)/100)}.</p>`}}});
+ex({id:'n-prima',topic:'perc',title:'Quanto costava prima?',gen(r){let o,q,f;do{o=r.pick([40,50,60,80,120,200]);q=r.pick([10,20,25,50]);f=o*(100-q)/100}while(f!==Math.floor(f));
+  return{dati:{f,q},intro:`<p>Dopo uno sconto del <b>${q}%</b>, uno zaino costa <b>${f} €</b>.</p>`,q:'Quanto costava prima dello sconto?',unit:'€',actual:o,
+   err:[[f*(100+q)/100,`Hai aggiunto il ${q}% di ${f}. Ma lo sconto era il ${q}% del prezzo di prima, che è più alto.`],[f+q,`Hai aggiunto ${q} euro invece di ragionare in percentuale.`],[f*(100-q)/100,'Hai fatto un altro sconto: qui bisogna tornare indietro.']],
+   panels:[barre(['prima','adesso'],[o,f],0,'I due prezzi')],reading:`<p>${f} € è ${il(100-q)} del prezzo di prima. Quindi il prezzo era ${f} : ${num((100-q)/100)} = <b>${o} €</b>.</p><p>Controllo: il ${q}% di ${o} è ${num(o*q/100)}, e ${o} − ${num(o*q/100)} = ${f}.</p>`}}});
+ex({id:'n-sugiu',topic:'perc',title:'Su e poi giù',gen(r){const p=r.pick([100,200,300,400]),q=r.pick([10,20,30,50]),a=p*(100+q)/100,x=a*(100-q)/100;
+  return{dati:{p,q},intro:`<p>Un telefono costa <b>${p} €</b>. Il prezzo sale del <b>${q}%</b> e poi scende del <b>${q}%</b>.</p>`,q:'Quanto costa alla fine?',unit:'€',actual:x,
+   err:[[p,`Sembra che si annullino, ma la seconda percentuale si calcola su ${num(a)} €, non su ${p} €.`],[a,'Questo è il prezzo dopo il solo aumento.'],[p*(100-q)/100,'Hai fatto solo la discesa.']],
+   panels:[barre(['inizio','dopo +'+q+'%','dopo −'+q+'%'],[p,a,x],2,'Il prezzo passo per passo')],reading:`<p>Prima sale: ${p} × ${num(1+q/100)} = ${num(a)}. Poi scende: ${num(a)} × ${num(1-q/100)} = <b>${num(x)} €</b>.</p><p>Si perde sempre qualcosa, perché la discesa si calcola su un numero più grande.</p>`}}});
+ex({id:'n-quota',topic:'perc',title:'Che percentuale è?',gen(r){let w,a,x;do{w=r.pick([20,25,40,50,80]);a=r.int(3,w-3);x=a*100/w}while(x!==Math.floor(x)||x===50);
+  return{dati:{w,a},intro:`<p>In un corso di <b>${w} studenti</b>, <b>${a}</b> hanno superato il test.</p>`,q:'Che percentuale l\'ha superato?',unit:'%',actual:x,
+   err:[[100-x,'Questa è la percentuale di chi non l\'ha superato.'],[a,`${a} è il numero di studenti: sarebbe anche la percentuale solo se fossero 100 in tutto.`],[a/w,'Manca il passaggio a percentuale: moltiplica per 100.'],[w*100/a,'Hai diviso al contrario: il totale va sotto.']],
+   panels:[barre(['superato','non superato'],[a,w-a],0,'Gli studenti')],reading:`<p>${a} : ${w} = ${num(a/w)}, cioè <b>${x}%</b>.</p><p>A mente: porta il totale a 100. ${100%w===0?`${w} × ${100/w} = 100, e ${a} × ${100/w} = ${x}.`:`Il 10% di ${w} è ${w/10}; ${a} contiene ${num(a/(w/10))} volte ${w/10}, quindi ${x}%.`}</p>`}}});
+ex({id:'n-ricetta',topic:'perc',title:'La ricetta',gen(r){const [n,m]=r.pick([[4,6],[4,10],[6,9],[2,5],[8,6],[10,4]]),u=r.pick([40,50,60,80]),g=u*n,x=u*m;
+  return{dati:{n,m,g},intro:`<p>Per <b>${n} persone</b> servono <b>${g} grammi</b> di pasta.</p>`,q:`Quanti grammi servono per <b>${m} persone</b>?`,unit:'g',actual:x,
+   err:[[g*n/m,`Con ${m>n?'più':'meno'} persone serve ${m>n?'più':'meno'} pasta, non il contrario.`],[g+(m-n),'Hai aggiunto o tolto le persone ai grammi: prima serve sapere quanti grammi vanno a testa.'],[u,'Questa è la quantità per una persona sola.']],
+   panels:[barre([`${n} persone`,`${m} persone`],[g,x],1,'Grammi di pasta')],reading:`<p>Per una persona: ${g} : ${n} = ${u} g. Per ${m} persone: ${u} × ${m} = <b>${x} g</b>.</p>`}}});
+ex({id:'n-aumento',topic:'perc',title:'Di quanto è cresciuto?',gen(r){const a=r.pick([20,40,50,80,200]),q=r.pick([10,20,25,40,50,100]);const b=a*(100+q)/100;
+  return{dati:{a,b},intro:`<p>Gli iscritti a un corso passano da <b>${a}</b> a <b>${b}</b>.</p>`,q:'Di quale percentuale sono aumentati?',unit:'%',actual:q,
+   err:[[(b-a)/b*100,'Hai diviso per il numero finale. L\'aumento si confronta con il punto di partenza.'],[b-a,`${b-a} sono le persone in più, non la percentuale.`],[b/a*100,`Il numero nuovo è il ${num(b/a*100)}% del vecchio: l'aumento è solo la parte oltre il 100%.`]],
+   panels:[barre(['prima','dopo'],[a,b],1,'Iscritti')],reading:`<p>Aumento: ${b} − ${a} = ${b-a}. Rispetto a prima: ${b-a} : ${a} = ${num((b-a)/a)}, cioè <b>${q}%</b>.</p>`}}});
+
+const griglia=(testa,righe)=>`<div class="scorri"><table class="dati"><tbody><tr>${testa.map(t=>`<th scope="col">${t}</th>`).join('')}</tr>${righe.map(([a,...b])=>`<tr><th scope="row">${a}</th>${b.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ex({id:'n-manca',topic:'tab',title:'La casella che manca',gen(r){let a,b;do{a=[r.int(5,20),r.int(5,20),r.int(5,20)];b=[r.int(5,20),r.int(5,20),r.int(5,20)]}while(new Set([...a,...b]).size<6);
+  const A=somma(a),B=somma(b),x=b[1];
+  return{dati:{a,b0:b[0],b2:b[2],T:A+B},intro:`<p>Libri presi in biblioteca:</p>${griglia(['','Sabato','Domenica'],[['Gialli',a[0],b[0]],['Storia',a[1],'<b>?</b>'],['Fumetti',a[2],b[2]]])}<p>In tutto, nei due giorni: <b>${A+B} libri</b>.</p>`,q:'Quanti libri di storia sono stati presi domenica?',actual:x,
+   err:[[B,`${B} è il totale di domenica: vanno tolti gialli e fumetti.`],[B-b[0],'Mancano da togliere i fumetti.'],[B-b[2],'Mancano da togliere i gialli.'],[a[1],'Questi sono i libri di storia di sabato.']],
+   panels:[barre(['gialli','storia','fumetti'],b,1,'I libri di domenica')],reading:`<p>Sabato: ${a.join(' + ')} = ${A}. Quindi domenica: ${A+B} − ${A} = ${B}.</p><p>Togli i libri che conosci: ${B} − ${b[0]} − ${b[2]} = <b>${x}</b>.</p>`}}});
+ex({id:'n-tasso',topic:'tab',title:'Numero o percentuale?',gen(r){let I,P,T,m,k;do{I=[0,1,2,3].map(()=>r.pick([20,40,50,80,100,120,200]));T=[0,1,2,3].map(()=>r.pick([30,40,45,50,55,60,65,70,75,80]));P=I.map((n,i)=>n*T[i]/100);m=T.indexOf(Math.max(...T));k=P.indexOf(Math.max(...P))}while(new Set(I).size<4||new Set(T).size<4||P.some(p=>p!==Math.floor(p))||m===k||new Set(P).size<4);
+  const L='ABCD';
+  return{dati:{I,P},intro:`<p>Iscritti e promossi di quattro corsi:</p>${griglia(['Corso','Iscritti','Promossi'],I.map((n,i)=>[L[i],n,P[i]]))}`,q:'Quale corso ha la <b>percentuale</b> di promossi più alta?',choices:I.map((_,i)=>'Corso '+L[i]),right:m+1,
+   why:I.map((n,i)=>i===m?'':(i===k?`Ha il numero di promossi più alto, ma su ${n} iscritti: `:'')+`${P[i]} su ${n} è ${il(T[i])}.`),
+   panels:[barre(I.map((_,i)=>'corso '+L[i]),T,m,'Percentuale di promossi')],reading:`<p>Dividi i promossi per gli iscritti: ${I.map((n,i)=>`${L[i]} ${P[i]}/${n} = ${T[i]}%`).join(', ')}.</p><p>Vince il <b>corso ${L[m]}</b>, anche se il corso ${L[k]} ha più promossi in assoluto.</p>`}}});
+ex({id:'n-salto',topic:'tab',title:'Il salto più grande',gen(r){const G=['lun','mar','mer','gio','ven'];let v,d,m;do{v=G.map(()=>r.int(2,20));d=v.slice(1).map((x,i)=>x-v[i]);m=d.indexOf(Math.max(...d))}while(d[m]<3||d.filter(x=>x===d[m]).length>1||v[m+1]===Math.max(...v)||new Set(v).size<5||Math.max(...d.map(x=>-x))<=d[m]);
+  return{dati:{v},intro:barre(G,v,-1,'Visitatori di una mostra'),q:'Tra quali due giorni c\'è l\'<b>aumento</b> più grande?',choices:d.map((_,i)=>`Tra ${G[i]} e ${G[i+1]}`),right:m+1,
+   why:d.map((x,i)=>i===m?'':x<0?`Qui c'è un calo, di ${-x}${-x===Math.max(...d.map(y=>-y))?': è la variazione più grande, ma non è un aumento':''}.`:x===0?'Qui non cambia niente.':`Qui l'aumento è ${x}, ma altrove è ${d[m]}.`),
+   panels:[caselle([d.map((x,i)=>({t:segno(x),si:i===m}))],'Le variazioni da un giorno all\'altro')],reading:`<p>Variazioni: ${d.map((x,i)=>`${G[i]}-${G[i+1]} ${segno(x)}`).join(', ')}. L'aumento più grande è <b>${segno(d[m])}</b>, tra ${G[m]} e ${G[m+1]}.</p><p>Il giorno con la barra più alta non è per forza quello dopo il salto più grande.</p>`}}});
+ex({id:'n-mediagraf',topic:'tab',title:'La media letta dal grafico',gen(r){const G=['gen','feb','mar','apr'];let v;do v=G.map(()=>r.int(2,20));while(somma(v)%4||new Set(v).size<4||(Math.max(...v)+Math.min(...v))/2===somma(v)/4);const S=somma(v);
+  return{dati:{v},intro:barre(G,v,-1,'Giorni di pioggia'),q:'Quanti giorni di pioggia ci sono stati in media al mese?',actual:S/4,
+   err:[[S,'Questo è il totale: manca la divisione per 4 mesi.'],[(Math.max(...v)+Math.min(...v))/2,'Hai usato solo il mese più piovoso e il meno piovoso.'],[mediana(v),'Questa è la mediana, non la media.']],
+   panels:[],reading:`<p>${v.join(' + ')} = ${S}. I mesi sono 4: ${S} : 4 = <b>${S/4}</b>.</p>`}}});
+ex({id:'n-tariffe',topic:'tab',title:'Quale abbonamento conviene?',gen(r){const [F,c,d]=r.pick([[12,1,3],[20,1,2],[15,2,5],[24,1,4],[10,1,2],[30,2,5],[18,3,5]]),x=F/(d-c);
+  return{dati:{F,c,d},intro:`<p>Due modi di pagare la piscina:</p>${griglia(['','Fisso','A ingresso'],[['Con tessera',F+' €',c+' €'],['Senza tessera','0 €',d+' €']])}`,q:'Con quanti ingressi si spende <b>la stessa cifra</b>?',actual:x,
+   err:[[F/d,`Così pagheresti la tessera, ma ti sei dimenticato che anche con la tessera ogni ingresso costa ${c} €.`],[F/c,'Hai diviso per il prezzo con la tessera. Conta quanto si risparmia a ogni ingresso.'],[F/(c+d),'I due prezzi vanno sottratti, non sommati: conta la differenza a ogni ingresso.']],
+   panels:[barre(['con tessera','senza tessera'],[F+c*(x+3),d*(x+3)],0,`Spesa in euro con ${x+3} ingressi`)],reading:`<p>Con la tessera ogni ingresso fa risparmiare ${d} − ${c} = ${d-c} €. Per recuperare ${F} € servono ${F} : ${d-c} = <b>${x} ingressi</b>.</p><p>Controllo: ${F} + ${x} × ${c} = ${F+x*c} € e ${x} × ${d} = ${x*d} €. Con più ingressi conviene la tessera.</p>`}}});
+ex({id:'n-torta',topic:'tab',title:'La fetta che manca',gen(r){let p,m,N,x;do{p=[r.pick([10,15,20,25,30]),r.pick([10,15,20,25,30,35]),r.pick([5,10,15,20])];m=100-somma(p);N=r.pick([80,120,200,300,400]);x=N*m/100}while(m<15||m>50||new Set([...p,m]).size<4||x!==Math.floor(x)||m===x);
+  return{dati:{p,N},intro:`<p>Come arrivano a scuola <b>${N} studenti</b>:</p>${griglia(['Mezzo','Percentuale'],[['Autobus',p[0]+'%'],['A piedi',p[1]+'%'],['Bici',p[2]+'%'],['Auto','<b>?</b>']])}`,q:'Quanti studenti arrivano in <b>auto</b>?',unit:'studenti',actual:x,
+   err:[[m,`${m} è la percentuale: ora va calcolata sui ${N} studenti.`],[N-somma(p),'Hai tolto delle percentuali da un numero di persone.'],[N*somma(p)/100,'Questi sono tutti gli altri.']],
+   panels:[barre(['autobus','a piedi','bici','auto'],[...p,m],3,'Percentuali')],reading:`<p>Le percentuali devono fare 100: 100 − ${p.join(' − ')} = ${m}%. Il ${m}% di ${N} è ${N} × ${m} : 100 = <b>${x} studenti</b>.</p>`}}});
+
+/* ---------- stato e interfaccia ---------- */
+const KEY='palestra-logica-numerica-v1';
+const FISSI=[]; // esercizi senza altre versioni
+let state={topic:'serie',exp:'n-arit',res:{}},G=null;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.res)state.res=s.res}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({res:state.res}))}catch(e){}}
+const $=id=>document.getElementById(id);
+const cur=()=>E.find(e=>e.id===state.exp);
+const SYM={ok:['●','ok','giusto'],bad:['✕','bad','sbagliato'],no:['○','no','da fare']};
+// La prima volta i dati sono uguali per tutti, poi cambiano con «altri numeri».
+const seme=id=>{let h=7;for(const c of id)h=Math.imul(h,31)+c.charCodeAt(0)|0;return h};
+const crea=(e,nuovo)=>e.gen(makeRng(nuovo?Math.random()*2**32|0:seme(e.id)));
+
+// Legge "0,25", "1/4", "25%" e "1 450". Restituisce NaN se non è un numero.
+function leggi(t,prob){
+  t=t.trim().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–]/g,'-');
+  let perc=false;if(prob&&t.endsWith('%')){perc=true;t=t.slice(0,-1)}
+  const p=t.split('/');if(p.length>2||p.some(x=>!/^-?(\d+\.?\d*|\.\d+)$/.test(x)))return NaN;
+  const v=p.length===2?+p[0]/+p[1]:+p[0];return isFinite(v)?(perc?v/100:v):NaN}
+// Vale l'arrotondamento a due decimali e anche il troncamento (0,66 per 2/3).
+const uguale=(v,a)=>Math.abs(v-a)<=0.005+1e-9||Math.abs(v-Math.trunc(a*100+Math.sign(a)*1e-7)/100)<1e-9;
+function giudica(g,v){
+  if(g.choices)return{ok:v===g.right,perche:v===g.right?'':g.why[v-1]};
+  if(uguale(v,g.actual))return{ok:true,perche:''};
+  const e=g.err.find(([x])=>uguale(v,x));return{ok:false,perche:e?e[1]:''}}
+
+function renderTop(){
+  const done=E.filter(e=>state.res[e.id]).length,ok=E.filter(e=>state.res[e.id]==='ok').length;
+  $('sDone').textContent=done+'/'+E.length;$('sOk').textContent=ok;
+  $('manda').innerHTML=done&&window.bottoneManda?bottoneManda(`Esercizi giusti nella palestra di logica numerica di Studia con Gigi: ${ok} su ${done}. Tu quanti ne fai?`,'logica-numerica.html','linkbtn'):'';
+  $('topics').innerHTML=TOPICS.map(t=>{const es=E.filter(e=>e.topic===t.id),d=es.filter(e=>state.res[e.id]).length;
+    return`<button type="button" role="tab" class="topic" data-t="${t.id}" aria-selected="${t.id===state.topic}"><strong>${t.name}</strong><small>${d}/${es.length} fatti</small></button>`}).join('');
+  $('blurb').innerHTML=TOPICS.find(t=>t.id===state.topic).blurb;
+  $('pills').innerHTML=E.filter(e=>e.topic===state.topic).map(e=>{const s=SYM[state.res[e.id]||'no'];
+    return`<button type="button" class="pill" data-e="${e.id}" aria-current="${e.id===state.exp}"><span class="dot ${s[1]}" aria-hidden="true">${s[0]}</span>${e.title}<span style="position:absolute;left:-9999px">${s[2]}</span></button>`}).join('')}
+function renderCard(nuovo){
+  const e=cur();G=crea(e,nuovo);
+  const input=G.choices?`<div class="choices" role="radiogroup" aria-label="La tua risposta">`+G.choices.map((c,i)=>`<label class="choice"><input type="radio" name="pred" value="${i+1}"> ${c}</label>`).join('')+`</div>`
+    :`<div class="num"><label for="pred" class="unit">La tua risposta</label><input id="pred" type="text" ${e.prob||e.id==='s-campo'?'':'inputmode="decimal" '}autocomplete="off">${G.unit?`<span class="unit">${G.unit}</span>`:''}</div>`;
+  $('card').innerHTML=`<h2>${e.title}</h2>
+  <div class="step"><i>1</i><div><h3>Dati</h3>${G.intro}</div></div>
+  <div class="step"><i>2</i><div><h3>Rispondi</h3><p class="ask">${G.q}</p><div class="form">${input}<button class="primary" id="go" type="button" disabled>Controlla</button></div>${G.hint?`<p class="hint">${G.hint}</p>`:''}</div></div>
+  <div id="out" aria-live="polite"></div>`;
+  const go=$('go');
+  $('card').querySelectorAll('input').forEach(i=>{i.addEventListener('input',()=>{go.disabled=risposta()===null});i.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!go.disabled)controlla()})});
+  go.addEventListener('click',controlla)}
+function risposta(){
+  if(G.choices){const c=document.querySelector('input[name=pred]:checked');return c?+c.value:null}
+  let t=$('pred').value.trim();if(G.unit&&t.endsWith(G.unit))t=t.slice(0,-G.unit.length); // «35%» e «12 €» valgono come 35 e 12
+  const v=leggi(t,cur().prob);return isNaN(v)?null:v}
+function controlla(){
+  const e=cur(),v=risposta();if(v===null)return;
+  const r=giudica(G,v),s=SYM[r.ok?'ok':'bad'];
+  state.res[e.id]=r.ok?'ok':'bad';save();renderTop();
+  const tua=G.choices?G.choices[v-1]:$('pred').value.trim().replace(/[<>&]/g,''),giusta=G.choices?G.choices[G.right-1]:G.shown||num(G.actual)+(G.unit?' '+G.unit:'');
+  const stile=G.choices?' style="font-size:15px"':'';
+  const fuori=e.prob&&!r.ok&&(v>1||v<0)&&!r.perche?'Una probabilità sta sempre tra 0 e 1 (cioè tra 0% e 100%).':'';
+  $('out').innerHTML=`<div class="step"><i>3</i><div><h3>Soluzione</h3>
+   <div class="verdict ${s[1]}"><strong><span aria-hidden="true">${s[0]}</span> ${r.ok?'Giusto.':'Non è questo.'}</strong>${r.perche||fuori?`<p style="margin:6px 0 0">${r.perche||fuori}</p>`:''}
+   <dl class="cmp"><div><dt>La tua risposta</dt><dd${stile}>${tua}</dd></div>${r.ok&&G.choices?'':`<div><dt>Risposta giusta</dt><dd${stile}>${giusta}</dd></div>`}</dl></div>
+   <div class="reading">${G.reading}</div>
+   <div class="panels ${G.panels.length===1?'one':''}">${G.panels.join('')}</div>
+   <div class="actions">${FISSI.includes(e.id)?'':`<button class="ghost" id="again" type="button">Rifallo con altri numeri</button>`}<button class="primary" id="next" type="button">Prossimo esercizio</button></div></div></div>`;
+  const a=$('again');if(a)a.addEventListener('click',()=>{renderCard(true);$('card').scrollIntoView({block:'start'})});
+  $('next').addEventListener('click',()=>{const n=E[(E.indexOf(e)+1)%E.length];state.topic=n.topic;state.exp=n.id;renderTop();renderCard();window.scrollTo({top:0})});
+  $('out').scrollIntoView({block:'nearest'})}
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-t]'),p=ev.target.closest('[data-e]');
+  if(t){state.topic=t.dataset.t;state.exp=E.find(e=>e.topic===state.topic).id;renderTop();renderCard()}
+  else if(p){state.exp=p.dataset.e;renderTop();renderCard()}});
+let rt=null;$('reset').addEventListener('click',()=>{if(rt){clearTimeout(rt);rt=null;state.res={};save();renderTop();renderCard();$('reset').textContent='Azzera punteggio'}else{$('reset').textContent='Conferma azzeramento';rt=setTimeout(()=>{rt=null;$('reset').textContent='Azzera punteggio'},3500)}});
+renderTop();renderCard();
+</script>
+</body>
+</html>

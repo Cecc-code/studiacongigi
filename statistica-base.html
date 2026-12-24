@@ -127,6 +127,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--wash);padding:1px 
 .scorri{overflow-x:auto}
 .dati td,.dati th{padding:6px 12px;border:1px solid var(--rule);text-align:center;font-size:15px}
 .dati td{font-family:var(--mono)}
+@media(max-width:360px){.dati th,.dati td{padding:6px 4px;font-size:12px}}
 .caselle{display:grid;gap:4px;margin:6px 0}
 .caselle div{display:flex;gap:4px}
 .caselle span{flex:0 1 44px;min-width:0;padding:6px 0;text-align:center;font:500 14px var(--mono);border-radius:5px;background:var(--wash);color:var(--ink2)}
@@ -404,7 +405,8 @@ function renderCard(nuovo){
   go.addEventListener('click',controlla)}
 function risposta(){
   if(G.choices){const c=document.querySelector('input[name=pred]:checked');return c?+c.value:null}
-  const v=leggi($('pred').value,cur().prob);return isNaN(v)?null:v}
+  let t=$('pred').value.trim();if(G.unit&&t.endsWith(G.unit))t=t.slice(0,-G.unit.length); // «35%» e «12 €» valgono come 35 e 12
+  const v=leggi(t,cur().prob);return isNaN(v)?null:v}
 function controlla(){
   const e=cur(),v=risposta();if(v===null)return;
   const r=giudica(G,v),s=SYM[r.ok?'ok':'bad'];

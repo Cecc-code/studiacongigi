@@ -452,7 +452,9 @@ function disegnaDentro() {
     `<li><div class="su"><span class="nome">${m.nome}</span><span class="etich${m.id === REGALO || m.link ? " dono" : ""}">${m.id === REGALO ? "In regalo" : m.link ? "Gratis" : "In arrivo"}</span></div>` +
     `<span class="conta">${m.conta}</span><span class="tenue">${m.temi}</span>` +
     (m.link ? `<a href="${m.link}">Apri la palestra di ${m.nome.toLowerCase()}</a>` : "") + `</li>`).join("") +
-    `<li><div class="su"><span class="nome">Statistica di base</span><span class="etich dono">Gratis</span></div><span class="conta">24 esercizi, con numeri sempre nuovi</span><span class="tenue">Media, mediana, moda, deviazione standard, probabilità. Per le superiori e per ripassare.</span><a href="statistica-base.html">Apri la palestra di statistica di base</a></li>`;
+    `<li><div class="su"><span class="nome">Statistica di base</span><span class="etich dono">Gratis</span></div><span class="conta">24 esercizi, con numeri sempre nuovi</span><span class="tenue">Media, mediana, moda, deviazione standard, probabilità. Per le superiori e per ripassare.</span><a href="statistica-base.html">Apri la palestra di statistica di base</a></li>` +
+    `<li><div class="su"><span class="nome">Logica numerica</span><span class="etich dono">Gratis</span></div><span class="conta">24 esercizi, con numeri sempre nuovi</span><span class="tenue">Serie di numeri, problemi, percentuali, tabelle e grafici. Per i TOLC con la logica (il TOLC-B non ce l'ha).</span><a href="logica-numerica.html">Apri la palestra di logica numerica</a></li>` +
+    `<li><div class="su"><span class="nome">Logica verbale</span><span class="etich dono">Gratis</span></div><span class="conta">24 esercizi, in più versioni</span><span class="tenue">Se… allora, negazioni, necessario e sufficiente, deduzioni. Per i TOLC con la logica (il TOLC-B non ce l'ha).</span><a href="logica-verbale.html">Apri la palestra di logica verbale</a></li>`;
 }
 
 function disegna() { disegnaMaterie(); disegnaCarta(); }
