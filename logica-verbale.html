@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logica verbale: se allora, negazioni e deduzioni per i TOLC</title>
+<meta name="description" content="Se… allora, negazioni, condizioni necessarie e sufficienti, deduzioni: 24 esercizi gratis di logica verbale con la spiegazione degli errori. Senza registrarti.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studia con Gigi">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Logica verbale: 24 esercizi gratis">
+<meta property="og:description" content="Se… allora, negazioni, condizioni necessarie e sufficienti, deduzioni: 24 esercizi gratis di logica verbale con la spiegazione degli errori. Senza registrarti.">
+<meta property="og:url" content="https://cecc-code.github.io/studiacongigi/logica-verbale.html">
+<meta property="og:image" content="https://cecc-code.github.io/studiacongigi/anteprime/logica-verbale.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gigi e il titolo: Logica verbale: 24 esercizi gratis">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: colonna unica, schede a tre passi (dati, risposta, soluzione) sotto una barra di argomenti. */
+:root{
+  --page:#f3f5f8; --surface:#ffffff; --ink:#14181f; --ink2:#5a6472; --rule:#e2e6eb; --grid:#e8ebf0;
+  --s1:#257de0; --s2:#f47230; --good:#008a17; --mid:#b87400; --bad:#dc3c3d; --wash:#eef2f7;
+  --display:'Source Serif 4',Georgia,serif; --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#0b0d10; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --rule:#2c2f33; --grid:#2d3034;
+    --s1:#338ced; --s2:#e76624; --good:#0aac23; --mid:#fbb315; --bad:#eb6263; --wash:#222428; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0b0d10; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --rule:#2c2f33; --grid:#2d3034;
+  --s1:#338ced; --s2:#e76624; --good:#0aac23; --mid:#fbb315; --bad:#eb6263; --wash:#222428; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 56px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+h1{font:600 clamp(26px,4vw,34px)/1.1 var(--display);margin:0 0 4px;text-wrap:balance}
+.sub{margin:0;color:var(--ink2);max-width:46ch}
+.score{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:14px;color:var(--ink2)}
+.score b{font:500 22px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.score span{display:flex;flex-direction:column;line-height:1.2}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.linkbtn{background:none;border:0;color:var(--ink2);text-decoration:underline;font-size:13px;padding:4px}
+#manda .linkbtn{padding:10px 4px;color:var(--ink);font-weight:600}
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.topic{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:2px;min-width:0}
+.topic strong{font-weight:600;font-size:15px}
+.topic small{color:var(--ink2);font:400 12px var(--mono)}
+.topic[aria-selected="true"]{border-color:var(--s1);box-shadow:inset 0 -3px 0 var(--s1)}
+.blurb{background:var(--wash);border-radius:8px;padding:12px 16px;margin:0 0 12px;font-size:15px;color:var(--ink)}
+.blurb p{margin:0 0 6px}.blurb p:last-child{margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:6px 12px 6px 10px;font-size:14px;color:var(--ink);display:flex;gap:8px;align-items:center}
+.pill[aria-current="true"]{border-color:var(--s1);background:var(--wash)}
+.dot{font:500 13px var(--mono);width:14px;text-align:center}
+.dot.ok{color:var(--good)}.dot.mid{color:var(--mid)}.dot.bad{color:var(--bad)}.dot.no{color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:22px clamp(16px,3vw,28px)}
+.card h2{font:600 clamp(21px,3vw,26px)/1.2 var(--display);margin:0 0 14px;text-wrap:balance}
+.step{display:flex;gap:12px;margin-top:18px}
+.step>i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);font:500 12px/24px var(--mono);text-align:center;font-style:normal;margin-top:1px}
+.step>div{flex:1;min-width:0}
+.step h3{margin:0 0 6px;font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.step p{margin:0 0 8px;max-width:68ch}
+.ask{font-weight:500}
+.form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.num{display:flex;align-items:center;gap:8px}
+input[type=text]{font:500 18px var(--mono);width:9em;padding:8px 10px;border:1px solid var(--ink2);border-radius:8px;background:var(--surface);color:var(--ink)}
+.unit{color:var(--ink2);font-size:14px}
+.choices{display:flex;flex-direction:column;gap:6px;width:100%}
+.choice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer}
+.choice:has(input:checked){border-color:var(--s1);background:var(--wash)}
+.primary{background:var(--s1);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--ink2);border-radius:8px;padding:9px 16px;font-weight:500}
+.hint{font-size:13px;color:var(--ink2);margin-top:6px}
+.prev{font-size:13px;color:var(--ink2);margin:8px 0 0}
+.verdict{border-left:5px solid var(--ink2);background:var(--wash);border-radius:0 8px 8px 0;padding:12px 16px;margin:6px 0 14px}
+.verdict.ok{border-color:var(--good)}.verdict.mid{border-color:var(--mid)}.verdict.bad{border-color:var(--bad)}
+.verdict strong{font-size:17px}
+.cmp{display:flex;flex-wrap:wrap;gap:8px 28px;margin:8px 0 0}
+.cmp div{display:flex;flex-direction:column}
+.cmp dt{font-size:12px;color:var(--ink2)}
+.cmp dd{margin:0;font:500 20px var(--mono);font-variant-numeric:tabular-nums}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 20px;margin:12px 0}
+.panels.one{grid-template-columns:minmax(0,560px)}
+figure{margin:0;min-width:0}
+figure h4{margin:0;font:600 14px var(--body)}
+figure .fs{margin:0 0 2px;font-size:12.5px;color:var(--ink2);font-family:var(--mono)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:11px var(--body);fill:var(--ink2)}
+svg .gl{stroke:var(--grid);stroke-width:1}
+svg .axl{stroke:var(--ink2);stroke-width:1}
+svg .bar{fill:var(--s1);stroke:var(--surface);stroke-width:1}
+svg .bar2{fill:var(--s2);stroke:var(--surface);stroke-width:1}
+svg .curve{fill:none;stroke:var(--s2);stroke-width:2;stroke-linejoin:round}
+svg .curve1{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round}
+svg .ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+svg .reftxt{fill:var(--ink);font-weight:500}
+svg .d1{fill:var(--s1);stroke:var(--surface);stroke-width:2}
+svg .d2{fill:var(--s2);stroke:var(--surface);stroke-width:2}
+svg .iv{stroke:var(--s1);stroke-width:1.4;stroke-linecap:round}
+svg .iv.miss{stroke:var(--s2);stroke-width:3}
+svg .vl{fill:var(--ink);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px}
+.legend i.sq{height:10px;width:10px;border-radius:2px}
+.reading{background:var(--wash);border-radius:8px;padding:12px 16px;max-width:72ch}
+.reading p{margin:0 0 6px}.reading p:last-child{margin:0}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--ink2)}
+table{border-collapse:collapse;margin-top:6px;font-size:13.5px}
+td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--rule)}
+td:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+code{font-family:var(--mono);font-size:.92em;background:var(--wash);padding:1px 5px;border-radius:4px}
+.num{flex-wrap:wrap}
+.scorri{overflow-x:auto}
+.dati td,.dati th{padding:6px 12px;border:1px solid var(--rule);text-align:center;font-size:15px}
+.dati td{font-family:var(--mono)}
+@media(max-width:360px){.dati th,.dati td{padding:6px 4px;font-size:12px}}
+.caselle{display:grid;gap:4px;margin:6px 0}
+.caselle div{display:flex;gap:4px}
+.caselle span{flex:0 1 44px;min-width:0;padding:6px 0;text-align:center;font:500 14px var(--mono);border-radius:5px;background:var(--wash);color:var(--ink2)}
+.caselle .si{background:var(--s1);color:#fff}
+figure{max-width:420px}
+.reading{margin-top:4px}
+a{color:var(--s1)}
+.serie{font:500 20px var(--mono);line-height:1.6}
+.caselle.parole div{flex-wrap:wrap}
+.caselle.parole span{flex:0 1 auto;padding:6px 10px}
+.dati.testo td{font-family:var(--body);text-align:left}
+.tolc{margin-top:16px;font-size:15px}.tolc summary{font-weight:600;color:var(--ink)}
+@media (max-width:640px){.topics{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:no-preference){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Logica verbale</h1>
+      <p class="sub">Se… allora, tutti e nessuno, necessario e sufficiente, deduzioni. Rispondi, leggi il perché, poi rifai lo stesso esercizio con altre frasi.</p>
+    </div>
+    <div class="score" aria-live="polite">
+      <span><b id="sDone">0/24</b>fatti</span>
+      <span><b id="sOk">0</b>giusti</span>
+      <button class="linkbtn" id="reset" type="button">Azzera punteggio</button>
+      <span id="manda"></span>
+    </div>
+  </header>
+  <nav class="topics" id="topics" role="tablist" aria-label="Argomenti"></nav>
+  <div class="blurb" id="blurb"></div>
+  <div class="pills" id="pills" aria-label="Esercizi"></div>
+  <main class="card" id="card"></main>
+  <p style="margin:20px 0 0;font-size:15px">C'è anche la <a href="logica-numerica.html">palestra di logica numerica</a>. Per provare una simulazione con il timer apri il <a href="tolc-f.html">TOLC-F</a>, oppure torna alla <a href="index.html">pagina iniziale</a>.</p>
+  <details class="tolc"><summary>In quali TOLC serve?</summary><p><b>TOLC con una sezione di logica o ragionamento:</b> TOLC-F (6 quesiti in 8 minuti), TOLC-I (10 in 20), TOLC-E (13 in 30), TOLC-LP (10 in 30), TOLC-AV (8 in 16), TOLC-SU (10 in 20), TOLC-PSI (10 di ragionamento verbale in 25 minuti e 10 di ragionamento numerico in 20). TOLC-S e TOLC-SPS hanno 15 quesiti in 30 minuti che uniscono il ragionamento ad altro.</p><p><b>Il TOLC-B non ha una sezione di logica.</b></p><p>Pagina non ufficiale, non collegata al CISIA. Numeri e tempi sono quelli del 2026, letti sulle pagine CISIA di ogni TOLC: prima di iscriverti ricontrollali su <a href="https://www.cisiaonline.it" rel="noopener">cisiaonline.it</a>. Nel test le opzioni sono cinque; qui a volte scrivi tu il numero, a volte scegli tra meno risposte.</p></details>
+  <footer class="fonti" style="margin:20px 0 12px;font-size:13.5px;line-height:1.5">
+    <details><summary style="cursor:pointer;font-weight:600">Fonti e avvertenze</summary>
+    <p>Gli esercizi sono inventati da noi, non vengono da prove ufficiali. Argomenti e regole sono controllati su questi testi, consultabili gratis:</p>
+    <ul><li>CISIA, <a href="https://www.cisiaonline.it/sites/default/files/Sillabi/2026/Sillabo-TOLC-PSI-2026.pdf" rel="noopener">sillabo del TOLC-PSI 2026</a>, ragionamento verbale.</li><li>OpenStax, <i>Contemporary Mathematics</i> (CC BY 4.0): <a href="https://openstax.org/books/contemporary-mathematics/pages/2-1-statements-and-quantifiers" rel="noopener">negare «tutti» e «nessuno»</a>, <a href="https://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements" rel="noopener">frasi equivalenti</a>.</li><li>OpenStax, <i>Introduction to Philosophy</i> (CC BY 4.0): <a href="https://openstax.org/books/introduction-philosophy/pages/5-2-logical-statements" rel="noopener">condizioni necessarie e sufficienti</a>.</li><li>Stanford Encyclopedia of Philosophy, <a href="https://plato.stanford.edu/entries/necessary-sufficient/" rel="noopener">«solo se»</a>. Qui usiamo la lettura standard della logica.</li></ul>
+    <p>Se trovi un errore, segnalacelo: lo correggiamo.</p></details>
+  </footer>
+</div>
+
+<script src="condividi.js"></script>
+<script>
+/* ---------- numeri ---------- */
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeRng(seme){const u=mulberry(seme);return{int:(a,b)=>a+Math.floor(u()*(b-a+1)),pick:v=>v[Math.floor(u()*v.length)],mix:v=>{v=v.slice();for(let i=v.length-1;i>0;i--){const j=Math.floor(u()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v}}}
+const somma=a=>a.reduce((s,v)=>s+v,0);
+const media=a=>somma(a)/a.length;
+const ordina=a=>a.slice().sort((x,y)=>x-y);
+const mediana=a=>{const s=ordina(a),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const varianza=a=>{const m=media(a);return somma(a.map(v=>(v-m)**2))/a.length};
+const mcd=(a,b)=>b?mcd(b,a%b):a;
+// numero in italiano, al massimo d decimali e senza zeri inutili
+const num=(x,d=2)=>String(+x.toFixed(d)).replace('.',',').replace('-','−').replace(/^(−?\d+)(\d{3})(?!\d)/,'$1\u00a0$2');
+const circa=x=>Math.abs(x*100-Math.round(x*100))<1e-7?'=':'≈';
+const fraz=(a,b)=>{const k=mcd(a,b);return`${a/k}/${b/k}`};
+const semplifica=(a,b)=>mcd(a,b)>1?` = ${fraz(a,b)}`:'';
+const lista=a=>a.map(v=>num(v)).join(', ');
+const segno=v=>(v>0?'+':'')+num(v);
+
+/* ---------- figure ---------- */
+function punti(dati,titolo,{med=false}={}){
+  const m=media(dati),md=mediana(dati),lo=Math.min(...dati),hi=Math.max(...dati),W=300,L=20,R=20,x=v=>L+(v-lo)/((hi-lo)||1)*(W-L-R);
+  const conta={};let alto=0;for(const v of dati){conta[v]=(conta[v]||0)+1;alto=Math.max(alto,conta[v])}
+  const base=26+alto*17,vis={};let s='';
+  for(const v of dati){vis[v]=(vis[v]||0)+1;s+=`<circle class="d1" cx="${x(v).toFixed(1)}" cy="${base-10-(vis[v]-1)*17}" r="7"/>`}
+  let ultima=-99;for(const v of Object.keys(conta).map(Number).sort((a,b)=>a-b)){const X=x(v),t=num(v);if(X-ultima<t.length*7+4)continue;ultima=X;s+=`<text x="${X.toFixed(1)}" y="${base+16}" text-anchor="middle">${t}</text>`}
+  s+=`<line class="axl" x1="${L-12}" x2="${W-R+12}" y1="${base}" y2="${base}"/>`;
+  s+=`<line x1="${x(m).toFixed(1)}" x2="${x(m).toFixed(1)}" y1="6" y2="${base}" stroke="var(--s2)" stroke-width="2.5"/>`;
+  if(med)s+=`<line x1="${x(md).toFixed(1)}" x2="${x(md).toFixed(1)}" y1="6" y2="${base}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  return`<figure><h4>${titolo}</h4><svg viewBox="0 0 ${W} ${base+22}" role="img" aria-label="Dati: ${lista(dati)}. Media ${num(m)}${med?', mediana '+num(md):''}.">${s}</svg><div class="legend"><span><i class="sq" style="background:var(--s1);border-radius:50%"></i>un dato</span><span><i style="background:var(--s2)"></i>media ${num(m)}</span>${med?`<span><i style="background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 8px)"></i>mediana ${num(md)}</span>`:''}</div></figure>`}
+function barre(nomi,valori,scelta,titolo){
+  const W=300,H=140,g=Math.max(...valori),l=(W-20)/nomi.length;
+  const s=nomi.map((n,i)=>{const h=valori[i]/g*(H-46),X=10+i*l+l*.17;return`<rect x="${X.toFixed(1)}" y="${(H-22-h).toFixed(1)}" width="${(l*.66).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="var(${i===scelta?'--s2':'--s1'})"/><text class="vl" x="${(X+l*.33).toFixed(1)}" y="${(H-27-h).toFixed(1)}" text-anchor="middle">${valori[i]}</text><text x="${(X+l*.33).toFixed(1)}" y="${H-6}" text-anchor="middle">${n}</text>`}).join('');
+  return`<figure><h4>${titolo}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${nomi.map((n,i)=>n+': '+valori[i]).join(', ')}">${s}<line class="axl" x1="6" x2="${W-6}" y1="${H-22}" y2="${H-22}"/></svg></figure>`}
+function caselle(righe,titolo,nota){ // righe di {t: testo, si: casella contata}
+  return`<figure><h4>${titolo}</h4><div class="caselle">${righe.map(r=>`<div>${r.map(c=>`<span class="${c.si?'si':''}">${c.t}</span>`).join('')}</div>`).join('')}</div>${nota?`<p class="fs">${nota}</p>`:''}</figure>`}
+const tabella=(a,b,x,y)=>`<div class="scorri"><table class="dati"><tbody><tr><th scope="row">${a}</th>${x.map(v=>`<td>${v}</td>`).join('')}</tr><tr><th scope="row">${b}</th>${y.map(v=>`<td>${v}</td>`).join('')}</tr></tbody></table></div>`;
+
+/* ---------- argomenti ---------- */
+const TOPICS=[
+ {id:'se',name:'Se… allora',blurb:`<p>«Se P, allora Q» promette una cosa sola: <b>quando c'è P, c'è anche Q</b>. Non dice niente su cosa succede quando P non c'è.</p><p>Si può girare solo in un modo: «se <b>non</b> Q, allora <b>non</b> P». Dice esattamente la stessa cosa.</p>`},
+ {id:'tutti',name:'Tutti, nessuno, qualche',blurb:`<p>In logica «qualche» e «alcuni» vogliono dire <b>almeno uno</b>, e non escludono che siano tutti.</p><p>Negare una frase vuol dire trovare quella che è vera <b>ogni volta che la prima è falsa</b>. Per smentire «tutti» basta un'eccezione.</p>`},
+ {id:'cond',name:'Necessario o sufficiente',blurb:`<p><b>Sufficiente</b>: se c'è, basta. <b>Necessaria</b>: se manca, non se ne fa niente.</p><p>Per decidere cerca due controesempi: un caso con la condizione ma senza il risultato (allora non basta) e uno con il risultato ma senza la condizione (allora non è necessaria).</p>`},
+ {id:'ded',name:'Deduzioni',blurb:`<p>Usa <b>solo quello che dice il testo</b>, anche se la vita reale suggerisce altro. Parti dall'indizio che lascia meno possibilità e scrivi uno schema.</p><p>A volte la risposta giusta è «non si può sapere».</p>`}
+];
+const E=[];
+const ex=o=>E.push(o);
+// Mescola le opzioni. La prima è quella giusta; le altre sono [testo, perché è sbagliata]. ord serve ai controlli.
+function scelte(r,giusta,altre){const v=[[giusta,''],...altre],ord=r.mix(v.map((_,i)=>i));return{choices:ord.map(i=>v[i][0]),why:ord.map(i=>v[i][1]),right:ord.indexOf(0)+1,ord}}
+const Su=t=>t[0].toUpperCase()+t.slice(1);
+const casi=(a,b,ok,titolo)=>`<figure><h4>${titolo||'I casi possibili'}</h4><div class="scorri"><table class="dati testo"><tbody>${a.map((x,i)=>`<tr><td>${Su(x)}, ${b[i]}</td><td>${ok[i]?'può succedere':'<b>vietato</b>'}</td></tr>`).join('')}</tbody></table></div></figure>`;
+const fila=(v,k,titolo,nota)=>caselle([v.map((t,i)=>({t,si:i===k}))],titolo,nota).replace('class="caselle"','class="caselle parole"');
+
+const SE=[
+ {p:'c\'è vento',np:'non c\'è vento',q:'la bandiera si muove',nq:'la bandiera sta ferma'},
+ {p:'il forno è acceso',np:'il forno è spento',q:'la spia è rossa',nq:'la spia non è rossa'},
+ {p:'il negozio è chiuso',np:'il negozio è aperto',q:'la saracinesca è abbassata',nq:'la saracinesca è alzata'},
+ {p:'la password è sbagliata',np:'la password è giusta',q:'compare un avviso',nq:'non compare nessun avviso'}];
+ex({id:'v-gira',topic:'se',title:'Girare la frase',gen(r){const {p,np,q,nq}=r.pick(SE);
+  return{...scelte(r,`Se ${nq}, ${np}`,[[`Se ${q}, ${p}`,'Hai solo scambiato le due parti. La frase non dice che quella sia l\'unica causa.'],[`Se ${np}, ${nq}`,'La frase non dice niente su cosa succede in questo caso.'],[`Se ${p}, ${nq}`,'Questa contraddice la frase.']]),
+   intro:`<p>Questa frase è vera: <b>«Se ${p}, ${q}.»</b></p>`,q:'Quale altra frase è vera di sicuro?',
+   panels:[casi([p,p,np,np],[q,nq,q,nq],[1,0,1,1])],reading:`<p>L'unico caso vietato è «${p}» insieme a «${nq}». Quindi, se ${nq}, <b>${np}</b>: altrimenti saremmo nel caso vietato.</p><p>Per girare un «se… allora» si scambiano le due parti <b>e</b> si negano entrambe.</p>`}}});
+ex({id:'v-effetto',topic:'se',title:'Vedo l\'effetto, conosco la causa?',gen(r){const {p,np,q}=r.pick(SE);
+  return{...scelte(r,'Niente di sicuro: sono possibili tutti e due i casi',[[`${Su(p)}`,'Potrebbe esserci un altro motivo: la frase non dice che questo è l\'unico.'],[`${Su(np)}`,'La frase non lo esclude: anzi, in quel caso succederebbe proprio questo.'],['La frase è falsa','Niente la contraddice: il caso vietato è un altro.']]),
+   intro:`<p>Questa frase è vera: <b>«Se ${p}, ${q}.»</b></p><p>Adesso <b>${q}</b>.</p>`,q:'Cosa puoi concludere?',
+   panels:[casi([p,np],[q,q],[1,1],'I casi con quello che vedi')],reading:`<p>La regola va da «${p}» a «${q}», non al contrario. Vedere la seconda parte non dimostra la prima.</p><p>È uno degli errori più comuni, e ha un nome: affermare il conseguente.</p>`}}});
+ex({id:'v-solose',topic:'se',title:'Solo se',gen(r){const s=r.pick([
+   {f:'Gigi esce solo se ha finito i compiti',a:'Se Gigi esce, ha finito i compiti',b:'Se Gigi ha finito i compiti, esce',c:'Se Gigi non esce, non ha finito i compiti',d:'A volte Gigi esce senza aver finito i compiti',e:['Gigi esce','Gigi esce','Gigi non esce','Gigi non esce'],h:['ha finito','non ha finito','ha finito','non ha finito']},
+   {f:'La cassaforte si apre solo se il codice è giusto',a:'Se la cassaforte si apre, il codice è giusto',b:'Se il codice è giusto, la cassaforte si apre',c:'Se la cassaforte non si apre, il codice è sbagliato',d:'A volte la cassaforte si apre con il codice sbagliato',e:['Si apre','Si apre','Non si apre','Non si apre'],h:['codice giusto','codice sbagliato','codice giusto','codice sbagliato']},
+   {f:'Ada va al mare solo se c\'è il sole',a:'Se Ada va al mare, c\'è il sole',b:'Se c\'è il sole, Ada va al mare',c:'Se Ada non va al mare, non c\'è il sole',d:'A volte Ada va al mare senza sole',e:['Va al mare','Va al mare','Non va al mare','Non va al mare'],h:['c\'è il sole','non c\'è il sole','c\'è il sole','non c\'è il sole']}]);
+  return{...scelte(r,s.a,[[s.b,'«Solo se» non promette che succeda: dice che senza quella condizione non succede.'],[s.c,'Potrebbe non succedere per un altro motivo, anche se la condizione c\'è.'],[s.d,'È proprio quello che «solo se» esclude.']]),
+   intro:`<p>Questa frase è vera: <b>«${s.f}.»</b></p>`,q:'Quale frase dice la stessa cosa?',
+   panels:[casi(s.e,s.h,[1,0,1,1])],reading:`<p>«P solo se Q» vuol dire che P senza Q non può succedere. Quindi, se vedi P, c'è anche Q: <b>${s.a[0].toLowerCase()+s.a.slice(1)}</b>.</p><p>Attenzione alla direzione: «P solo se Q» è «se P, allora Q», non il contrario.</p>`}}});
+ex({id:'v-promessa',topic:'se',title:'Promessa non mantenuta',gen(r){const s=r.pick([
+   {f:'Se vinci la partita, ti offro un gelato',a:'Vinci e non ti offro il gelato',b:'Non vinci e ti offro il gelato',c:'Non vinci e non ti offro il gelato',d:'Vinci e ti offro il gelato'},
+   {f:'Se arrivi in ritardo, lavi i piatti',a:'Arrivi in ritardo e non lavi i piatti',b:'Arrivi puntuale e lavi i piatti',c:'Arrivi puntuale e non lavi i piatti',d:'Arrivi in ritardo e lavi i piatti'},
+   {f:'Se il treno è in ritardo di un\'ora, il biglietto viene rimborsato',a:'Il treno ritarda di un\'ora e il biglietto non viene rimborsato',b:'Il treno è puntuale e il biglietto viene rimborsato',c:'Il treno è puntuale e il biglietto non viene rimborsato',d:'Il treno ritarda di un\'ora e il biglietto viene rimborsato'}]);
+  return{...scelte(r,s.a,[[s.b,'La frase non dice cosa succede in questo caso, quindi non viene smentita.'],[s.c,'La prima parte non si è verificata: la frase resta vera.'],[s.d,'Qui la frase è rispettata in pieno.']]),
+   intro:`<p>Qualcuno dice: <b>«${s.f}.»</b></p>`,q:'In quale caso la frase è <b>falsa</b>?',
+   panels:[casi([s.d,s.a,s.b,s.c].map(t=>t.split(' e ')[0]),[s.d,s.a,s.b,s.c].map(t=>t.split(' e ').slice(1).join(' e ')),[1,0,1,1],'Quando la frase regge')],reading:`<p>Un «se… allora» è falso in un caso solo: la prima parte è vera e la seconda è falsa.</p><p>Quando la prima parte non succede, la frase non ha promesso niente.</p>`}}});
+ex({id:'v-catena',topic:'se',title:'Una frase tira l\'altra',gen(r){const s=r.pick([
+   {a:'Se Ada vince la gara, festeggia',b:'Se festeggia, va a letto tardi',f:'Ada non è andata a letto tardi',ok:'Ada non ha festeggiato e non ha vinto',w1:'Ada non ha festeggiato, ma può aver vinto',w2:'Ada ha vinto, ma non ha festeggiato',v:['vince','festeggia','va a letto tardi']},
+   {a:'Se manca la corrente, il congelatore si spegne',b:'Se il congelatore si spegne, il gelato si scioglie',f:'il gelato non si è sciolto',ok:'Il congelatore non si è spento e la corrente non è mancata',w1:'Il congelatore non si è spento, ma la corrente può essere mancata',w2:'La corrente è mancata, ma il congelatore non si è spento',v:['manca la corrente','congelatore spento','gelato sciolto']},
+   {a:'Se nevica, la strada chiude',b:'Se la strada chiude, il pullman non parte',f:'il pullman è partito',ok:'La strada non ha chiuso e non ha nevicato',w1:'La strada non ha chiuso, ma può aver nevicato',w2:'Ha nevicato, ma la strada non ha chiuso',v:['nevica','strada chiusa','pullman fermo']}]);
+  return{...scelte(r,s.ok,[[s.w1,'Hai fatto solo il primo passo indietro. La prima frase permette di farne un altro.'],[s.w2,'Questo contraddice la prima frase.'],['Niente di sicuro','Si può risalire la catena all\'indietro, un anello alla volta.']]),
+   intro:`<p>Queste due frasi sono vere: <b>«${s.a}.»</b> <b>«${s.b}.»</b></p><p>Oggi: <b>${s.f}</b>.</p>`,q:'Cosa è sicuro?',
+   panels:[fila([s.v[0],'→',s.v[1],'→',s.v[2]],-1,'La catena','Se manca l\'ultimo anello, mancano anche quelli prima.')],reading:`<p>Si risale all'indietro: manca l'ultimo anello, quindi manca quello in mezzo, quindi manca anche il primo.</p><p><b>${s.ok}</b>.</p>`}}});
+ex({id:'v-carte',topic:'se',title:'Quali carte giri?',gen(r){const p=2*r.int(1,4),d=2*r.int(1,4)+1;
+  return{dati:{p,d},...scelte(r,`Il cerchio e il ${d}`,[[`Il cerchio e il ${p}`,`Il ${p} non può smentire la regola: anche con un quadrato dietro andrebbe bene.`],['Solo il cerchio',`Manca una carta: se dietro il ${d} ci fosse un cerchio, la regola sarebbe falsa.`],['Tutte e quattro',`Due sono inutili: il quadrato e il ${p} vanno bene qualunque cosa abbiano dietro.`]]),
+   intro:`<p>Quattro carte hanno una figura (cerchio o quadrato) da un lato e un numero dall'altro. Vedi: <b>cerchio, quadrato, ${p}, ${d}</b>.</p><p>Regola da controllare: <b>«Se da un lato c'è un cerchio, dall'altro c'è un numero pari.»</b></p>`,q:'Quali carte devi girare per forza?',
+   panels:[fila(['●','■',p,d],-1,'Le quattro carte')],reading:`<p>La regola è falsa solo se una carta ha un cerchio e un numero dispari. Possono nasconderlo solo due carte: il <b>cerchio</b> (dietro potrebbe esserci un dispari) e il <b>${d}</b> (dietro potrebbe esserci un cerchio).</p><p>È una versione del test di Wason, un classico degli studi sul ragionamento.</p>`}}});
+
+const gruppo=(si,no,titolo)=>caselle([[...Array(si).fill({t:'sì',si:true}),...Array(no).fill({t:'no',si:false})]],titolo);
+ex({id:'v-nontutti',topic:'tutti',title:'Smentire «tutti»',gen(r){const s=r.pick([
+   {f:'Tutti gli studenti hanno consegnato il compito',a:'Almeno uno studente non ha consegnato il compito',b:'Nessuno studente ha consegnato il compito',c:'Almeno uno studente ha consegnato il compito',d:'La maggior parte degli studenti non ha consegnato il compito'},
+   {f:'Tutte le finestre sono chiuse',a:'Almeno una finestra non è chiusa',b:'Nessuna finestra è chiusa',c:'Almeno una finestra è chiusa',d:'La maggior parte delle finestre non è chiusa'},
+   {f:'Tutti i treni sono in orario',a:'Almeno un treno non è in orario',b:'Nessun treno è in orario',c:'Almeno un treno è in orario',d:'La maggior parte dei treni non è in orario'}]);
+  return{...scelte(r,s.a,[[s.b,'È troppo: per smentire «tutti» basta un\'eccezione, non serve che siano tutti contrari.'],[s.c,'Può essere vera insieme alla frase di partenza, quindi non la nega.'],[s.d,'Basta una sola eccezione, non serve la maggioranza.']]),
+   intro:`<p><b>«${s.f}.»</b></p>`,q:'Qual è la negazione di questa frase?',
+   panels:[gruppo(5,1,'Qui «tutti» è già falso: basta un no')],reading:`<p>«Tutti» diventa falso appena c'è un'eccezione. Quindi la negazione è: <b>${s.a[0].toLowerCase()+s.a.slice(1)}</b>.</p>`}}});
+ex({id:'v-nonnessuno',topic:'tutti',title:'Smentire «nessuno»',gen(r){const s=r.pick([
+   {f:'Nessun biglietto è vincente',a:'Almeno un biglietto è vincente',b:'Tutti i biglietti sono vincenti',c:'Almeno un biglietto non è vincente',d:'Un solo biglietto è vincente'},
+   {f:'Nessun autobus è in ritardo',a:'Almeno un autobus è in ritardo',b:'Tutti gli autobus sono in ritardo',c:'Almeno un autobus non è in ritardo',d:'Un solo autobus è in ritardo'},
+   {f:'Nessuna sedia è libera',a:'Almeno una sedia è libera',b:'Tutte le sedie sono libere',c:'Almeno una sedia non è libera',d:'Una sola sedia è libera'}]);
+  return{...scelte(r,s.a,[[s.b,'È troppo: per smentire «nessuno» basta un caso solo.'],[s.c,'Va d\'accordo con la frase di partenza, quindi non la nega.'],[s.d,'Anche due o dieci la smentirebbero: la negazione deve comprendere tutti questi casi.']]),
+   intro:`<p><b>«${s.f}.»</b></p>`,q:'Qual è la negazione di questa frase?',
+   panels:[gruppo(1,5,'Qui «nessuno» è già falso: basta un sì')],reading:`<p>«Nessuno» diventa falso con un caso, con due, con tutti. Quindi la negazione è: <b>${s.a[0].toLowerCase()+s.a.slice(1)}</b>.</p>`}}});
+ex({id:'v-almeno',topic:'tutti',title:'Il contrario di «almeno»',gen(r){const n=r.int(3,6);const [s,t,u]=r.pick([['finestre sono aperte','finestre sono chiuse','finestra è aperta'],['studenti hanno preso 10','studenti non hanno preso 10','studente ha preso 10'],['autobus sono in ritardo','autobus sono puntuali','autobus è in ritardo']]);
+  const nes=u.startsWith('finestra')?'Nessuna ':u.startsWith('studente')?'Nessuno ':'Nessun ';
+  return{dati:{n},...scelte(r,`Al massimo ${n-1} ${s}`,[[`Al massimo ${n} ${s}`,`Con ${n} esatti sarebbero vere tutte e due le frasi: una negazione non può farlo.`],[`${nes}${u}`,`È troppo: basta scendere sotto ${n}.`],[`Almeno ${n} ${t}`,'Possono essere vere insieme, quindi non è la negazione.']]),
+   intro:`<p><b>«Almeno ${n} ${s}.»</b></p>`,q:'Qual è la negazione di questa frase?',
+   panels:[caselle([Array.from({length:n+3},(_,i)=>({t:i,si:i<n}))],'Quanti possono essere',`Colorati: i numeri che smentiscono «almeno ${n}».`)],reading:`<p>«Almeno ${n}» vuol dire ${n}, ${n+1}, ${n+2} e così via. È falsa quando sono ${n-1} o meno: <b>al massimo ${n-1}</b>.</p>`}}});
+ex({id:'v-nessunpasso',topic:'tutti',title:'Due frasi, una conclusione',gen(r){const s=r.pick([
+   {f:'Tutti i musicisti della banda leggono le note. Nessun ballerino legge le note.',a:'Nessun musicista della banda è un ballerino',b:'Chi non è un ballerino è un musicista della banda',c:'Chi legge le note è un musicista della banda',d:'Qualche musicista della banda è un ballerino'},
+   {f:'Tutti i libri dello scaffale blu sono romanzi. Nessun romanzo è illustrato.',a:'Nessun libro dello scaffale blu è illustrato',b:'Ogni libro non illustrato è nello scaffale blu',c:'Tutti i romanzi sono nello scaffale blu',d:'Qualche libro dello scaffale blu è illustrato'},
+   {f:'Tutti i treni regionali fermano a Borgo. Nessun treno che ferma a Borgo ha il ristorante.',a:'Nessun treno regionale ha il ristorante',b:'Ogni treno senza ristorante è regionale',c:'Tutti i treni che fermano a Borgo sono regionali',d:'Qualche treno regionale ha il ristorante'}]);
+  return{...scelte(r,s.a,[[s.b,'Potrebbero essercene altri che non sono né l\'uno né l\'altro: il testo non ne parla.'],[s.c,'Hai girato la prima frase. «Tutti gli A sono B» non vuol dire «tutti i B sono A».'],[s.d,'Le due frasi insieme lo escludono.']]),
+   intro:`<p>Queste frasi sono vere: <b>«${s.f}»</b></p>`,q:'Quale conclusione è sicura?',
+   panels:[],reading:`<p>La prima frase mette tutto il primo gruppo dentro il secondo. La seconda dice che dal secondo gruppo è escluso il terzo. Quindi il primo e il terzo non hanno niente in comune: <b>${s.a[0].toLowerCase()+s.a.slice(1)}</b>.</p>`}}});
+ex({id:'v-incerto',topic:'tutti',title:'Sembra ovvio, ma…',gen(r){const s=r.pick([
+   {f:'Tutti i tennisti del gruppo sono mancini. Alcuni mancini del gruppo portano gli occhiali.',a:'Non si può sapere se qualche tennista porta gli occhiali',b:'Qualche tennista porta gli occhiali',c:'Nessun tennista porta gli occhiali',d:'Tutti quelli che portano gli occhiali sono mancini',g:'I mancini con gli occhiali potrebbero essere tennisti oppure no'},
+   {f:'Tutte le torte del banco sono dolci al cioccolato. Alcuni dolci al cioccolato del banco contengono nocciole.',a:'Non si può sapere se qualche torta contiene nocciole',b:'Qualche torta contiene nocciole',c:'Nessuna torta contiene nocciole',d:'Tutti i dolci con le nocciole sono al cioccolato',g:'I dolci con le nocciole potrebbero essere torte oppure no, per esempio biscotti'}]);
+  return{...scelte(r,s.a,[[s.b,'È possibile, ma non è sicuro: «alcuni» potrebbero essere tutti fuori dal primo gruppo.'],[s.c,'Il testo non lo esclude.'],[s.d,'Il testo parla solo di alcuni: potrebbero essercene altri.']]),
+   intro:`<p>Queste frasi sono vere: <b>«${s.f}»</b></p>`,q:'Quale affermazione è corretta?',
+   panels:[],reading:`<p>${s.g}: tutte e due le situazioni rispettano il testo. Quindi <b>non si può sapere</b>.</p><p>Il metodo: prova a disegnare un caso in cui la conclusione è vera e uno in cui è falsa. Se ci riesci, non è una conclusione sicura.</p>`}}});
+ex({id:'v-alcuni',topic:'tutti',title:'Alcuni che sono tutti',gen(r){const s=r.pick([
+   {f:'Alcuni studenti del corso sono volontari. Tutti i volontari hanno la maglietta verde.',a:'Alcuni studenti del corso hanno la maglietta verde',b:'Tutti gli studenti del corso hanno la maglietta verde',c:'Tutti quelli che hanno la maglietta verde sono volontari',d:'Nessuno studente del corso ha la maglietta verde'},
+   {f:'Alcune app del telefono sono giochi. Tutti i giochi chiedono un aggiornamento.',a:'Alcune app del telefono chiedono un aggiornamento',b:'Tutte le app del telefono chiedono un aggiornamento',c:'Tutto ciò che chiede un aggiornamento è un gioco',d:'Nessuna app del telefono chiede un aggiornamento'}]);
+  return{...scelte(r,s.a,[[s.b,'Il testo parla solo di alcuni: sugli altri non dice niente.'],[s.c,'Hai girato la seconda frase: potrebbero essercene altri.'],[s.d,'Le due frasi insieme dicono il contrario.']]),
+   intro:`<p>Queste frasi sono vere: <b>«${s.f}»</b></p>`,q:'Quale conclusione è sicura?',
+   panels:[],reading:`<p>Quelli di cui parla la prima frase stanno nel secondo gruppo, e tutto il secondo gruppo ha la caratteristica della seconda frase. Quindi ce l'hanno anche loro: <b>${s.a[0].toLowerCase()+s.a.slice(1)}</b>.</p>`}}});
+
+const COND=['Sufficiente ma non necessaria','Necessaria ma non sufficiente','Necessaria e sufficiente','Né necessaria né sufficiente'];
+const cond=(k,perche)=>({choices:COND,right:k+1,why:COND.map((_,i)=>i===k?'':perche[i])});
+const DIV=[[10,5],[6,3],[9,3],[8,4],[20,10],[12,6]];
+ex({id:'v-basta',topic:'cond',title:'Basta, ma non serve per forza',gen(r){const [a,b]=r.pick(DIV);
+  return{dati:{a,b},...cond(0,[,`È il contrario: ${b} è divisibile per ${b} ma non per ${a}, quindi non è necessaria.`,`Non è necessaria: ${b} è divisibile per ${b} ma non per ${a}.`,`Basta: ogni multiplo di ${a} è anche multiplo di ${b}.`]),
+   intro:`<p>Prendi un numero intero positivo.</p>`,q:`Essere divisibile per <b>${a}</b> è una condizione … per essere divisibile per <b>${b}</b>.`,
+   panels:[caselle([[1,2,3,4].map(i=>({t:i*b,si:i*b%a===0}))],`Multipli di ${b}`,`Colorati: quelli divisibili anche per ${a}.`)],reading:`<p>Se un numero è divisibile per ${a}, lo è anche per ${b}, perché ${a} = ${b} × ${a/b}: quindi <b>basta</b>.</p><p>Però si può essere divisibili per ${b} senza esserlo per ${a}: per esempio ${b}. Quindi <b>non è necessaria</b>.</p>`}}});
+ex({id:'v-serve',topic:'cond',title:'Serve, ma non basta',gen(r){const [a,b]=r.pick(DIV);
+  return{dati:{a,b},...cond(1,[`Non basta: ${b} è divisibile per ${b} ma non per ${a}.`,,`Non basta: ${b} è divisibile per ${b} ma non per ${a}.`,`È necessaria: un numero non divisibile per ${b} non può esserlo per ${a}.`]),
+   intro:`<p>Prendi un numero intero positivo.</p>`,q:`Essere divisibile per <b>${b}</b> è una condizione … per essere divisibile per <b>${a}</b>.`,
+   panels:[caselle([[1,2,3,4].map(i=>({t:i*b,si:i*b%a===0}))],`Multipli di ${b}`,`Colorati: quelli divisibili anche per ${a}.`)],reading:`<p>Ogni multiplo di ${a} è anche multiplo di ${b}: senza la divisibilità per ${b} non se ne fa niente, quindi è <b>necessaria</b>.</p><p>Ma <b>non basta</b>: ${b} è divisibile per ${b} e non per ${a}.</p>`}}});
+ex({id:'v-nessuna',topic:'cond',title:'Non c\'entrano',gen(r){const k=r.pick([10,20,30,50]);
+  return{dati:{k},...cond(3,[`Non basta: ${k+1} è maggiore di ${k} ma è dispari.`,`Non è necessaria: 2 è pari ma non è maggiore di ${k}.`,`Nessuna delle due: guarda ${k+1} e 2.`]),
+   intro:'<p>Prendi un numero intero positivo.</p>',q:`Essere maggiore di <b>${k}</b> è una condizione … per essere <b>pari</b>.`,
+   panels:[],reading:`<p>Due controesempi chiudono la questione. ${k+1} è maggiore di ${k} ma non è pari: <b>non basta</b>. 2 è pari ma non è maggiore di ${k}: <b>non è necessaria</b>.</p>`}}});
+ex({id:'v-entrambe',topic:'cond',title:'Tutte e due le cose',gen(r){const [a,b]=r.pick([[2,3],[2,5],[3,5],[2,7],[3,4]]),c=a*b;
+  return{dati:{a,b,c},...cond(2,[`È anche necessaria: ogni multiplo di ${c} è divisibile sia per ${a} sia per ${b}.`,`Basta anche: ${a} e ${b} non hanno divisori in comune (a parte 1), quindi insieme danno ${c}.`,,`Prova con ${c}, ${2*c}, ${3*c}: le due cose vanno sempre insieme.`]),
+   intro:'<p>Prendi un numero intero positivo.</p>',q:`Essere divisibile <b>sia per ${a} sia per ${b}</b> è una condizione … per essere divisibile per <b>${c}</b>.`,
+   panels:[],reading:`<p>Chi è divisibile per ${c} lo è anche per ${a} e per ${b}: è <b>necessaria</b>. E chi è divisibile per ${a} e per ${b} lo è anche per ${c}: è <b>sufficiente</b>.</p><p>Il secondo passaggio funziona perché ${a} e ${b} non hanno divisori in comune, a parte 1. Con 4 e 6, per esempio, non varrebbe: 12 è divisibile per tutti e due ma non per 24.</p>`}}});
+ex({id:'v-biglietto',topic:'cond',title:'Cosa vuol dire «necessario»',gen(r){const s=r.pick([
+   {f:'Per entrare a teatro è necessario avere il biglietto',a:'Chi è entrato aveva il biglietto',b:'Chi ha il biglietto entra di sicuro',c:'Chi non è entrato non aveva il biglietto',d:'Qualcuno è entrato senza biglietto',g:'Con il biglietto si potrebbe restare fuori lo stesso, per esempio arrivando a porte chiuse'},
+   {f:'Per salire sulla giostra è necessario essere alti almeno 120 cm',a:'Chi è salito è alto almeno 120 cm',b:'Chi è alto almeno 120 cm sale di sicuro',c:'Chi non è salito è più basso di 120 cm',d:'Qualcuno più basso di 120 cm è salito',g:'Chi è abbastanza alto potrebbe non salire lo stesso, per esempio perché non ne ha voglia'}]);
+  return{...scelte(r,s.a,[[s.b,'Così la condizione sarebbe sufficiente. Necessaria vuol dire solo che senza non si può.'],[s.c,'Potrebbe esserci un altro motivo.'],[s.d,'È proprio quello che «necessario» esclude.']]),
+   intro:`<p>Questa regola è sempre rispettata: <b>«${s.f}.»</b></p>`,q:'Cosa è sicuro?',
+   panels:[],reading:`<p>Necessaria vuol dire: senza, non succede. Quindi, se è successo, la condizione c'era: <b>${s.a[0].toLowerCase()+s.a.slice(1)}</b>.</p><p>${s.g}.</p>`}}});
+ex({id:'v-tessera',topic:'cond',title:'Più di una strada',gen(r){const s=r.pick([
+   {f:'Chi ha la tessera entra gratis. Entra gratis anche chi ha meno di 6 anni, con o senza tessera.',a:'Avere la tessera',b:'entrare gratis',x:'un bambino di 4 anni senza tessera entra gratis'},
+   {f:'Chi prende il pullman delle 7 arriva in orario. Arriva in orario anche chi viene in bici.',a:'Prendere il pullman delle 7',b:'arrivare in orario',x:'chi viene in bici arriva in orario senza pullman'},
+   {f:'Chi risponde bene a tutte le domande passa il turno. Passa il turno anche chi viene sorteggiato.',a:'Rispondere bene a tutte le domande',b:'passare il turno',x:'chi viene sorteggiato passa anche con qualche errore'}]);
+  return{...cond(0,[,'È il contrario: da sola basta, ma c\'è anche un\'altra strada.',`Non è necessaria: ${s.x}.`,'Da sola basta: lo dice la prima frase.']),
+   intro:`<p>Regole: <b>«${s.f}»</b></p>`,q:`${s.a} è una condizione … per ${s.b}.`,
+   panels:[],reading:`<p>La prima frase dice che <b>basta</b>. La seconda dà un'altra strada (${s.x}), quindi <b>non è necessaria</b>.</p>`}}});
+
+const NOMI=['Bruno','Carla','Dino','Fabio','Gaia','Luca'];
+ex({id:'v-fila',topic:'ded',title:'Chi è il primo della fila?',gen(r){const [a,b,c,d]=r.mix(NOMI),ind=r.mix([`${a} è subito davanti a ${b}`,`${c} non è vicino a ${b}`,`${d} è in fondo alla fila`]);
+  return{dati:{n:[a,b,c,d],ind},...scelte(r,c,[[a,`Allora ${b} sarebbe al secondo posto e ${c} al terzo, cioè vicino a ${b}. Un indizio lo vieta.`],[b,`Davanti a ${b} c'è ${a}.`],['Non si può sapere','Provando tutti i posti, ne resta uno solo possibile.']]),
+   intro:`<p>Quattro persone in fila: ${r.mix([a,b,c,d]).join(', ')}.</p><p>${ind.map(t=>`<b>${t}.</b>`).join(' ')}</p>`,q:'Chi è al primo posto?',
+   panels:[fila([c,a,b,d],0,'La fila, dal primo all\'ultimo')],reading:`<p>${d} è al quarto posto. ${a} e ${b}, uno subito dopo l'altro, possono stare ai posti 1-2 oppure 2-3.</p><p>Se stessero ai posti 1-2, ${c} sarebbe al terzo, vicino a ${b}: vietato. Quindi stanno ai posti 2-3 e al primo c'è <b>${c}</b>.</p>`}}});
+ex({id:'v-verita',topic:'ded',title:'Uno solo dice la verità',gen(r){const [a,b,c]=r.mix(NOMI);
+  return{dati:{n:[a,b,c]},...scelte(r,c,[[a,`Allora direbbero la verità sia ${b} sia ${c}: sono due.`],[b,`Allora direbbero la verità sia ${a} sia ${c}: sono due.`],['Non si può sapere','Provando i tre casi, uno solo rispetta la regola.']]),
+   intro:`<p>Una di queste tre persone ha rotto un vaso, da sola.</p><p>${a}: <b>«Il vaso l'ha rotto ${b}.»</b><br>${b}: <b>«Non l'ho rotto io.»</b><br>${c}: <b>«Non l'ho rotto io.»</b></p><p>Una sola persona dice la verità.</p>`,q:'Chi ha rotto il vaso?',
+   panels:[],reading:`<p>Prova i tre casi e conta le frasi vere. Se fosse ${a}: vere quelle di ${b} e ${c}, due. Se fosse ${b}: vere quelle di ${a} e ${c}, due. Se fosse <b>${c}</b>: vera solo quella di ${b}, una. È l'unico caso che va bene.</p>`}}});
+ex({id:'v-scatole',topic:'ded',title:'Etichette tutte sbagliate',gen(r){const [a,b]=r.mix(['mele','pere','limoni','kiwi']);const S={mele:'una mela',pere:'una pera',limoni:'un limone',kiwi:'un kiwi'};
+  return{dati:{a,b},...scelte(r,`${Su(a)} e ${b}`,[[`Solo ${b}`,'Così l\'etichetta sarebbe giusta, ma sono tutte sbagliate.'],[`Solo ${a}`,`La scatola con solo ${a} è già quella con l'etichetta «${Su(a)} e ${b}».`],['Non si può sapere','Le scatole sono tre e i contenuti pure: si va per esclusione.']]),
+   intro:`<p>Tre scatole: una ha solo ${a}, una solo ${b}, una tutte e due. Le etichette sono «${Su(a)}», «${Su(b)}» e «${Su(a)} e ${b}», ma sono <b>tutte sbagliate</b>.</p><p>Dalla scatola «${Su(a)} e ${b}» peschi ${S[a]}.</p>`,q:`Cosa c'è nella scatola con l'etichetta «${Su(b)}»?`,
+   panels:[],reading:`<p>La scatola «${Su(a)} e ${b}» non può essere mista, e dentro c'è ${S[a]}: quindi ha solo ${a}.</p><p>La scatola «${Su(b)}» non può avere solo ${b} (etichetta sbagliata) e nemmeno solo ${a} (già trovata). Resta la mista: <b>${a} e ${b}</b>.</p>`}}});
+ex({id:'v-materie',topic:'ded',title:'A ognuno la sua materia',gen(r){const [a,b,c]=r.mix(NOMI),[x,y,z]=r.mix(['biologia','chimica','fisica','storia']);
+  return{dati:{n:[a,b,c],m:[x,y,z]},...scelte(r,Su(z),[[Su(x),`${Su(x)} la studia ${a}: è l'unica materia che gli indizi lasciano libera.`],[Su(y),`${Su(y)} la studia ${b}.`],['Non si può sapere','Gli indizi bastano: parti da chi ne ha due.']]),
+   intro:`<p>${a}, ${b} e ${c} studiano tre materie diverse: ${r.mix([x,y,z]).join(', ')}.</p><p><b>${a} non studia ${r.mix([y,z]).join(' né ')}. ${b} non studia ${z}.</b></p>`,q:`Cosa studia ${c}?`,
+   panels:[fila([`${a}: ${x}`,`${b}: ${y}`,`${c}: ${z}`],2,'La soluzione')],reading:`<p>${a} non studia ${y} né ${z}, quindi studia ${x}. ${b} non studia ${z}, e ${x} è già presa: studia ${y}.</p><p>A ${c} resta <b>${z}</b>.</p>`}}});
+ex({id:'v-altezza',topic:'ded',title:'Informazioni che non bastano',gen(r){const [a,b,c,d]=r.mix(NOMI),ind=r.mix([`${a} ha più anni di ${b}`,`${a} ha più anni di ${c}`,`${d} ha più anni di ${a}`]);
+  return{dati:{n:[a,b,c,d]},...scelte(r,`Non si può sapere: può essere ${b} o ${c}`,[[b,`Il testo non confronta ${b} con ${c}.`],[c,`Il testo non confronta ${c} con ${b}.`],[a,`${a} ha più anni di altre due persone.`]]),
+   intro:`<p>Quattro persone hanno tutte età diverse.</p><p>${ind.map(t=>`<b>${t}.</b>`).join(' ')}</p>`,q:'Chi ha meno anni di tutti?',
+   panels:[fila([d,a,`${b} o ${c}`],2,'Dal più grande al più piccolo')],reading:`<p>In ordine: ${d}, poi ${a}, poi ${b} e ${c}. Ma tra ${b} e ${c} il testo non dice niente: <b>non si può sapere</b>.</p><p>Se due ordini diversi rispettano tutti gli indizi, la risposta sicura non c'è.</p>`}}});
+const GG=['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'];
+ex({id:'v-giorni',topic:'ded',title:'Che giorno era?',gen(r){const k=r.int(0,6),g=i=>GG[(k+i+14)%7];const t=r.pick([{f:'Dopodomani sarà',i:2},{f:'L\'altro ieri era',i:-2}]);const [q,j]=t.i>0?['Che giorno era <b>ieri</b>?',-1]:['Che giorno sarà <b>domani</b>?',1];
+  return{dati:{i:t.i,j,dato:g(t.i)},...scelte(r,Su(g(j)),[[Su(g(0)),'Questo è oggi: manca l\'ultimo passo.'],[Su(g(-j)),'Dall\'oggi sei andato nella direzione sbagliata.'],[Su(g(2*j)),'Hai fatto un passo di troppo.']]),
+   intro:`<p>${t.f} <b>${g(t.i)}</b>.</p>`,q,
+   panels:[fila([-2,-1,0,1,2].map(g),2+j,'Dall\'altro ieri a dopodomani')],reading:`<p>Prima trova oggi: ${t.i>0?`due giorni prima di ${g(2)}`:`due giorni dopo ${g(-2)}`} è ${g(0)}. Poi fai un passo: ${j<0?'ieri era':'domani sarà'} <b>${g(j)}</b>.</p>`}}});
+
+/* ---------- stato e interfaccia ---------- */
+const KEY='palestra-logica-verbale-v1';
+const FISSI=[]; // esercizi senza altre versioni
+let state={topic:'se',exp:'v-gira',res:{}},G=null;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.res)state.res=s.res}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({res:state.res}))}catch(e){}}
+const $=id=>document.getElementById(id);
+const cur=()=>E.find(e=>e.id===state.exp);
+const SYM={ok:['●','ok','giusto'],bad:['✕','bad','sbagliato'],no:['○','no','da fare']};
+// La prima volta i dati sono uguali per tutti, poi cambiano con «altri numeri».
+const seme=id=>{let h=7;for(const c of id)h=Math.imul(h,31)+c.charCodeAt(0)|0;return h};
+const crea=(e,nuovo)=>e.gen(makeRng(nuovo?Math.random()*2**32|0:seme(e.id)));
+
+// Legge "0,25", "1/4", "25%" e "1 450". Restituisce NaN se non è un numero.
+function leggi(t,prob){
+  t=t.trim().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–]/g,'-');
+  let perc=false;if(prob&&t.endsWith('%')){perc=true;t=t.slice(0,-1)}
+  const p=t.split('/');if(p.length>2||p.some(x=>!/^-?(\d+\.?\d*|\.\d+)$/.test(x)))return NaN;
+  const v=p.length===2?+p[0]/+p[1]:+p[0];return isFinite(v)?(perc?v/100:v):NaN}
+// Vale l'arrotondamento a due decimali e anche il troncamento (0,66 per 2/3).
+const uguale=(v,a)=>Math.abs(v-a)<=0.005+1e-9||Math.abs(v-Math.trunc(a*100+Math.sign(a)*1e-7)/100)<1e-9;
+function giudica(g,v){
+  if(g.choices)return{ok:v===g.right,perche:v===g.right?'':g.why[v-1]};
+  if(uguale(v,g.actual))return{ok:true,perche:''};
+  const e=g.err.find(([x])=>uguale(v,x));return{ok:false,perche:e?e[1]:''}}
+
+function renderTop(){
+  const done=E.filter(e=>state.res[e.id]).length,ok=E.filter(e=>state.res[e.id]==='ok').length;
+  $('sDone').textContent=done+'/'+E.length;$('sOk').textContent=ok;
+  $('manda').innerHTML=done&&window.bottoneManda?bottoneManda(`Esercizi giusti nella palestra di logica verbale di Studia con Gigi: ${ok} su ${done}. Tu quanti ne fai?`,'logica-verbale.html','linkbtn'):'';
+  $('topics').innerHTML=TOPICS.map(t=>{const es=E.filter(e=>e.topic===t.id),d=es.filter(e=>state.res[e.id]).length;
+    return`<button type="button" role="tab" class="topic" data-t="${t.id}" aria-selected="${t.id===state.topic}"><strong>${t.name}</strong><small>${d}/${es.length} fatti</small></button>`}).join('');
+  $('blurb').innerHTML=TOPICS.find(t=>t.id===state.topic).blurb;
+  $('pills').innerHTML=E.filter(e=>e.topic===state.topic).map(e=>{const s=SYM[state.res[e.id]||'no'];
+    return`<button type="button" class="pill" data-e="${e.id}" aria-current="${e.id===state.exp}"><span class="dot ${s[1]}" aria-hidden="true">${s[0]}</span>${e.title}<span style="position:absolute;left:-9999px">${s[2]}</span></button>`}).join('')}
+function renderCard(nuovo){
+  const e=cur();G=crea(e,nuovo);
+  const input=G.choices?`<div class="choices" role="radiogroup" aria-label="La tua risposta">`+G.choices.map((c,i)=>`<label class="choice"><input type="radio" name="pred" value="${i+1}"> ${c}</label>`).join('')+`</div>`
+    :`<div class="num"><label for="pred" class="unit">La tua risposta</label><input id="pred" type="text" ${e.prob||e.id==='s-campo'?'':'inputmode="decimal" '}autocomplete="off">${G.unit?`<span class="unit">${G.unit}</span>`:''}</div>`;
+  $('card').innerHTML=`<h2>${e.title}</h2>
+  <div class="step"><i>1</i><div><h3>Dati</h3>${G.intro}</div></div>
+  <div class="step"><i>2</i><div><h3>Rispondi</h3><p class="ask">${G.q}</p><div class="form">${input}<button class="primary" id="go" type="button" disabled>Controlla</button></div>${G.hint?`<p class="hint">${G.hint}</p>`:''}</div></div>
+  <div id="out" aria-live="polite"></div>`;
+  const go=$('go');
+  $('card').querySelectorAll('input').forEach(i=>{i.addEventListener('input',()=>{go.disabled=risposta()===null});i.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!go.disabled)controlla()})});
+  go.addEventListener('click',controlla)}
+function risposta(){
+  if(G.choices){const c=document.querySelector('input[name=pred]:checked');return c?+c.value:null}
+  let t=$('pred').value.trim();if(G.unit&&t.endsWith(G.unit))t=t.slice(0,-G.unit.length); // «35%» e «12 €» valgono come 35 e 12
+  const v=leggi(t,cur().prob);return isNaN(v)?null:v}
+function controlla(){
+  const e=cur(),v=risposta();if(v===null)return;
+  const r=giudica(G,v),s=SYM[r.ok?'ok':'bad'];
+  state.res[e.id]=r.ok?'ok':'bad';save();renderTop();
+  const tua=G.choices?G.choices[v-1]:$('pred').value.trim().replace(/[<>&]/g,''),giusta=G.choices?G.choices[G.right-1]:G.shown||num(G.actual)+(G.unit?' '+G.unit:'');
+  const stile=G.choices?' style="font-size:15px"':'';
+  const fuori=e.prob&&!r.ok&&(v>1||v<0)&&!r.perche?'Una probabilità sta sempre tra 0 e 1 (cioè tra 0% e 100%).':'';
+  $('out').innerHTML=`<div class="step"><i>3</i><div><h3>Soluzione</h3>
+   <div class="verdict ${s[1]}"><strong><span aria-hidden="true">${s[0]}</span> ${r.ok?'Giusto.':'Non è questo.'}</strong>${r.perche||fuori?`<p style="margin:6px 0 0">${r.perche||fuori}</p>`:''}
+   <dl class="cmp"><div><dt>La tua risposta</dt><dd${stile}>${tua}</dd></div>${r.ok&&G.choices?'':`<div><dt>Risposta giusta</dt><dd${stile}>${giusta}</dd></div>`}</dl></div>
+   <div class="reading">${G.reading}</div>
+   <div class="panels ${G.panels.length===1?'one':''}">${G.panels.join('')}</div>
+   <div class="actions">${FISSI.includes(e.id)?'':`<button class="ghost" id="again" type="button">Rifallo in un'altra versione</button>`}<button class="primary" id="next" type="button">Prossimo esercizio</button></div></div></div>`;
+  const a=$('again');if(a)a.addEventListener('click',()=>{renderCard(true);$('card').scrollIntoView({block:'start'})});
+  $('next').addEventListener('click',()=>{const n=E[(E.indexOf(e)+1)%E.length];state.topic=n.topic;state.exp=n.id;renderTop();renderCard();window.scrollTo({top:0})});
+  $('out').scrollIntoView({block:'nearest'})}
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-t]'),p=ev.target.closest('[data-e]');
+  if(t){state.topic=t.dataset.t;state.exp=E.find(e=>e.topic===state.topic).id;renderTop();renderCard()}
+  else if(p){state.exp=p.dataset.e;renderTop();renderCard()}});
+let rt=null;$('reset').addEventListener('click',()=>{if(rt){clearTimeout(rt);rt=null;state.res={};save();renderTop();renderCard();$('reset').textContent='Azzera punteggio'}else{$('reset').textContent='Conferma azzeramento';rt=setTimeout(()=>{rt=null;$('reset').textContent='Azzera punteggio'},3500)}});
+renderTop();renderCard();
+</script>
+</body>
+</html>
